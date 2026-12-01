@@ -53,7 +53,9 @@ Main
 │               Mindscape Cinema / Progression / Profile
 ├── Fire agents       # safe placeholder page
 ├── Ice agents        # safe placeholder page
-├── Electric agents   # safe placeholder page
+├── Electric agents
+│   └── Alexandrina (Rina) → Basic info / Combat mechanics / Skills /
+│                            Mindscape Cinema / Progression / Profile
 └── Ether agents      # safe placeholder page
 ```
 

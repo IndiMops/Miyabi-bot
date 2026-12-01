@@ -164,7 +164,10 @@ class CharacterRouteTests(unittest.TestCase):
 
     def test_only_real_agents_are_routed(self) -> None:
         # The 35 fire placeholder agents were removed (plan task B7).
-        self.assertEqual([route.key for route in AGENT_ROUTES], ["Alice"])
+        self.assertEqual(
+            [route.key for route in AGENT_ROUTES],
+            ["Alice", "Alexandrina"],
+        )
         self.assertEqual(CharactersMainEmbeds.get_children("FireCharacters"), [])
         self.assertIsNone(CharactersMainEmbeds.get_pages("FireCharacters"))
 
