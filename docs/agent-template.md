@@ -67,11 +67,18 @@ happens at different charge levels. Alice has «Blade Etiquette та Starshine
 Waltz» and «Polarized Assault і Disorder»; another agent's pages can be
 completely different.
 
+**«Potential Vision» (optional)** — only for agents that have Potential Vision
+in the game (Rina: «Big Cleanup» I–VI). One page: what the levels unlock, how
+they are obtained and what they cost, and how the new mechanic fits the
+rotation. The new skills and their multipliers go to the «Awakened Potential»
+page of «Навички».
+
 ### 3. «Навички» (skills)
 
 One page per standard ZZZ category: Basic Attack, Dodge, Assist, Special
 Attack, Chain Attack / Ultimate, Core Skill. A complex category may be split
-further.
+further. An agent with Potential Vision gets one more page, «Awakened
+Potential», after Core Skill.
 
 For each skill:
 
