@@ -6,8 +6,14 @@ import discord
 from utils.config import Config
 from utils.misc import HEXtoColor
 
-from .agents import AliceEmbed
-from .routes import ALICE_ROUTE
+from .agents import AlexandrinaEmbed, AliceEmbed
+from .routes import ALEXANDRINA_ROUTE, ALICE_ROUTE
+
+# Agent key -> embed class; their sections are attached to the tree below.
+AGENT_EMBEDS = {
+    ALICE_ROUTE.key: AliceEmbed,
+    ALEXANDRINA_ROUTE.key: AlexandrinaEmbed,
+}
 
 
 class CharactersMainEmbeds:
@@ -76,7 +82,7 @@ class CharactersMainEmbeds:
     ]
     PhysicalCharacters_placeholder = "Оберіть фізичного агента..."
 
-    # Головна сторінка Alice відкриває окремі тематичні розділи.
+    # Alice's main page opens her separate topic sections.
     Alice = AliceEmbed.get_embed("Main")
     Alice_children = AliceEmbed.get_children("Main")
     Alice_pages = AliceEmbed.get_pages("Main")
@@ -108,12 +114,42 @@ class CharactersMainEmbeds:
     ElectricCharacters = discord.Embed(
         title="Електричні агенти",
         description=(
-            "Цей розділ ще не наповнений: сторінки електричних агентів "
-            "з'являться в наступних оновленнях."
+            "Електричні агенти завдають Electric DMG і накладають на ворогів "
+            "Shock. Сторінки інших електричних агентів з'являться в наступних "
+            "оновленнях."
         ),
-        color=HEXtoColor(Config.PUBLIC.bot.color.warn)
+        color=HEXtoColor(Config.PUBLIC.bot.color.default)
+    ).set_footer(
+        text="Mops Storage © 2020-{curent_year} Всі права захищено • {dev_site_url}".format(
+            curent_year=datetime.datetime.now().year, dev_site_url=Config.PUBLIC.dev.website
+        ),
+        icon_url=Config.PUBLIC.bot.assets.avatar
+    ).add_field(
+        name="Агенти електричного атрибуту",
+        value="Оберіть агента в меню нижче.",
+        inline=False
+    ).add_field(
+        name="Александріна Себастьян (Rina)",
+        value="Support: PEN Ratio для загону, Shock і Electric DMG.",
+        inline=False
     )
-    ElectricCharacters_children = []
+
+    ElectricCharacters_children = [
+        {
+            "label": "Александріна Себастьян",
+            "value": ALEXANDRINA_ROUTE.key,
+        }
+    ]
+    ElectricCharacters_placeholder = "Оберіть електричного агента..."
+
+    # Rina's main page opens her separate topic sections.
+    Alexandrina = AlexandrinaEmbed.get_embed("Main")
+    Alexandrina_children = AlexandrinaEmbed.get_children("Main")
+    Alexandrina_pages = AlexandrinaEmbed.get_pages("Main")
+    Alexandrina_placeholder = AlexandrinaEmbed.get_placeholder(
+        "Main",
+        "Оберіть розділ персонажа...",
+    )
 
     EtherCharacters = discord.Embed(
         title="Ефірні агенти",
@@ -141,16 +177,20 @@ class CharactersMainEmbeds:
     def get_placeholder(cls, key: str, fallback: str) -> str:
         return getattr(cls, f"{key}_placeholder", fallback)
 
-# Додаємо розділи Alice до спільного контракту навігації персонажів.
-for alice_section in AliceEmbed.get_children("Main"):
-    section_key = alice_section["value"]
-    setattr(
-        CharactersMainEmbeds,
-        section_key,
-        AliceEmbed.get_embed(section_key),
-    )
-    setattr(
-        CharactersMainEmbeds,
-        f"{section_key}_pages",
-        AliceEmbed.get_pages(section_key),
-    )
+# Attach every agent's sections to the shared character navigation contract.
+for _agent_embed in AGENT_EMBEDS.values():
+    for _agent_section in _agent_embed.get_children("Main"):
+        _section_key = _agent_section["value"]
+        if hasattr(CharactersMainEmbeds, _section_key):
+            raise ValueError(f"Duplicate character section key {_section_key!r}")
+        setattr(
+            CharactersMainEmbeds,
+            _section_key,
+            _agent_embed.get_embed(_section_key),
+        )
+        setattr(
+            CharactersMainEmbeds,
+            f"{_section_key}_pages",
+            _agent_embed.get_pages(_section_key),
+        )
+del _agent_embed, _agent_section, _section_key

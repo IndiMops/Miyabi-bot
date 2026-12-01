@@ -35,7 +35,21 @@ ALICE_ROUTE = AgentRoute(
     ),
 )
 
-AGENT_ROUTES = (ALICE_ROUTE,)
+ALEXANDRINA_ROUTE = AgentRoute(
+    key="Alexandrina",
+    display_name="Александріна Себастьян",
+    category_key="ElectricCharacters",
+    aliases=(
+        "Rina",
+        "Ріна",
+        "Alexandrina",
+        "Александріна",
+        "Alexandrina Sebastiane",
+        "Александріна Себастьян",
+    ),
+)
+
+AGENT_ROUTES = (ALICE_ROUTE, ALEXANDRINA_ROUTE)
 
 
 def normalize_agent_query(value: str) -> str:
