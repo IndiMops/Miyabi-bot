@@ -49,15 +49,23 @@ Current tree:
 ```text
 Main
 ├── Physical agents
-│   └── Alice → Basic info / Combat mechanics / Skills /
-│               Mindscape Cinema / Progression / Profile
-├── Fire agents       # safe placeholder page
-├── Ice agents        # safe placeholder page
+│   └── Alice
+├── Fire agents
+│   └── Banyue
+├── Ice agents
+│   └── Ellen Joe
 ├── Electric agents
-│   └── Alexandrina (Rina) → Basic info / Combat mechanics / Skills /
-│                            Mindscape Cinema / Progression / Profile
-└── Ether agents      # safe placeholder page
+│   └── Alexandrina (Rina)
+├── Ether agents
+│   └── Aria
+├── Wind agents
+│   └── Roxy Ifrita Pryce
+└── Lumiflux agents
+    └── Remielle Dan
 ```
+
+Every agent opens the same six sections: Basic info / Combat mechanics /
+Skills / Mindscape Cinema / Progression / Profile.
 
 On nested levels one of the 25 available select options is reserved for
 `Back`, so a single page holds at most 24 characters. The pagination buttons
@@ -113,9 +121,10 @@ they are loaded, any user who can see the bot can invoke them.
 
 ## Current limitations
 
-- The fire, ice, electric, and ether branches have no characters yet.
+- Each attribute branch has one agent so far; the Wind and Lumiflux branches
+  have no custom emoji yet.
 - `/help` does not describe the dev commands.
 - Custom emoji depend on the availability of specific Discord emoji.
-- Alice is the only agent so far; her pages follow the
-  [agent page template](agent-template.md).
+- Agent pages follow the [agent page template](agent-template.md); their
+  images are temporary Fandom links.
 - No command has a rate limit, cooldown, or role-based restrictions.

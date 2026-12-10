@@ -166,9 +166,12 @@ class CharacterRouteTests(unittest.TestCase):
         # The 35 fire placeholder agents were removed (plan task B7).
         self.assertEqual(
             [route.key for route in AGENT_ROUTES],
-            ["Alice", "Alexandrina"],
+            ["Alice", "Alexandrina", "Aria", "Banyue", "Ellen", "Remielle", "Roxy"],
         )
-        self.assertEqual(CharactersMainEmbeds.get_children("FireCharacters"), [])
+        self.assertEqual(
+            [option["value"] for option in CharactersMainEmbeds.get_children("FireCharacters")],
+            ["Banyue"],
+        )
         self.assertIsNone(CharactersMainEmbeds.get_pages("FireCharacters"))
 
     def test_empty_query_returns_every_real_agent(self) -> None:

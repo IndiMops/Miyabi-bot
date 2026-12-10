@@ -16,7 +16,8 @@ embeds/
         ├── routes.py         # stable keys, aliases, and breadcrumbs
         ├── sections.py       # Section: a select tab with its pages
         └── agents/
-            └── alice/        # one package per agent
+            ├── __init__.py   # exports every agent's embed class
+            └── alice/        # one package per agent (aria/, banyue/, ...)
                 ├── __init__.py    # AliceEmbed: sections -> navigation contract
                 ├── common.py      # color, icons, author, footer
                 ├── basic_info.py  # one module per section
@@ -42,8 +43,10 @@ embeds/
 - `views/` — generic behavior of select menus, `Back`, and pagination.
 
 A new agent gets its own package next to `alice/`. Its class is exported from
-`agents/__init__.py`, wired into `characters/menu.py`, and gets an
-`AgentRoute` in `routes.py`.
+`agents/__init__.py`, gets an `AgentRoute` in `routes.py` (listed in
+`AGENT_ROUTES`), an entry in `AGENT_EMBEDS` and in its attribute's list page in
+`characters/menu.py`. The loop at the end of `menu.py` attaches the agent's main
+page and sections to the tree and fails on a duplicate key.
 
 ## Future split with Pydantic
 
