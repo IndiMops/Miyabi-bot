@@ -76,7 +76,7 @@ class NavigationTreeStructureTests(unittest.TestCase):
     def test_every_child_points_to_an_embed(self) -> None:
         for key in walk_tree():
             with self.subTest(key=key):
-                self.assertTrue(hasattr(TREE, key), f"{key} has no embed attribute")
+                self.assertIn(key, TREE.nodes, f"{key} is not a tree node")
                 self.assertIsInstance(TREE.get_embed(key), discord.Embed)
                 for page in TREE.get_pages(key) or []:
                     self.assertIsInstance(page, discord.Embed)

@@ -1,9 +1,9 @@
 # Agent page template
 
 The agreed structure and content rules for an agent's pages in `/characters`.
-It is the specification for writing agent content (plan tasks B5) and for the
-future data model (C1). The reference implementation is Alice:
-[`embeds/wiki/characters/agents/alice/`](../embeds/wiki/characters/agents/alice/).
+An agent is one JSON data file in [`wiki/content/agents/`](../wiki/content/agents/),
+validated by the models in [`wiki/models.py`](../wiki/models.py). The reference
+agent is Alice: [`wiki/content/agents/alice.json`](../wiki/content/agents/alice.json).
 
 Ukrainian strings in quotes («…») are the exact texts users see.
 
@@ -21,10 +21,10 @@ Ukrainian strings in quotes («…») are the exact texts users see.
 
 | Part | Rule |
 |---|---|
-| Title | Create pages with a short page name (`title="Огляд"`). [`section()`](../embeds/wiki/characters/sections.py) turns it into «Основна інформація: Огляд — 1/2»; the number appears only in multi-page sections. Never write page numbers by hand. |
-| Tab | `section(key, label, summary, pages)` builds the select option «<summary> — N сторінок» with the real page count and the right plural form. |
-| Author | Agent name in Ukrainian, the agent's message icon, and a link to the agent's Fandom page (`decorate()` in the agent's `common.py`). |
-| Thumbnail, color | The agent icon and the agent's color, shared through `common.py`. |
+| Title | A page has only its short name (`"name": "Огляд"`). The builder turns it into «Основна інформація: Огляд — 1/2»; the number appears only in multi-page sections. Never write page numbers by hand. |
+| Tab | A section's `label` and `summary` become the select option «<summary> — N сторінок» with the real page count and the right plural form. |
+| Author | `author_name` (the agent's Ukrainian name), `author_icon_url` (the agent's message icon) and `wiki_url` (the agent's Fandom page). |
+| Thumbnail, color | `thumbnail_url` (the agent icon); `color` only if it differs from the attribute color in `config.json`. |
 | Footer | The project footer (`add_default_footer`). |
 | Images | Upload to Cloudinary and use `res.cloudinary.com` links. Never use Discord attachment links (`media.discordapp.net`, `cdn.discordapp.com/attachments`): they are signed and expire. Alice's first pages still use `i.imgur.com`; move them when those pages are revised. |
 | Fields | Inline fields for short facts (rank, attribute, …), full-width fields for explanations. |
@@ -144,9 +144,8 @@ Discs are not part of this section.
 | «Озвучення» | Voice actors: Chinese, English, Japanese, Korean; mention actor changes. Outfits can go here if there are few (Alice: «Озвучення та костюми»). |
 | «Медіа» | Official media (Agent Record, Character Teaser, Character Demo, Official Page, EP) as Discord **link buttons**, not long URLs in the text. For each: official name, type, official link. |
 
-Build the media page as a `LinkedEmbed` (the `links=` argument of `page()` in
-the agent's `common.py`): up to five `(label, url)` pairs, shown as link
-buttons under the page. Check that every video is on the official channel
+Give the media page a `links` list: up to five `{"label", "url"}` items,
+shown as link buttons under the page. Check that every video is on the official channel
 before adding it.
 
 ## Text style
@@ -189,29 +188,34 @@ Content:
    Mindscape M1–M6 → progression materials → profile, voice actors, media.
 4. Leave out unnecessary information and mark uncertain data.
 
-Code:
+Data:
 
-1. Copy `agents/alice/` to `agents/<name>/`. Adjust `common.py` (color, icons,
-   Fandom link, author name) and the section modules. Each section module
-   defines `SECTION = section(...)`; the package `__init__.py` lists them in
-   `SECTIONS` and builds the class with the navigation contract.
-2. Export the class from `agents/__init__.py`, add the agent to its attribute
-   branch (`<Attribute>Characters_children`) in `menu.py`, and attach its
-   sections the way Alice's are attached there. (Plan task C3 replaces this
-   manual wiring with a registry.)
-3. Add an `AgentRoute` to `routes.py`: the key equals the embed attribute
-   name, with Ukrainian and English aliases.
-4. Run the checks: `tests/test_navigation_tree.py` covers the new agent
-   automatically.
-5. Check the pages in Discord.
+1. Create `wiki/content/agents/<key in lower case>.json`; copy `alice.json`
+   as a start. Fields:
+   - `key` (Latin, unique, e.g. `Aria`), `name` (Ukrainian name), `attribute`
+     (a key from [`wiki/content/attributes.json`](../wiki/content/attributes.json)),
+     `aliases` (Ukrainian and English search terms, unique across agents);
+   - optional `rank`, `specialty`, `faction`, `color`;
+   - `author_name`, `author_icon_url`, `thumbnail_url`, `wiki_url`;
+   - `list_label` (option in the attribute list), `list_summary` (one line on
+     the attribute page), optional `list_emoji` and `list_title`;
+   - `placeholder` («Оберіть розділ про …...»);
+   - `sections`: each with a unique `key` (`<Key><Section>`, e.g.
+     `AriaSkills`), `label`, `summary` and `pages`; a page has `name` and at
+     least one of `description`, `fields` (`name`, `value`, `inline`),
+     `image`; optionally `links`.
+2. No code changes: the attribute list, the agent page, the route, the
+   autocomplete and the navigation buttons come from the file. A new attribute
+   is one more entry in `attributes.json` (plus its color in `config.json →
+   bot.color.attribute_colors`).
+3. Run the checks: `tests/test_wiki_models.py` validates every data file and
+   `tests/test_navigation_tree.py` walks the new agent (Discord limits, page
+   numbers, images, routes).
+4. Check the pages in Discord.
 
-## Data organization (towards plan task C1)
-
-Content should eventually live apart from the Discord code (plan task C1:
-models `AgentData → Section → Page → Field`). Keep multipliers apart from the
-skill descriptions (by level, damage, daze), so that a multiplier page can be
-added later without rewriting the descriptions. Until then each section module
-holds its pages, and `Section` is the seam the model will replace.
+Keep multipliers apart from the skill descriptions (by level, damage, daze),
+so that a multiplier page can be added later without rewriting the
+descriptions.
 
 ## Alice: reference tree and status
 
