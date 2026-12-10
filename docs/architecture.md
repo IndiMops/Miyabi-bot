@@ -15,7 +15,7 @@ Miyabi-bot/
 ├── config.json               # public configuration
 ├── requirements.txt          # runtime dependencies
 ├── cogs/
-│   ├── core/                 # global error handler, status heartbeat (no commands)
+│   ├── core/                 # error handler, status heartbeat, wiki sync (no commands)
 │   ├── information/          # /help and /info
 │   ├── wiki/                 # /characters
 │   └── dev/                  # test commands
@@ -24,6 +24,7 @@ Miyabi-bot/
 │   ├── dev/                  # demo deep-menu
 │   └── wiki/
 │       └── characters/
+│           ├── content.py    # the content in use (tree + routes), swapped on reload
 │           ├── menu.py       # main page + the tree built from wiki data
 │           └── routes.py     # AgentRoute, aliases, search (routes from data)
 ├── wiki/                     # wiki content as data (plan block C)
@@ -196,7 +197,7 @@ This is the default for every menu. A menu class can opt out with
 `NAV_CONTROLS_AS_BUTTONS = True`: then `Back` and the shortcuts become
 `NavJumpButton`s in row 3 (`NAV_BUTTON_ROW`), under the select and above the
 link buttons, and the select holds only children (all 25 options). Only
-`/characters` (`CharactersMainEmbeds`) does this, with the shortcuts «До
+`/characters` (`NavTree` in `wiki/registry.py`) does this, with the shortcuts «До
 <attribute> агентів» and «До стихій» on agent pages. Button mode works for
 levels built through `build_navigation_level`.
 
@@ -241,8 +242,9 @@ The `wiki/` package describes wiki content as data instead of code:
   attribute pages, agents, sections) in one dictionary and serves the
   navigation contract, including `get_shortcuts` and
   `NAV_CONTROLS_AS_BUTTONS`. `embeds/wiki/characters/menu.py` defines only the
-  main page and creates the tree; `routes.py` builds `AGENT_ROUTES` from the
-  same data (attribute menu order, then file order).
+  main page and builds the tree; `routes.py` defines `AgentRoute` and the
+  `RouteIndex` (lookup, autocomplete ranking), built from the same content
+  (attribute menu order, then file order) in `content.py`.
 - `wiki/content/attributes.json` — the attribute branches (label, emoji,
   description, list heading, placeholder, shortcut label, optional images).
 
@@ -257,8 +259,7 @@ that rebuilt every page and compared it with the original; the whole tree
 The admin panel (plan block D) will edit the content in a SQLite database
 (`data/wiki.sqlite3`, or `WIKI_DATABASE`); the JSON files in `wiki/content/`
 stay as the seed, the fallback for the bot without a database (local runs,
-tests) and an exportable backup. The bot does not read the database yet
-(plan task D3).
+tests) and an exportable backup.
 
 - `wiki/storage/schema.py` — normalized SQLModel tables: `attributes`,
   `agents` → `agent_aliases`, `sections` → `pages` → `page_fields`,
@@ -281,6 +282,29 @@ tests) and an exportable backup. The bot does not read the database yet
 - `wiki/storage/files.py` writes content in the canonical JSON form (LF, model
   field order, defaults left out), so exporting unchanged content reproduces
   the committed files byte for byte (`.gitattributes` keeps them LF).
+
+### How the bot reads the database (D3, D8)
+
+- `embeds/wiki/characters/content.py` holds the content in use: the
+  `NavTree`, the `RouteIndex` (lookup and autocomplete) and where they came
+  from. At import it is the bundled JSON. `install_characters` builds a new
+  tree and index first and swaps them in as one object only if both succeed.
+  `/characters` takes `current_characters()` once per interaction, so an open
+  menu keeps the tree it started with.
+- `wiki/storage/source.py` — `DatabaseContentSource` opens the database
+  read-only when `WIKI_DATABASE` is set and shows `WIKI_CONTENT_STATE`
+  (`published` by default, `draft` for the beta bot). It refuses to load
+  (`SourceUnavailable`) when the file is missing, the schema revision is not
+  the one the code expects, or there is no content of that state yet.
+- `cogs/core/wiki_sync.py` loads the database while the bot starts (before it
+  is ready) and then reads the content version every minute; it reloads only
+  when the version changed, so a publish in the admin panel reaches the bot
+  within a minute. Documents that fail validation are left out and logged;
+  if the database is unusable, the bot keeps the content it already shows and
+  logs the reason once.
+- The planned owner command `/wiki_reload` (D3) is not needed: the minute
+  poll covers it, and the `dev` cog folder it was planned for is not loaded in
+  production.
 
 ## Technical notes
 
