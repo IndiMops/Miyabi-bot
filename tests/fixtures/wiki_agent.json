@@ -1,0 +1,49 @@
+{
+  "key": "Tester",
+  "name": "Тестова Агентка",
+  "attribute": "ether",
+  "aliases": ["Tester", "Тест"],
+  "rank": "S",
+  "specialty": "Support",
+  "author_name": "Тестова Агентка",
+  "author_icon_url": "https://example.com/author.png",
+  "thumbnail_url": "https://example.com/thumb.png",
+  "wiki_url": "https://example.com/wiki/Tester",
+  "list_label": "Тестова Агентка",
+  "list_summary": "Агентка для тестів білдера.",
+  "placeholder": "Оберіть розділ про Тестову Агентку...",
+  "sections": [
+    {
+      "key": "TesterBasicInfo",
+      "label": "Основна інформація",
+      "summary": "Огляд і характеристики",
+      "pages": [
+        {
+          "name": "Огляд",
+          "description": "Перший рядок.\n\nДругий абзац.",
+          "fields": [
+            {"name": "Ранг:", "value": "S", "inline": true},
+            {"name": "Атрибут:", "value": "Ефір", "inline": true}
+          ],
+          "image": "https://example.com/overview.png"
+        },
+        {
+          "name": "Характеристики",
+          "fields": [{"name": "HP", "value": "7 749"}]
+        }
+      ]
+    },
+    {
+      "key": "TesterProfile",
+      "label": "Профіль",
+      "summary": "Біографія та медіа",
+      "pages": [
+        {
+          "name": "Медіа",
+          "description": "Офіційні відео.",
+          "links": [{"label": "Character Demo", "url": "https://www.youtube.com/watch?v=abc"}]
+        }
+      ]
+    }
+  ]
+}

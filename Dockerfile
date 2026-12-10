@@ -30,6 +30,7 @@ COPY cogs ./cogs
 COPY embeds ./embeds
 COPY utils ./utils
 COPY views ./views
+COPY wiki ./wiki
 COPY status_service ./status_service
 
 # Build metadata. The image has no Git, so BOT_VERSION is what the bot shows;
