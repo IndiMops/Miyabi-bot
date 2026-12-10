@@ -2,11 +2,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from embeds.wiki.characters import (
-    CharactersMainEmbeds as CharactersEmbeds,
-    find_agent_route,
-    search_agent_routes,
-)
+from embeds.wiki.characters import current_characters
 from utils.logger import logger
 from views.nav import build_navigation_level
 
@@ -25,7 +21,7 @@ class CharactersCommand(commands.Cog):
                 name=route.display_name,
                 value=route.key,
             )
-            for route in search_agent_routes(current)
+            for route in current_characters().routes.search(current)
         ]
 
     @app_commands.command(
@@ -44,10 +40,13 @@ class CharactersCommand(commands.Cog):
         interaction: discord.Interaction,
         agent: str | None = None,
     ):
+        # One snapshot per interaction: the content may be reloaded meanwhile
+        # (cogs/core/wiki_sync.py), but this menu keeps the tree it opened.
+        snapshot = current_characters()
         history = ["Main"]
 
         if agent is not None:
-            route = find_agent_route(agent)
+            route = snapshot.routes.find(agent)
 
             if route is None:
                 await interaction.response.send_message(
@@ -61,7 +60,7 @@ class CharactersCommand(commands.Cog):
 
         embed, view = build_navigation_level(
             history,
-            CharactersEmbeds,
+            snapshot.tree,
             "Виберіть елемент персонажа...",
             {},
         )
