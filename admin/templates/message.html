@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Помилка{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>{{ "Немає доступу" if status == 403 else "Щось пішло не так" }}</h1>
+  <p>{{ detail }}</p>
+  <a class="button" href="/">На головну</a>
+</section>
+{% endblock %}

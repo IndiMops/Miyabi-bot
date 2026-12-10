@@ -14,7 +14,7 @@ Run the checks that match the current CI:
 
 ```powershell
 python -m pip check
-python -m compileall -q bot.py cogs embeds utils views wiki status_service
+python -m compileall -q bot.py cogs embeds utils views wiki admin status_service
 python -m ruff check --select E9,F63,F7,F82 .
 python -m pytest
 ```
@@ -81,6 +81,7 @@ small functional change: it will produce a large unrelated diff.
 | [`tests/test_wiki_models.py`](../tests/test_wiki_models.py) | Wiki data models and loader: Discord limits, stable images, unknown keys, duplicate keys and search terms, the Ukrainian page-count plural; every committed data file loads. |
 | [`tests/test_wiki_builder.py`](../tests/test_wiki_builder.py) | Building pages from data: numbered titles, author, thumbnail, footer, link buttons, attribute color, the navigation contract of one agent, its route. |
 | [`tests/test_wiki_storage.py`](../tests/test_wiki_storage.py) | The wiki database: migrations match the models and downgrade/upgrade, import and export reproduce `wiki/content/` byte for byte, the navigation tree from the database equals the JSON tree, drafts vs published, publishing rules, optimistic locking, rollback on invalid data, history and restore, tolerant loading, backups, the CLI. |
+| [`tests/test_admin.py`](../tests/test_admin.py) | The admin panel with a fake Discord: sign-in redirect and `state`, owner/editor/unknown user, roles re-checked per request, CSRF on every POST, access management, first import, security headers, settings validation, the account rules (owner always admin, Discord ID format). |
 | [`tests/test_wiki_sync.py`](../tests/test_wiki_sync.py) | The bot side of the wiki database: settings from `WIKI_DATABASE`/`WIKI_CONTENT_STATE`, the read-only source (missing file, foreign schema, empty database, drafts vs published), swapping the content in use only when the new tree and routes build, the sync cog (startup load, reload only on a new version, an unusable database logged once, invalid documents left out). |
 | [`tests/test_wiki_registry.py`](../tests/test_wiki_registry.py) | The `/characters` node registry: attributes and agents from data, attribute list pages (also empty ones), agent and section nodes, shortcuts only on agent levels. |
 | [`tests/test_info_and_changelog.py`](../tests/test_info_and_changelog.py) | `/info` live stats and link buttons; `/changelog` release parsing, Markdown conversion, embed limits, the release cache and the default release. |

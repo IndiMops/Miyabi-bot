@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Адмін-панель{% endblock %} · Miyabi</title>
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Miyabi · адмін-панель</a>
+    {% if user %}
+    <nav class="nav">
+      <a href="/">Огляд</a>
+      {% if user.is_admin %}<a href="/accounts">Доступ</a>{% endif %}
+    </nav>
+    <div class="who">
+      {% if user.avatar_url %}<img class="avatar" src="{{ user.avatar_url }}" alt="">{% endif %}
+      <span>{{ user.name }}</span>
+      <span class="badge badge-{{ user.role.value }}">{{ "адмін" if user.is_admin else "редактор" }}</span>
+      <form method="post" action="/logout" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="link">Вийти</button>
+      </form>
+    </div>
+    {% endif %}
+  </header>
+  <main class="page">
+    {% for message in messages %}
+    <p class="flash flash-{{ message.kind }}">{{ message.text }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

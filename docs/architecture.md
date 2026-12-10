@@ -49,6 +49,12 @@ Miyabi-bot/
 │   ├── logger.py             # Loguru and standard logging
 │   ├── heartbeat.py          # heartbeat payload and delivery
 │   └── misc.py               # JSON, colors, version
+├── admin/                    # wiki admin panel (FastAPI, plan block D; docs/admin.md)
+│   ├── main.py               # app factory: sessions, security headers, routes
+│   ├── auth.py               # Discord OAuth2 sign-in
+│   ├── security.py           # session user, roles, CSRF, rendering
+│   ├── pages.py              # overview, first import, access
+│   └── templates/, static/   # Jinja2 pages (Ukrainian), CSS
 ├── status_service/           # separate status monitoring process
 ├── tests/                    # local unit tests
 └── docs/                     # documentation

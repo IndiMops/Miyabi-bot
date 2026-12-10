@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Вхід{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Вхід</h1>
+  <p>Адмін-панель вікі бота Miyabi. Увійдіть через Discord. Доступ мають лише облікові записи, які додав адміністратор.</p>
+  {% if notice %}<p class="flash flash-error">{{ notice }}</p>{% endif %}
+  <a class="button discord" href="/auth/discord">Увійти через Discord</a>
+</section>
+{% endblock %}

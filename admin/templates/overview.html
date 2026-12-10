@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Огляд{% endblock %}
+{% block content %}
+<h1>Огляд вікі</h1>
+
+{% if empty %}
+<section class="card">
+  <h2>База порожня</h2>
+  <p>У базі ще немає вмісту. Бот поки показує вбудовані JSON-дані.</p>
+  {% if user.is_admin %}
+  <form method="post" action="/content/import">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="button">Імпортувати вбудований вміст</button>
+  </form>
+  {% else %}
+  <p>Імпорт може зробити лише адміністратор.</p>
+  {% endif %}
+</section>
+{% else %}
+<section class="stats">
+  <div class="stat"><span class="value">{{ counts.attributes }}</span><span class="label">стихій</span></div>
+  <div class="stat"><span class="value">{{ counts.draft }}</span><span class="label">агентів у чернетках</span></div>
+  <div class="stat"><span class="value">{{ counts.published }}</span><span class="label">опубліковано</span></div>
+  <div class="stat"><span class="value">{{ versions.draft }} / {{ versions.published }}</span><span class="label">версія чернеток / опублікованого</span></div>
+</section>
+
+{% if problems %}
+<section class="card warn">
+  <h2>Проблеми в даних</h2>
+  <ul>{% for problem in problems %}<li>{{ problem }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>Агенти</h2>
+  <table class="table">
+    <thead><tr><th>Агент</th><th>Стихія</th><th>Стан</th></tr></thead>
+    <tbody>
+    {% for agent in agents %}
+      <tr>
+        <td><strong>{{ agent.name }}</strong> <span class="muted mono">{{ agent.key }}</span></td>
+        <td>{{ agent.attribute }}</td>
+        <td>
+          {% set status = agent.status %}
+          {% if status is none or status.published_revision is none %}
+            <span class="badge badge-draft">лише чернетка</span>
+          {% elif status.has_unpublished_changes %}
+            <span class="badge badge-changed">є неопубліковані зміни</span>
+          {% else %}
+            <span class="badge badge-published">опубліковано</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">Редагування агентів з'явиться в наступних оновленнях панелі.</p>
+</section>
+{% endif %}
+{% endblock %}
