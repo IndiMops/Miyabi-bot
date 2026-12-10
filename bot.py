@@ -7,7 +7,7 @@ from discord.ext import commands, tasks
 from utils.commands import set_commands
 from utils.config import Config
 from utils.logger import logger
-from utils.misc import get_version
+from utils.misc import get_release_version
 
 
 def is_disabled_extension(module: str, disabled_folders: list[str]) -> bool:
@@ -51,7 +51,7 @@ async def on_ready() -> None:
 @tasks.loop(seconds=30)
 async def change_status():
     statuses = (
-        discord.Game(name=f"/help | {get_version(Config.PUBLIC.bot.version)}"),
+        discord.Game(name=f"/help | v{get_release_version(Config.PUBLIC.bot.version)}"),
         discord.Activity(
             type=discord.ActivityType.watching,
             name=f"{len(bot.guilds)} servers",

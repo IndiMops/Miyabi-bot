@@ -83,10 +83,11 @@ tree handler; they are handled by the view's own `on_error`.
 
 Every 30 seconds the presence status alternates between:
 
-- `/help | dev-<short Git hash>`;
+- `/help | v<release version>`, for example `/help | v0.3.0`;
 - `<count> servers`.
 
-If Git is unavailable, `bot.version` from `config.json` is used.
+The status shows `get_release_version`: `BOT_VERSION` without its `+<commit>`
+build part, or `bot.version` from `config.json`. It never shows a Git hash.
 
 ## Responsibility boundaries
 

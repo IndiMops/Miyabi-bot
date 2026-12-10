@@ -94,7 +94,10 @@ message (unless `STATUS_MESSAGE_ID` is set). Do not use `-v` on the server.
 ## Version
 
 `config.json → bot.version` is the canonical release version (the release
-workflow requires the tag to match it). The bot shows, in order:
+workflow requires the tag to match it). The presence status shows only the
+release version (`BOT_VERSION` without `+<commit>`, otherwise `bot.version`).
+The full build version (`get_version`, used by the image label and the smoke
+test) is, in order:
 
 1. `BOT_VERSION` from the image (build argument);
 2. `dev-<short hash>` when running from a Git checkout (queried once per

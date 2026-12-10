@@ -51,6 +51,19 @@ class GetVersionTests(unittest.TestCase):
         with mock.patch.object(misc.subprocess, "check_output", side_effect=error):
             self.assertEqual(misc.get_version("0.0.1"), "0.0.1")
 
+    def test_release_version_drops_the_build_commit(self) -> None:
+        os.environ["BOT_VERSION"] = "0.3.0+1c09b28"
+        self.assertEqual(misc.get_release_version("0.0.1"), "0.3.0")
+
+    def test_release_version_keeps_a_plain_build_version(self) -> None:
+        os.environ["BOT_VERSION"] = "0.3.0"
+        self.assertEqual(misc.get_release_version("0.0.1"), "0.3.0")
+
+    def test_release_version_never_shows_a_git_hash(self) -> None:
+        with mock.patch.object(misc.subprocess, "check_output") as check_output:
+            self.assertEqual(misc.get_release_version("0.3.0"), "0.3.0")
+        check_output.assert_not_called()
+
     def test_real_process_without_git_on_path(self) -> None:
         # Mirrors the Docker image: no git executable and no BOT_VERSION.
         env = {
