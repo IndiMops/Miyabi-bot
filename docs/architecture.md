@@ -24,11 +24,16 @@ Miyabi-bot/
 │   ├── dev/                  # demo deep-menu
 │   └── wiki/
 │       └── characters/
-│           ├── menu.py       # root tree registry
-│           ├── routes.py     # keys, aliases, and breadcrumbs
-│           ├── sections.py   # Section: a select tab with its pages
-│           └── agents/       # one package per character, one module per section
-│                             # (rules: docs/agent-template.md)
+│           ├── menu.py       # main page + the tree built from wiki data
+│           └── routes.py     # AgentRoute, aliases, search (routes from data)
+├── wiki/                     # wiki content as data (plan block C)
+│   ├── models.py             # Pydantic Agent/Section/Page/Field, Attribute
+│   ├── loader.py             # loads and cross-checks wiki/content/
+│   ├── builder.py            # data -> page embeds, tabs, AgentRoute
+│   ├── registry.py           # NavTree: node registry of /characters
+│   └── content/
+│       ├── attributes.json   # attribute branches in menu order
+│       └── agents/*.json     # one file per agent (rules: docs/agent-template.md)
 ├── views/
 │   ├── nav.py                # nested select menus
 │   └── pagination.py         # button pagination
@@ -83,10 +88,11 @@ tree handler; they are handled by the view's own `on_error`.
 
 Every 30 seconds the presence status alternates between:
 
-- `/help | dev-<short Git hash>`;
+- `/help | v<release version>`, for example `/help | v0.3.0`;
 - `<count> servers`.
 
-If Git is unavailable, `bot.version` from `config.json` is used.
+The status shows `get_release_version`: `BOT_VERSION` without its `+<commit>`
+build part, or `bot.version` from `config.json`. It never shows a Git hash.
 
 ## Responsibility boundaries
 
@@ -210,6 +216,36 @@ For nested nodes `NavSelect` shows at most 24 children and adds `Back` as the
 matching number of embeds. Pagination switches both the embed and the slice of
 select options at once, and the page number is preserved when navigating into
 an item and returning via `Back`.
+
+## Wiki data (block C)
+
+The `wiki/` package describes wiki content as data instead of code:
+
+- `wiki/models.py` — Pydantic models `Agent` → `Section` → `Page` →
+  `Field`/`Link`. They reject unknown keys and check the Discord limits
+  (title, description, 25 fields, field sizes, 5 link buttons, select option
+  texts) and that images are stable `https` links, so a broken data file fails
+  when it is loaded or tested.
+- `wiki/loader.py` — loads `wiki/content/agents/*.json` (one file per agent)
+  and checks that agent keys, section keys and search terms are unique.
+- `wiki/builder.py` — builds the page embeds (full titles with "— i/n",
+  author, thumbnail, footer, link buttons), the section tabs and the
+  `AgentRoute`; `AgentMenu` exposes one agent through the navigation contract
+  above.
+- `wiki/registry.py` — `NavTree` keeps every `/characters` node (main page,
+  attribute pages, agents, sections) in one dictionary and serves the
+  navigation contract, including `get_shortcuts` and
+  `NAV_CONTROLS_AS_BUTTONS`. `embeds/wiki/characters/menu.py` defines only the
+  main page and creates the tree; `routes.py` builds `AGENT_ROUTES` from the
+  same data (attribute menu order, then file order).
+- `wiki/content/attributes.json` — the attribute branches (label, emoji,
+  description, list heading, placeholder, shortcut label, optional images).
+
+The content is loaded once per process (`load_content`). A new agent is one
+data file and a new attribute one entry in `attributes.json`; no code changes.
+The seven agents were moved from code to data in plan task C4 with a script
+that rebuilt every page and compared it with the original; the whole tree
+(57 nodes, routes and shortcuts) was identical.
 
 ## Technical notes
 

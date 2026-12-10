@@ -1,0 +1,630 @@
+{
+  "key": "Remielle",
+  "name": "Ремієль Дан",
+  "attribute": "lumiflux",
+  "aliases": [
+    "Ремієль",
+    "Ремієлла",
+    "Ремі",
+    "Remielle",
+    "Remielle Dan",
+    "Remie",
+    "Ramiel"
+  ],
+  "author_name": "Ремієль Дан",
+  "author_icon_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/32/Message_Remielle_Dan_Icon.png/revision/latest?cb=20260729184027",
+  "thumbnail_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/ce/Agent_Remielle_Dan_Icon.png/revision/latest?cb=20260730003256",
+  "wiki_url": "https://zenless-zone-zero.fandom.com/wiki/Remielle_Dan",
+  "list_label": "Ремієль Дан",
+  "list_summary": "Anomaly-агентка, що посилює Anomaly союзників через Refringe і б'ється поза полем у Phase Flow.",
+  "placeholder": "Оберіть розділ про Ремієль...",
+  "sections": [
+    {
+      "key": "RemielleBasicInfo",
+      "label": "Основна інформація",
+      "summary": "Огляд персонажа",
+      "pages": [
+        {
+          "name": "Огляд",
+          "description": "Remielle Dan — одна з перших семи, хто отримав титул Void Hunter, колишній Lieutenant Colonel Guard of Staves, а тепер учасниця таємної організації Covenant of Dayat. Її титул — «Void Hunter: Temporal Lumiflux».\n\nУ бою вона — Anomaly-агент першого атрибуту Lumiflux: її шкода бере атрибут наступного агента в загоні, вона посилює Anomaly союзників через Refringe і може воювати поза полем у стані Phase Flow.",
+          "fields": [
+            {
+              "name": "Ранг:",
+              "value": "<:Icon_AgentRank_S:1530870923085742111>",
+              "inline": true
+            },
+            {
+              "name": "Атрибут:",
+              "value": "Lumiflux",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація:",
+              "value": "<:Icon_Anomaly:1530871749804036136> Аномалія",
+              "inline": true
+            },
+            {
+              "name": "Фракція:",
+              "value": "Covenant of Dayat",
+              "inline": true
+            },
+            {
+              "name": "Тип атаки:",
+              "value": "Slash",
+              "inline": true
+            },
+            {
+              "name": "Бойова роль:",
+              "value": "Anomaly, підсилення Anomaly загону",
+              "inline": true
+            },
+            {
+              "name": "Реліз:",
+              "value": "<t:1785326400:D> (версія 3.1)",
+              "inline": true
+            },
+            {
+              "name": "Отримання:",
+              "value": "Лімітований агент, Exclusive Channel «Paradise Regained»",
+              "inline": true
+            },
+            {
+              "name": "Ексклюзивний W-Engine:",
+              "value": "[Ode of Resurrected Wings](https://zenless-zone-zero.fandom.com/wiki/Ode_of_Resurrected_Wings)",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/b1/Agent_Remielle_Dan_Portrait.png/revision/latest/scale-to-width-down/1280?cb=20260729034304"
+        },
+        {
+          "name": "Характеристики",
+          "description": "*Характеристики на 60 рівні з повністю відкритим Core Skill F, без W-Engine і Drive Discs.*",
+          "fields": [
+            {
+              "name": "⠀",
+              "value": "- HP: 7 482\n- ATK: 823\n- DEF: 600\n- Impact: 83\n- CRIT Rate: 5%\n- CRIT DMG: 50%",
+              "inline": true
+            },
+            {
+              "name": "⠀",
+              "value": "- Anomaly Mastery: 115\n- Anomaly Proficiency: 170\n- PEN Ratio: 0%\n- Energy Regen: 1,2",
+              "inline": true
+            },
+            {
+              "name": "Технічна примітка",
+              "value": "Без бонусів Core Skill на 60 рівні: ATK 748 і Anomaly Proficiency 116.\n\nCore Skill F сумарно надає:\n- +75 Base ATK\n- +54 Anomaly Proficiency.\n\n*Тому в одних базах видно 748 ATK і 116 AP, а в інших — 823 ATK і 170 AP.*"
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/bf/Season_3_-_Character_Reveal_Remielle.png/revision/latest/scale-to-width-down/1280?cb=20260527063718"
+        }
+      ]
+    },
+    {
+      "key": "RemielleCombatMechanics",
+      "label": "Бойові механіки",
+      "summary": "Особливості бою",
+      "pages": [
+        {
+          "name": "Стиль гри",
+          "description": "Remielle — Anomaly-агент, який здебільшого б'ється поза полем і робить Attribute Anomaly союзників сильнішими. Її кіт тримається на чотирьох елементах:",
+          "fields": [
+            {
+              "name": "Lumiflux і Refringe",
+              "value": "Її атаки накладають Lumiflux Buildup; Anomaly, що спрацьовує на такому ворогові, стає Refringed і завдає більше шкоди."
+            },
+            {
+              "name": "Floating Radiance",
+              "value": "Ресурс (максимум 120). На повній шкалі Remielle може перейти в Phase Flow."
+            },
+            {
+              "name": "Phase Flow",
+              "value": "Стан, у якому Remielle сама атакує поза полем, поки витрачається Floating Radiance."
+            },
+            {
+              "name": "Voidflare і Luminize",
+              "value": "Refringe дає Voidflare (до 3); її сильні атаки перетворюють їх на шкоду Attribute Anomaly — Luminize."
+            },
+            {
+              "name": "Спрощений бойовий цикл:",
+              "value": "1. Basic Attack накопичити 120 Floating Radiance; EX Special Attack накладає Lumiflux Buildup.\n2. Після Special Attack затиснути Special Attack (Stance Shift) і змінити агента — Remielle входить у Phase Flow (+18% DMG загону на 60 с).\n3. Союзники викликають Anomaly на ворогах з Lumiflux Buildup — Refringe дає Voidflare.\n4. Після 3 Refringe (або коли Floating Radiance скінчиться і є Voidflare) повернути Remielle: вона виходить з Assist: Flower & Feather Dance (Luminize).\n5. Затиснути Basic Attack: Fleeting Grace — ще Luminize і знову повна Floating Radiance.\n6. Повторити цикл."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/46/Agent_Mechanics_Intro_Remielle_1.png/revision/latest/scale-to-width-down/800?cb=20260723051633"
+        },
+        {
+          "name": "Lumiflux і Refringe",
+          "description": "Lumiflux — новий атрибут без власного типу шкоди та без власної Anomaly.",
+          "fields": [
+            {
+              "name": "Attribute Flux",
+              "value": "На початку бою атрибут Remielle підлаштовується під базовий атрибут наступного агента в загоні, і її Lumiflux DMG рахується як шкода цього атрибуту. Приклад: загін Remielle + Piper — вона завдає Physical DMG."
+            },
+            {
+              "name": "Lumiflux Buildup",
+              "value": "Lumiflux DMG не накопичує Anomaly Buildup. Натомість окремі навички напряму накладають Lumiflux Buildup:\n- 4-й удар Basic Attack: Leap — 1;\n- EX Special Attack: Ode to Dawn — 2;\n- Chain Attack: Interwoven Dance Steps — 2;\n- частина атак у стані Phase Flow."
+            },
+            {
+              "name": "Refringe",
+              "value": "Якщо ворог має Lumiflux Buildup і от-от отримає Anomaly, ця Anomaly стає Refringed: її Anomaly Effect Strength зростає залежно від Refringe Coefficient того, хто наклав Lumiflux Buildup, тож уся шкода Anomaly збільшується."
+            },
+            {
+              "name": "Refringe Coefficient",
+              "value": "0.02% від Anomaly Proficiency Remielle; +10%, якщо в загоні 3 Anomaly агенти (з M2 — ще +20%)."
+            },
+            {
+              "name": "Prismatic (Additional Ability)",
+              "value": "Разом з Lumiflux Buildup Remielle накладає Prismatic: атаки загону по такому ворогу мають +15% Anomaly Buildup Rate (ще 8 с після зняття)."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/ce/Agent_Mechanics_Intro_Remielle_2.png/revision/latest/scale-to-width-down/800?cb=20260723051627"
+        },
+        {
+          "name": "Floating Radiance і Phase Flow",
+          "description": "Floating Radiance — ресурс Remielle (максимум **120**), який живить її бій поза полем.",
+          "fields": [
+            {
+              "name": "Як накопичується",
+              "value": "- Basic Attack: Leap — 5 / 5 / 15 / 35 за удари 1–4;\n- Basic Attack: Solo Dance — 30;\n- Rainbow's End і Fleeting Grace — 120 після завершення."
+            },
+            {
+              "name": "Вхід у Phase Flow",
+              "value": "На 120 Floating Radiance затисніть Special Attack після Special або EX Special Attack (Stance Shift) і змініть агента. Якщо Special/EX влучає по Stunned ворогу, достатньо змінити агента під час атаки. Без зміни агента Remielle просто б'є вниз і приземляється."
+            },
+            {
+              "name": "Що відбувається",
+              "value": "- загін отримує +18% DMG на 60 с (Lv.12);\n- Remielle сама атакує поза полем і накладає Lumiflux Buildup;\n- Floating Radiance поступово витрачається;\n- збережені Voidflare зникають на вході;\n- повернути Remielle можна лише через Chain Attack."
+            },
+            {
+              "name": "Вихід",
+              "value": "Після 3 Refringe за один Phase Flow або якщо Floating Radiance скінчилась і є хоча б 1 Voidflare, звичайна зміна знову доступна: Remielle заходить з Assist: Flower & Feather Dance. Phase Flow також завершується без Floating Radiance або поза боєм."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/bb/Agent_Mechanics_Intro_Remielle_3.png/revision/latest/scale-to-width-down/800?cb=20260723051623"
+        },
+        {
+          "name": "Voidflare і Luminize",
+          "description": "Voidflare — заряди, які Remielle отримує від Refringe, а Luminize — шкода, якою вона їх реалізує.",
+          "fields": [
+            {
+              "name": "Voidflare",
+              "value": "Коли Remielle викликає Refringe через союзника, вона отримує Voidflare, сила якого залежить від посиленої Anomaly Effect Strength цієї Anomaly. Зберігаються 3 останні."
+            },
+            {
+              "name": "Luminize",
+              "value": "Після влучання Assist: Flower & Feather Dance, Ultimate, Rainbow's End або Fleeting Grace Remielle завдає Attribute Anomaly DMG за силою всіх збережених Voidflare. Множник навички зростає ще на 0.2% за кожну одиницю Anomaly Proficiency (Core Skill F)."
+            },
+            {
+              "name": "Множники Luminize (Lv.12)",
+              "value": "Rainbow's End — 160%\nFleeting Grace — 320%\nFlower & Feather Dance — 320%\nUltimate — 336%",
+              "inline": true
+            },
+            {
+              "name": "Коли Voidflare зникають",
+              "value": "Після Rainbow's End або Fleeting Grace і на вході в Phase Flow. Assist і Ultimate їх не витрачають.",
+              "inline": true
+            },
+            {
+              "name": "Luminous Reflection",
+              "value": "Assist: Flower & Feather Dance і Chain Attack дають Luminous Reflection: наступна Rainbow's End стає сильнішою Fleeting Grace."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RemielleSkills",
+      "label": "Навички",
+      "summary": "Набір навичок",
+      "pages": [
+        {
+          "name": "Basic Attack",
+          "description": "Уся шкода Remielle — Lumiflux DMG (атрибут бере від наступного агента в загоні).",
+          "fields": [
+            {
+              "name": "Basic Attack: Leap",
+              "value": "До 4 ударів уперед. Влучання дають Floating Radiance (5 / 5 / 15 / 35), 4-й удар накладає 1 Lumiflux Buildup.\n**Lv.12:** 63.1% / 109.5% / 169% / 501.6%."
+            },
+            {
+              "name": "Basic Attack: Solo Dance",
+              "value": "Затиснути Basic Attack: удар по області попереду, +30 Floating Radiance.\n**Lv.12:** 193.3%."
+            },
+            {
+              "name": "Basic Attack: Rainbow's End",
+              "value": "Затиснути Basic Attack, коли є Voidflare: потужна атака по великій області. Дає 120 Floating Radiance, запускає Luminize і витрачає всі Voidflare.\n**Lv.12:** 390.8%, Luminize — 160%."
+            },
+            {
+              "name": "Basic Attack: Fleeting Grace",
+              "value": "Посилена Rainbow's End у стані Luminous Reflection (після Assist: Flower & Feather Dance або Chain Attack). Ті самі ефекти, більша шкода.\n**Lv.12:** 1194.5%, Luminize — 320%."
+            }
+          ]
+        },
+        {
+          "name": "Dodge",
+          "description": "Ухилення та атаки після нього.",
+          "fields": [
+            {
+              "name": "Dodge: Retreating Light",
+              "value": "Швидкий ривок-ухилення з невразливістю."
+            },
+            {
+              "name": "Dash Attack: Keen Light",
+              "value": "Basic Attack під час ухилення: швидкий удар уперед.\n**Lv.12:** 78.6%."
+            },
+            {
+              "name": "Dodge Counter: Mirrored Shadow",
+              "value": "Basic Attack після Perfect Dodge: потужний удар по цілі, невразливість.\n**Lv.12:** 429%."
+            }
+          ]
+        },
+        {
+          "name": "Assist",
+          "description": "Remielle має Defensive Assist і окремий Assist для повернення з Phase Flow.",
+          "fields": [
+            {
+              "name": "Quick Assist: Featherglow Rebirth",
+              "value": "Коли активного агента підкинуто: удар по цілі, невразливість.\n**Lv.12:** 65.5%."
+            },
+            {
+              "name": "Defensive Assist: Fleeting Light",
+              "value": "Парирує атаку ворога й завдає великого Daze, невразливість.\n**Lv.12 Daze:** Light — 407.7%, Heavy — 514.4%, Chain — 250.4%."
+            },
+            {
+              "name": "Assist Follow-Up: Awakening Glimmer",
+              "value": "Basic Attack після Defensive Assist: серія ударів по цілі, невразливість.\n**Lv.12:** 762.8%."
+            },
+            {
+              "name": "Assist: Flower & Feather Dance",
+              "value": "Вихід на поле з атакою по великій області (автоматично після Phase Flow). Коштує 40 Floating Radiance, але безкоштовна, якщо її лишилося 90 або менше. Дає Luminous Reflection, подовжує Stun ворога на 3 с (раз за Stun), запускає Luminize, невразливість.\n**Lv.12:** 907.8%, Luminize — 320%."
+            }
+          ]
+        },
+        {
+          "name": "Special Attack",
+          "description": "Звичайна атака, EX і вхід у Phase Flow.",
+          "fields": [
+            {
+              "name": "Special Attack: Sliver of Light",
+              "value": "Дальня атака вперед.\n**Lv.12:** 100.5%."
+            },
+            {
+              "name": "EX Special Attack: Ode to Dawn",
+              "value": "Потужна атака по великій області, накладає 2 Lumiflux Buildup, невразливість. Якщо на вході в бій у Remielle менше 60 Energy, вона відновлюється до 60 (в Investigation Zone — раз на 180 с).\n**Energy:** 60. **Lv.12:** 1443.1%."
+            },
+            {
+              "name": "Special Attack: Ode to Dawn - Radiant Turn",
+              "value": "На 120 Floating Radiance: затиснути Special Attack після Special/EX (Stance Shift) і змінити агента — Remielle входить у Phase Flow, загін отримує +18% DMG на 60 с.\n**Lv.12:** 329.7%.\n*Докладніше — у «Бойових механіках».*"
+            }
+          ]
+        },
+        {
+          "name": "Chain Attack / Ultimate",
+          "description": "Найсильніші атаки Remielle.",
+          "fields": [
+            {
+              "name": "Chain Attack: Interwoven Dance Steps",
+              "value": "Серія атак по великій області попереду, невразливість. Дає Luminous Reflection і після завершення накладає 2 Lumiflux Buildup. Це єдиний спосіб вивести Remielle на поле під час Phase Flow.\n**Lv.12:** 1570.6%."
+            },
+            {
+              "name": "Ultimate: Dazzling Curtain Call",
+              "value": "За максимального Decibel Rating: атака по великій області попереду, невразливість. Після влучання запускає Luminize.\n**Lv.12:** 4019.4%, Luminize — 336%."
+            }
+          ]
+        },
+        {
+          "name": "Core Skill",
+          "fields": [
+            {
+              "name": "Core Passive: Temporal Patterns = Stilled Colors",
+              "value": "- Refringe Coefficient = 0.02% від Anomaly Proficiency; +10%, якщо в загоні 3 Anomaly агенти;\n- Refringe через союзника дає Voidflare (зберігаються 3 останні);\n- Flower & Feather Dance, Ultimate, Rainbow's End і Fleeting Grace запускають Luminize: Attribute Anomaly DMG за силою Voidflare;\n- множник Luminize зростає на 0.1–0.2% за кожну одиницю Anomaly Proficiency (0.2% на Core Skill F);\n- Voidflare зникають на вході в Phase Flow і після Rainbow's End / Fleeting Grace."
+            },
+            {
+              "name": "Additional Ability: Invitation to Bloom",
+              "value": "**Умова:** у загоні є ще Anomaly агент або агент з тієї ж фракції.\n- за 1 / 2 / 3 Anomaly агентів у загоні: на вході в бій ATK усього загону +6% / 12% / 40% від початкового ATK Remielle (до 1 600), а її Daze у Phase Flow +6% / 12% / 35%;\n- разом з Lumiflux Buildup накладає Prismatic: +15% Anomaly Buildup Rate загону по цілі (ще 8 с після зняття)."
+            },
+            {
+              "name": "Бонуси Core Skill F",
+              "value": "+75 Base ATK і +54 Anomaly Proficiency (тричі по +25 ATK і +18 AP)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RemielleMindscapeCinema",
+      "label": "Mindscape Cinema",
+      "summary": "Рівні Mindscape",
+      "pages": [
+        {
+          "name": "M1–M2",
+          "description": "Кожен рівень Mindscape потребує 1 Agent Focus: Remielle.",
+          "fields": [
+            {
+              "name": "M1 — Naive Oath",
+              "value": "На вході в бій Remielle отримує 3 особливі Voidflare (в Investigation Zone — раз на 180 с). Luminize ігнорує 50% All-Attribute RES цілі. Assist: Flower & Feather Dance дає 200 Decibels (раз на 18 с). Поки Remielle в Phase Flow, Attribute Anomaly DMG інших агентів загону +10%.\n**Практичний вплив:** Luminize доступний одразу з початку бою й б'є значно сильніше."
+            },
+            {
+              "name": "M2 — Fall Into the Noise",
+              "value": "Refringe Coefficient +20%. Anomaly DMG Anomaly-агентів по ворогу з Prismatic ігнорує 15% DEF (ще 8 с після зняття Prismatic). У Phase Flow Remielle частіше атакує й накладає Lumiflux Buildup.\n**Практичний вплив:** сильніші Refringed Anomaly всього загону та швидший цикл Phase Flow."
+            }
+          ]
+        },
+        {
+          "name": "M3–M4",
+          "fields": [
+            {
+              "name": "M3 — The Garden of Diverging Time",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M4 — The Long Goodbye",
+              "value": "Множник шкоди Luminize +12%. Якщо Remielle витратить усі 3 особливі Voidflare, отримані на вході в бій, вона одразу отримує їх знову (один раз; ефект зникає після спрацювання або на вході в Phase Flow).\n**Практичний вплив:** ще одна сильна серія Luminize на початку бою."
+            }
+          ]
+        },
+        {
+          "name": "M5–M6",
+          "fields": [
+            {
+              "name": "M5 — To Drink Forgetfulness",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M6 — Lone Feather's Endless Flight",
+              "value": "Basic Attack: Rainbow's End і Fleeting Grace запускають Luminize двічі. Якщо 4-й удар Basic Attack влучає, після атаки Remielle отримує 3 особливі Voidflare; вони завдають 25% шкоди особливих Voidflare з початку бою.\n**Практичний вплив:** подвійний Luminize і Voidflare без очікування Refringe союзників."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RemielleProgression",
+      "label": "Прокачування",
+      "summary": "Матеріали й розвиток",
+      "pages": [
+        {
+          "name": "Рівень агента",
+          "description": "Рівні 1 → 60 потребують **900 000 EXP**. Між рівнями 10, 20, 30, 40 і 50 потрібна Promotion (наступна сторінка).",
+          "fields": [
+            {
+              "name": "Матеріали",
+              "value": "Senior Investigator Log ×300 (по 3 000 EXP)"
+            },
+            {
+              "name": "За діапазонами",
+              "value": "1 → 10: ×2\n10 → 20: ×8\n20 → 30: ×20\n30 → 40: ×45\n40 → 50: ×75\n50 → 60: ×150"
+            }
+          ]
+        },
+        {
+          "name": "Promotion",
+          "description": "Матеріали для підвищення рівневого ліміту (Anomaly Certification Seals).",
+          "fields": [
+            {
+              "name": "Lv.10",
+              "value": "Basic Anomaly Certification Seal ×4\nDenny ×24 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.20",
+              "value": "Advanced Anomaly Certification Seal ×12\nDenny ×56 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.30",
+              "value": "Advanced Anomaly Certification Seal ×20\nDenny ×120 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.40",
+              "value": "Controller Certification Seal ×10\nDenny ×200 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.50",
+              "value": "Controller Certification Seal ×20\nDenny ×400 000",
+              "inline": true
+            },
+            {
+              "name": "Разом",
+              "value": "Basic Anomaly Certification Seal ×4\nAdvanced Anomaly Certification Seal ×32\nController Certification Seal ×30\nDenny ×800 000",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Навички та Core Skill",
+          "description": "П'ять основних навичок: Basic Attack, Dodge, Assist, Special Attack, Chain Attack.",
+          "fields": [
+            {
+              "name": "Одна навичка 1 → 12",
+              "value": "Basic Lumiflux Chip ×5\nAdvanced Lumiflux Chip ×15\nSpecialized Lumiflux Chip ×50\nHamster Cage Pass ×1\nDenny ×500 000",
+              "inline": true
+            },
+            {
+              "name": "Усі 5 навичок",
+              "value": "Basic Lumiflux Chip ×25\nAdvanced Lumiflux Chip ×75\nSpecialized Lumiflux Chip ×250\nHamster Cage Pass ×5\nDenny ×2 500 000",
+              "inline": true
+            },
+            {
+              "name": "Core Skill до F",
+              "value": "Higher Dimensional Data: Deep Erosion Circuit ×60\nTimeworn Husk ×9\nDenny ×405 000"
+            },
+            {
+              "name": "Core Skill за рівнями",
+              "value": "A (Lv.15): Denny ×5 000\nB (Lv.25): Deep Erosion Circuit ×2 · Denny ×12 000\nC (Lv.35): Deep Erosion Circuit ×4 · Denny ×28 000\nD (Lv.45): Deep Erosion Circuit ×9 · Timeworn Husk ×2 · Denny ×60 000\nE (Lv.55): Deep Erosion Circuit ×15 · Timeworn Husk ×3 · Denny ×100 000\nF (Lv.60): Deep Erosion Circuit ×30 · Timeworn Husk ×4 · Denny ×200 000"
+            }
+          ]
+        },
+        {
+          "name": "Загальна вартість",
+          "description": "Усе для рівня 60, усіх навичок 12 і Core Skill F (без W-Engine і Drive Discs).",
+          "fields": [
+            {
+              "name": "EXP",
+              "value": "Senior Investigator Log ×300",
+              "inline": true
+            },
+            {
+              "name": "Promotion",
+              "value": "Basic Anomaly Certification Seal ×4\nAdvanced Anomaly Certification Seal ×32\nController Certification Seal ×30",
+              "inline": true
+            },
+            {
+              "name": "Навички",
+              "value": "Basic Lumiflux Chip ×25\nAdvanced Lumiflux Chip ×75\nSpecialized Lumiflux Chip ×250\nHamster Cage Pass ×5",
+              "inline": true
+            },
+            {
+              "name": "Core Skill",
+              "value": "Higher Dimensional Data: Deep Erosion Circuit ×60\nTimeworn Husk ×9",
+              "inline": true
+            },
+            {
+              "name": "Denny",
+              "value": "×3 705 000 (Promotion 800 000 + навички 2 500 000 + Core Skill 405 000)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RemielleProfile",
+      "label": "Профіль",
+      "summary": "Історія та дані",
+      "pages": [
+        {
+          "name": "Біографія",
+          "description": "Remielle Dan — одна з першого покоління Void Hunter. Ще дитиною вона вражала здатністю швидко опановувати будь-яку науку чи навичку, дуже рано потрапила до Guard of Staves, одразу стала Lieutenant Colonel і отримала зброю Void Hunter — «Thaumiel».\n\nРазом із Colonel Beliora Vike та лідером Falkenhayn Mercenary Troupe вона відтіснила Dark Wall і після цієї битви здобула титул Void Hunter. Під час секретної операції, відомої як Day of Silence, її вважали загиблою, — проте Remielle жива й тепер діє в таємній організації Covenant of Dayat.\n\nЗ людьми вона завжди мила й усміхнена, любить жартома дражнити співрозмовників і легко скорочує дистанцію, але водночас тримає всіх на відстані. За цією легкістю ховається глибока самотність: Remielle опинилася поза своїм часом і багато чого в сучасному світі не знає.",
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/1/1b/Mindscape_Remielle_Dan_Full.png/revision/latest/scale-to-width-down/1280?cb=20260731001807"
+        },
+        {
+          "name": "Особисті дані",
+          "fields": [
+            {
+              "name": "Повне ім'я",
+              "value": "Remielle Dan",
+              "inline": true
+            },
+            {
+              "name": "Інші імена",
+              "value": "Ramiel (вигадане), Remie",
+              "inline": true
+            },
+            {
+              "name": "Стать",
+              "value": "Жіноча",
+              "inline": true
+            },
+            {
+              "name": "Вид",
+              "value": "Thiren (крилата)",
+              "inline": true
+            },
+            {
+              "name": "Зріст",
+              "value": "167 см",
+              "inline": true
+            },
+            {
+              "name": "День народження",
+              "value": "14 березня",
+              "inline": true
+            },
+            {
+              "name": "Фракція",
+              "value": "Covenant of Dayat",
+              "inline": true
+            },
+            {
+              "name": "Належність",
+              "value": "Void Hunters; раніше Guard of Staves",
+              "inline": true
+            },
+            {
+              "name": "Звання",
+              "value": "Lieutenant Colonel",
+              "inline": true
+            },
+            {
+              "name": "Титул",
+              "value": "Void Hunter: Temporal Lumiflux",
+              "inline": true
+            },
+            {
+              "name": "Зброя",
+              "value": "Thaumiel",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/8e/ID_Remielle_Dan.png/revision/latest/scale-to-width-down/1280?cb=20260904082818"
+        },
+        {
+          "name": "Озвучення та костюми",
+          "fields": [
+            {
+              "name": "Китайська",
+              "value": "Cucu (醋醋)",
+              "inline": true
+            },
+            {
+              "name": "Англійська",
+              "value": "Amber Lee Connors",
+              "inline": true
+            },
+            {
+              "name": "Японська",
+              "value": "Saori Ōnishi (大西沙織)",
+              "inline": true
+            },
+            {
+              "name": "Корейська",
+              "value": "Chae-rim (채림)",
+              "inline": true
+            },
+            {
+              "name": "Костюми",
+              "value": "**Feathered Murmurs** — стандартний.\n**Moonlight Whispers** — платний S-костюм з Today's Outfit, разом з варіантом (Veil) ([відео](https://www.youtube.com/watch?v=K_np6nC98Ls)).\n**Seashade Pas Seul** — платний S-костюм з Today's Outfit ([відео](https://www.youtube.com/watch?v=K6waHWwB4Zg))."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/6/6f/Agent_Remielle_Dan_Moonlight_Whispers_Portrait.png/revision/latest/scale-to-width-down/1280?cb=20260729061408"
+        },
+        {
+          "name": "Медіа",
+          "description": "Офіційні відео про Remielle — кнопки під повідомленням.",
+          "fields": [
+            {
+              "name": "Відео Zenless Zone Zero",
+              "value": "**Agent Record** — коротке представлення агента.\n**Animated Short Film** «Day of Silence» — анімаційний ролик.\n**Character Demo** «Just Like Old Times» — демонстрація бою.\n**EP** «Two to Tango» — музичний ролик.\n**For Display Only** — короткий ролик з Remielle."
+            },
+            {
+              "name": "Ще",
+              "value": "[Behind the Design of Remielle | ZTALK](https://www.youtube.com/watch?v=ZDF7WGT6VZs) — про створення персонажа."
+            }
+          ],
+          "links": [
+            {
+              "label": "Agent Record",
+              "url": "https://www.youtube.com/watch?v=bMFia8pUrBo"
+            },
+            {
+              "label": "Animated Short",
+              "url": "https://www.youtube.com/watch?v=IYD25XaDBj8"
+            },
+            {
+              "label": "Character Demo",
+              "url": "https://www.youtube.com/watch?v=ZOHQFFSFtHc"
+            },
+            {
+              "label": "EP",
+              "url": "https://www.youtube.com/watch?v=U-is5u-WYVg"
+            },
+            {
+              "label": "For Display Only",
+              "url": "https://www.youtube.com/watch?v=lFofWrLO7Zk"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

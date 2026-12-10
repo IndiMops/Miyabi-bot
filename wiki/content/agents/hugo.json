@@ -1,0 +1,556 @@
+{
+  "key": "Hugo",
+  "name": "Гюго Влад",
+  "attribute": "ice",
+  "aliases": [
+    "Гюго",
+    "Хуго",
+    "Х'юго",
+    "Хуго Влад",
+    "Hugo",
+    "Hugo Vlad"
+  ],
+  "author_name": "Гюго Влад",
+  "author_icon_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/1/1a/Message_Hugo_Vlad_Icon.png/revision/latest?cb=20250514102500",
+  "thumbnail_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/99/Agent_Hugo_Vlad_Icon.png/revision/latest?cb=20260626021709",
+  "wiki_url": "https://zenless-zone-zero.fandom.com/wiki/Hugo_Vlad",
+  "list_label": "Гюго Влад",
+  "list_summary": "Ice Attack DPS з Mockingbird: Totalize у вікнах Stun, найкраще з двома Stun-агентами.",
+  "placeholder": "Оберіть розділ про Гюго...",
+  "sections": [
+    {
+      "key": "HugoBasicInfo",
+      "label": "Основна інформація",
+      "summary": "Огляд персонажа",
+      "pages": [
+        {
+          "name": "Огляд",
+          "description": "Hugo Vlad — лідер угруповання фантомних злодіїв Mockingbird і колишній напарник Lycaon. Публічно він колекціонер і власник успішної галереї, що обертається серед «еліти» New Eridu, а насправді викриває злочини багатих і корумпованих. За жорстокими й театральними словами ховається власне почуття справедливості.\n\nУ бою Hugo — Ice Attack DPS з косою, що стріляє крижаними променями. Він майже не стоїть на полі: Stun-агенти оглушують ворога, а Hugo виходить на Chain Attack і завершальним ударом EX Special Attack або Ultimate запускає Totalize — величезний бонус до шкоди, що тим більший, чим раніше у вікні Stun він спрацює.",
+          "fields": [
+            {
+              "name": "Ранг:",
+              "value": "<:Icon_AgentRank_S:1530870923085742111>",
+              "inline": true
+            },
+            {
+              "name": "Атрибут:",
+              "value": "<:Icon_Ice:1422213464071475302> Крижаний",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація:",
+              "value": "Attack",
+              "inline": true
+            },
+            {
+              "name": "Фракція:",
+              "value": "Mockingbird",
+              "inline": true
+            },
+            {
+              "name": "Тип атаки:",
+              "value": "Slash",
+              "inline": true
+            },
+            {
+              "name": "Бойова роль:",
+              "value": "Burst DPS у вікнах Stun",
+              "inline": true
+            },
+            {
+              "name": "Реліз:",
+              "value": "<t:1747224000:D> (версія 1.7)",
+              "inline": true
+            },
+            {
+              "name": "Отримання:",
+              "value": "Лімітований агент, Exclusive Channel «As Yesterday Dies»",
+              "inline": true
+            },
+            {
+              "name": "Ексклюзивний W-Engine:",
+              "value": "[Myriad Eclipse](https://zenless-zone-zero.fandom.com/wiki/Myriad_Eclipse)",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/5e/Mindscape_Hugo_Vlad_Full.png/revision/latest/scale-to-width-down/1280?cb=20250514091020"
+        },
+        {
+          "name": "Характеристики",
+          "description": "*Характеристики на 60 рівні з повністю відкритим Core Skill F, без W-Engine і Drive Discs.*",
+          "fields": [
+            {
+              "name": "⠀",
+              "value": "- HP: 7 940\n- ATK: 919\n- DEF: 616\n- Impact: 95\n- CRIT Rate: 19,4%\n- CRIT DMG: 50%",
+              "inline": true
+            },
+            {
+              "name": "⠀",
+              "value": "- Anomaly Mastery: 86\n- Anomaly Proficiency: 90\n- PEN Ratio: 0%\n- Energy Regen: 1,2",
+              "inline": true
+            },
+            {
+              "name": "Технічна примітка",
+              "value": "Без бонусів Core Skill на 60 рівні: ATK 844 і CRIT Rate 5%.\n\nCore Skill F сумарно надає:\n- +75 Base ATK;\n- +14,4% CRIT Rate (тричі по +25 ATK і +4,8%).\n\n*Тому одні бази показують 844 ATK і 5% CRIT Rate, а інші — 919 ATK і 19,4%: друга цифра враховує Core Skill.*"
+            },
+            {
+              "name": "ATK від Stun-агентів",
+              "value": "Core Passive додає ще **+300 ATK** з одним Stun-агентом у загоні і **+900 ATK** з двома (на Core Skill F). У таблиці цей бонус не врахований."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/5e/Agent_Hugo_Vlad_Portrait.png/revision/latest/scale-to-width-down/800?cb=20250423151417"
+        }
+      ]
+    },
+    {
+      "key": "HugoCombatMechanics",
+      "label": "Бойові механіки",
+      "summary": "Особливості бою",
+      "pages": [
+        {
+          "name": "Стиль гри",
+          "description": "Hugo — Burst DPS: більшу частину бою поле тримають Stun-агенти, а він виходить у вікно Stun і завдає всю шкоду за кілька секунд.",
+          "fields": [
+            {
+              "name": "Головне джерело шкоди",
+              "value": "**Totalize** — бонус до множника завершального удару EX Special Attack: Soul Hunter - Punishment або Ultimate: Blaspheme по оглушеному ворогу. Що більше часу Stun лишилося, то сильніший удар."
+            },
+            {
+              "name": "Що потрібно від загону",
+              "value": "Stun-агенти: кожен дає Hugo ATK через Core Passive (+300 / +900 за одного / двох), а Additional Ability вмикається, якщо в загоні є Stun-агент або ще один Ice-агент."
+            },
+            {
+              "name": "Спрощений бойовий цикл:",
+              "value": "1. Stun-агенти накопичують Daze, Hugo тим часом поза полем.\n2. Ворог оглушений — Chain Attack: Trick of Fate (вмикає Dark Abyss Reverb: +CRIT).\n3. За нагоди — друга Chain Attack Hugo в тому ж вікні Stun.\n4. Одразу EX Special Attack або Ultimate: завершальний удар запускає Totalize.\n5. Totalize завершує Stun, але повертає до 25% Daze — наступний Stun настає швидше.\n6. Повторити цикл."
+            },
+            {
+              "name": "Примітка",
+              "value": "*Не тягніть із Totalize: кожна секунда Stun, що минула до завершального удару, зменшує бонус.*"
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/23/Agent_Mechanics_Intro_Hugo_1.png/revision/latest/scale-to-width-down/800?cb=20250511123403"
+        },
+        {
+          "name": "Totalize",
+          "description": "Totalize — ефект Core Passive, на якому тримається шкода Hugo. Значення для Core Skill F.",
+          "fields": [
+            {
+              "name": "Як викликати",
+              "value": "Завершальний удар (Finishing Move) EX Special Attack: Soul Hunter - Punishment або Ultimate: Blaspheme влучає по ворогу під Stun. З M6 — також завершальний удар EX по ворогу без Stun."
+            },
+            {
+              "name": "Бонус до множника",
+              "value": "- базово **+1000%** до множника завершального удару;\n- **+280%** за кожну секунду Stun, що лишилася, у межах перших 5 с;\n- **+100%** за кожну секунду Stun між 5 і 15 с;\n- разом не більше **+3400%**."
+            },
+            {
+              "name": "Ціна",
+              "value": "Після Totalize Stun ворога одразу закінчується. Натомість ворог отримує Daze: 5% за кожну секунду Stun, що лишилася, але не більше 25% від максимального Daze."
+            },
+            {
+              "name": "Посилення",
+              "value": "- Additional Ability: +40% шкоди Totalize, +20 Energy, якщо Totalize від EX спрацював по звичайному ворогу (раз на 30 с);\n- EX по ворогу без Stun накопичує на 20% більше Daze;\n- M1, M2 і M6 посилюють Totalize ще більше."
+            },
+            {
+              "name": "Практичний вплив",
+              "value": "Найкраще спрацьовувати Totalize якомога раніше у вікні Stun, одразу після Chain Attack: так бонус максимальний, а повернений Daze наближає наступний Stun."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/7/7c/Agent_Mechanics_Intro_Hugo_2.png/revision/latest/scale-to-width-down/800?cb=20250511124218"
+        },
+        {
+          "name": "Dark Abyss Reverb і постріли",
+          "description": "Дві менші механіки Hugo: стан Dark Abyss Reverb з бонусом до CRIT і серії «удар косою + постріл».",
+          "fields": [
+            {
+              "name": "Dark Abyss Reverb",
+              "value": "Вмикається на 6 с, коли Chain Attack: Trick of Fate влучає по ворогу або атаки Hugo оглушують ворога; повторне спрацювання оновлює тривалість.\n**Ефект:** +12% CRIT Rate і +25% CRIT DMG.\nЗ M6 стан вмикає також кожен влучний постріл."
+            },
+            {
+              "name": "Удар і постріл",
+              "value": "4-й удар Basic Attack: Dark Abyss Quartet, Dodge Counter і Quick Assist закінчуються пострілом. Затисніть Basic Attack під час пострілу — вийде заряджений постріл (Charged Shot). Після будь-якого з них Basic Attack: Dark Abyss Concerto дає ще один удар косою з пострілом."
+            },
+            {
+              "name": "Захист під час пострілів",
+              "value": "Під час стрілецьких фаз Hugo має підвищений Anti-Interrupt і отримує на 40% менше шкоди."
+            },
+            {
+              "name": "Практичний вплив",
+              "value": "Постріли — заняття для Hugo поза вікном Stun, якщо загону нема чим іншим зайнятися. Постріл Chain Attack вважається Charged Shot, що важливо для M4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "HugoSkills",
+      "label": "Навички",
+      "summary": "Набір навичок",
+      "pages": [
+        {
+          "name": "Basic Attack",
+          "description": "Серія ударів косою, що завершується пострілом, і продовження серії.",
+          "fields": [
+            {
+              "name": "Basic Attack: Dark Abyss Quartet",
+              "value": "До 4 атак уперед, Physical та Ice DMG. 4-й удар — постріл; якщо затиснути Basic Attack, він стає зарядженим.\n**Особливість:** під час 4-го удару підвищений Anti-Interrupt і −40% отриманої шкоди.\n**Lv.12:** 87.1% / 148.9% / 340.1%; 4-й удар: косою — 298.7%, постріл — 118%, заряджений постріл — 236.8%."
+            },
+            {
+              "name": "Basic Attack: Dark Abyss Concerto",
+              "value": "Після 4-го удару Dark Abyss Quartet або пострілу Dodge Counter чи Quick Assist натисніть або затисніть Basic Attack: Hugo кидає косу вперед і стріляє, Ice DMG. Постріл теж можна зарядити.\n**Особливість:** підвищений Anti-Interrupt і −40% отриманої шкоди.\n**Lv.12:** удар косою — 287.5%, постріл — 173.6%, заряджений постріл — 342.2%."
+            }
+          ]
+        },
+        {
+          "name": "Dodge",
+          "description": "Ухилення та атаки після нього.",
+          "fields": [
+            {
+              "name": "Dodge: Phantasm",
+              "value": "Швидкий ривок-ухилення з невразливістю."
+            },
+            {
+              "name": "Dash Attack: Phantasm - Shatter",
+              "value": "Basic Attack під час ухилення: ривок з атакою по ворогах попереду, Physical DMG.\n**Lv.12:** 187%."
+            },
+            {
+              "name": "Dodge Counter: Phantasm - Slash",
+              "value": "Basic Attack після Perfect Dodge: серія ударів по ворогах попереду, Ice DMG. Затисніть Basic Attack — постріл, ще раз затисніть — заряджений постріл (шкода рахується як Basic Attack). Далі можна одразу продовжити 4-м ударом Dark Abyss Quartet.\n**Особливість:** невразливість під час ударів і відскоку; у стрілецькій фазі −40% отриманої шкоди.\n**Lv.12:** 492.3%; постріл — 324.9%, заряджений — 424.4%."
+            }
+          ]
+        },
+        {
+          "name": "Assist",
+          "description": "Hugo має Defensive Assist: парирування замість ухилення.",
+          "fields": [
+            {
+              "name": "Quick Assist: Elegy",
+              "value": "Assist, коли активного персонажа підкинуто: серія ударів, Ice DMG. Як і Dodge Counter, переходить у постріл і заряджений постріл (шкода Basic Attack) і продовжується 4-м ударом Dark Abyss Quartet.\n**Особливість:** невразливість під час ударів і відскоку; у стрілецькій фазі −40% отриманої шкоди.\n**Lv.12:** 209%; постріл — 250.1%, заряджений — 327.1%."
+            },
+            {
+              "name": "Defensive Assist: The End Has Not Come",
+              "value": "Assist перед ударом ворога по активному персонажу: парирує атаку й завдає великого Daze, невразливість.\n**Lv.12 Daze:** Light — 407.7%, Heavy — 514.4%, Chain — 250.4%."
+            },
+            {
+              "name": "Assist Follow-Up: Ace Reversal",
+              "value": "Basic Attack після Defensive Assist: ривок уперед і два удари косою, Ice DMG, невразливість. Далі можна одразу продовжити 4-м ударом Dark Abyss Quartet.\n**Lv.12:** 584.3%."
+            }
+          ]
+        },
+        {
+          "name": "Special Attack",
+          "description": "EX Special Attack — одне з двох джерел Totalize.",
+          "fields": [
+            {
+              "name": "Special Attack: Soul Hunter - Judgment",
+              "value": "Hugo розкручує косу й б'є вперед, Ice DMG. Підвищений Anti-Interrupt.\n**Lv.12:** 171.1%."
+            },
+            {
+              "name": "EX Special Attack: Soul Hunter - Punishment",
+              "value": "Розкручує косу й завершує потужним ударом, велика Ice DMG. Не вважається heavy attack; далі можна одразу продовжити 4-м ударом Dark Abyss Quartet. Невразливість.\n**Особливість:** завершальний удар по ворогу під Stun запускає Totalize; по ворогу без Stun накопичує на 20% більше Daze.\n**Energy:** 40. **Lv.12:** 747.2% (Daze 684%)."
+            }
+          ]
+        },
+        {
+          "name": "Chain Attack / Ultimate",
+          "description": "Найсильніші атаки Hugo.",
+          "fields": [
+            {
+              "name": "Chain Attack: Trick of Fate",
+              "value": "Ривок уперед з ударом косою по великій області, потім постріл, велика Ice DMG, невразливість.\n**Особливість:** влучання вмикає Dark Abyss Reverb; постріл вважається Charged Shot.\n**Lv.12:** удар косою — 1402.9%."
+            },
+            {
+              "name": "Ultimate: Blaspheme",
+              "value": "За максимального Decibel Rating: Hugo кидає косу в потужній атаці обертом і завершує Finishing Move, велика Ice DMG. Не вважається heavy attack; далі можна одразу продовжити 4-м ударом Dark Abyss Quartet. Невразливість.\n**Особливість:** завершальний удар по ворогу під Stun запускає Totalize.\n**Lv.12:** 3055%."
+            }
+          ]
+        },
+        {
+          "name": "Core Skill",
+          "fields": [
+            {
+              "name": "Core Passive: Terminating Verdict",
+              "value": "- Dark Abyss Reverb на 6 с після влучання Chain Attack: Trick of Fate або Stun від атак Hugo: +12% CRIT Rate і +25% CRIT DMG;\n- +ATK за Stun-агентів у загоні: 1 / 2 агенти — від +25 / +75 до +300 / +900 на Core Skill F;\n- Totalize: завершальний удар EX або Ultimate по ворогу під Stun отримує +1000% до множника, ще +280% за кожну секунду Stun у межах 5 с і +100% за секунду між 5 і 15 с (до +3400% на Core Skill F);\n- після Totalize Stun закінчується, ворог отримує 5% Daze за кожну секунду Stun, що лишилася (до 25%);\n- EX по ворогу без Stun накопичує на 20% більше Daze."
+            },
+            {
+              "name": "Additional Ability: Prelude to Finality",
+              "value": "**Умова:** у загоні є Stun-агент або агент того ж атрибута (Ice).\n- шкода Chain Attack: Trick of Fate +15%, по звичайних ворогах ще +35%;\n- шкода Totalize +40%;\n- EX, що запускає Totalize по звичайному ворогу, дає ще 20 Energy (раз на 30 с)."
+            },
+            {
+              "name": "Бонуси Core Skill F",
+              "value": "+75 Base ATK і +14,4% CRIT Rate (тричі по +25 ATK і +4,8% CRIT Rate)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "HugoMindscapeCinema",
+      "label": "Mindscape Cinema",
+      "summary": "Рівні Mindscape",
+      "pages": [
+        {
+          "name": "M1–M2",
+          "description": "Кожен рівень Mindscape потребує 1 Agent Focus: Hugo.",
+          "fields": [
+            {
+              "name": "M1 — Child of Hatred",
+              "value": "Totalize у стані Dark Abyss Reverb отримує ще +12% CRIT Rate і +30% CRIT DMG.\n**Практичний вплив:** Totalize після Chain Attack майже завжди в Reverb, тож це прямий бонус до головного удару й легший CRIT Rate."
+            },
+            {
+              "name": "M2 — The Child Within",
+              "value": "Totalize від Ultimate: Blaspheme не завершує Stun ворога. Крім того, Totalize ігнорує 15% DEF ворога.\n**Практичний вплив:** Ultimate можна використати на початку Stun, не забираючи у загону вікно оглушення."
+            }
+          ]
+        },
+        {
+          "name": "M3–M4",
+          "fields": [
+            {
+              "name": "M3 — Fruit of the Poisonous Tree",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M4 — Dramatic Theory",
+              "value": "Після влучання Charged Shot атаки Hugo по цій цілі ігнорують 12% її Ice RES протягом 15 с (повтор оновлює тривалість).\n**Практичний вплив:** постріл Chain Attack вважається Charged Shot, тож ефект легко тримати на кожному вікні Stun."
+            }
+          ]
+        },
+        {
+          "name": "M5–M6",
+          "fields": [
+            {
+              "name": "M5 — Nirvana",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M6 — Crown of Thorns",
+              "value": "Кожен влучний постріл вмикає Dark Abyss Reverb (до 6 с). Шкода будь-якого Totalize +60%. Завершальний удар EX Special Attack: Soul Hunter - Punishment запускає Totalize і по ворогу без Stun — з фіксованим бонусом +1000% до множника.\n**Практичний вплив:** Hugo отримує сильний удар і поза вікнами Stun, а кожен Totalize стає ще потужнішим."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "HugoProgression",
+      "label": "Прокачування",
+      "summary": "Матеріали й розвиток",
+      "pages": [
+        {
+          "name": "Рівень агента",
+          "description": "Рівні 1 → 60 потребують **900 000 EXP**. Між рівнями 10, 20, 30, 40 і 50 потрібна Promotion (наступна сторінка). Саме підвищення рівня Denny не коштує.",
+          "fields": [
+            {
+              "name": "Матеріали",
+              "value": "Senior Investigator Log ×300 (по 3 000 EXP)"
+            }
+          ]
+        },
+        {
+          "name": "Promotion",
+          "description": "Матеріали для підвищення рівневого ліміту (Attack Certification Seals).",
+          "fields": [
+            {
+              "name": "Lv.10",
+              "value": "Basic Attack Certification Seal ×4\nDenny ×24 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.20",
+              "value": "Advanced Attack Certification Seal ×12\nDenny ×56 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.30",
+              "value": "Advanced Attack Certification Seal ×20\nDenny ×120 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.40",
+              "value": "Pioneer's Certification Seal ×10\nDenny ×200 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.50",
+              "value": "Pioneer's Certification Seal ×20\nDenny ×400 000",
+              "inline": true
+            },
+            {
+              "name": "Разом",
+              "value": "Basic Attack Certification Seal ×4\nAdvanced Attack Certification Seal ×32\nPioneer's Certification Seal ×30\nDenny ×800 000",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Навички та Core Skill",
+          "description": "П'ять основних навичок: Basic Attack, Dodge, Assist, Special Attack, Chain Attack.",
+          "fields": [
+            {
+              "name": "Одна навичка 1 → 12",
+              "value": "Basic Freeze Chip ×5\nAdvanced Freeze Chip ×15\nSpecialized Freeze Chip ×50\nHamster Cage Pass ×1\nDenny ×500 000",
+              "inline": true
+            },
+            {
+              "name": "Усі 5 навичок",
+              "value": "Basic Freeze Chip ×25\nAdvanced Freeze Chip ×75\nSpecialized Freeze Chip ×250\nHamster Cage Pass ×5\nDenny ×2 500 000",
+              "inline": true
+            },
+            {
+              "name": "Core Skill до F",
+              "value": "Higher Dimensional Data: Murderous Obituary ×60\nFinale Dance Shoes ×9\nDenny ×405 000"
+            },
+            {
+              "name": "Core Skill за рівнями",
+              "value": "A: Denny ×5 000\nB: Murderous Obituary ×2 · Denny ×12 000\nC: Murderous Obituary ×4 · Denny ×28 000\nD: Murderous Obituary ×9 · Finale Dance Shoes ×2 · Denny ×60 000\nE: Murderous Obituary ×15 · Finale Dance Shoes ×3 · Denny ×100 000\nF: Murderous Obituary ×30 · Finale Dance Shoes ×4 · Denny ×200 000"
+            }
+          ]
+        },
+        {
+          "name": "Загальна вартість",
+          "description": "Усе для рівня 60, усіх навичок 12 і Core Skill F (без W-Engine і Drive Discs).",
+          "fields": [
+            {
+              "name": "EXP",
+              "value": "Senior Investigator Log ×300",
+              "inline": true
+            },
+            {
+              "name": "Promotion",
+              "value": "Basic Attack Certification Seal ×4\nAdvanced Attack Certification Seal ×32\nPioneer's Certification Seal ×30",
+              "inline": true
+            },
+            {
+              "name": "Навички",
+              "value": "Basic Freeze Chip ×25\nAdvanced Freeze Chip ×75\nSpecialized Freeze Chip ×250\nHamster Cage Pass ×5",
+              "inline": true
+            },
+            {
+              "name": "Core Skill",
+              "value": "Higher Dimensional Data: Murderous Obituary ×60\nFinale Dance Shoes ×9",
+              "inline": true
+            },
+            {
+              "name": "Denny",
+              "value": "×3 705 000 (Promotion 800 000 + навички 2 500 000 + Core Skill 405 000)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "HugoProfile",
+      "label": "Профіль",
+      "summary": "Історія та дані",
+      "pages": [
+        {
+          "name": "Біографія",
+          "description": "Hugo Vlad — лідер Mockingbird, угруповання фантомних злодіїв, що викриває злочини багатих і корумпованих. На людях він колекціонер мистецтва з успішною галереєю, який вільно почувається серед «еліти» New Eridu та членів TOPS. Його валіза перетворюється на косу, що стріляє крижаними променями, і ховає ще чимало знарядь.\n\nHugo — позашлюбний син Ravenlock, давньої родини TOPS. Мати відцуралася його через гетерохромію, а батько викупив хлопця й використав, щоб розпалити боротьбу між своїми дітьми за спадок. Єдина, хто була до нього добра, — зведена сестра Serena — загинула, а провину звалили на Hugo.\n\nВтікши з родини, він зустрів старого фантомного злодія Jack і його учня Lycaon. Після смерті Jack вони з Lycaon заснували Mockingbird, але згодом через непорозуміння Lycaon пішов. Пізніше Hugo взяв під опіку Vivian, яка нагадала йому Serena, і відродив угруповання.\n\nHugo говорить жорстоко й театрально, проте має власне почуття справедливості. Через гіпоглікемію йому доводиться їсти солодке, хоча після подій дитинства він його не переносить.",
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/45/Hugo_Vlad_Birthday_2025_Artwork.png/revision/latest/scale-to-width-down/800?cb=20250820062425"
+        },
+        {
+          "name": "Особисті дані",
+          "fields": [
+            {
+              "name": "Повне ім'я",
+              "value": "Hugo Vlad (від прізвища Ravenlock відмовився)",
+              "inline": true
+            },
+            {
+              "name": "Стать",
+              "value": "Чоловіча",
+              "inline": true
+            },
+            {
+              "name": "Зріст",
+              "value": "185 см",
+              "inline": true
+            },
+            {
+              "name": "День народження",
+              "value": "20 серпня",
+              "inline": true
+            },
+            {
+              "name": "Фракція",
+              "value": "Mockingbird (лідер)",
+              "inline": true
+            },
+            {
+              "name": "Рід занять",
+              "value": "Фантомний злодій; публічно — колекціонер і власник галереї",
+              "inline": true
+            },
+            {
+              "name": "Родина",
+              "value": "Родина Ravenlock (колишня); зведена сестра Serena (загинула)",
+              "inline": true
+            },
+            {
+              "name": "Наставник",
+              "value": "Jack, старий фантомний злодій",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a6/Hugo_Vlad_Birthday_2026_Artwork.png/revision/latest/scale-to-width-down/800?cb=20260820040346"
+        },
+        {
+          "name": "Озвучення та костюми",
+          "fields": [
+            {
+              "name": "Китайська",
+              "value": "Liang Dawei (梁达伟); юний Hugo — Li Chunyin (李春胤)",
+              "inline": true
+            },
+            {
+              "name": "Англійська",
+              "value": "Jimmie Yamaguchi",
+              "inline": true
+            },
+            {
+              "name": "Японська",
+              "value": "Jun Fukuyama (福山潤)",
+              "inline": true
+            },
+            {
+              "name": "Корейська",
+              "value": "Kim Hye-sung (김혜성)",
+              "inline": true
+            },
+            {
+              "name": "Костюми",
+              "value": "**Crownless Rebellion** — стандартний. Інших костюмів поки немає."
+            }
+          ]
+        },
+        {
+          "name": "Медіа",
+          "description": "Офіційні відео про Hugo — кнопки під повідомленням.",
+          "fields": [
+            {
+              "name": "Відео Zenless Zone Zero",
+              "value": "**Agent Record** — коротке представлення агента.\n**Character Demo** «Leading Man of the Apocalypse» — демонстрація бою.\n**Hugo EP** «My Curse, My Fate (Destin et malédiction)» — музичний кліп про минуле Hugo.\n**Exclusive Channel** «As Yesterday Dies» — ролик банера."
+            }
+          ],
+          "links": [
+            {
+              "label": "Agent Record",
+              "url": "https://www.youtube.com/watch?v=P3Q217Qte8g"
+            },
+            {
+              "label": "Character Demo",
+              "url": "https://www.youtube.com/watch?v=yWbFXxzHxk8"
+            },
+            {
+              "label": "Hugo EP",
+              "url": "https://www.youtube.com/watch?v=l7S3fTAZUgk"
+            },
+            {
+              "label": "Exclusive Channel",
+              "url": "https://www.youtube.com/watch?v=buetFosRvdU"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -11,9 +11,19 @@ These modules are loaded with `DEBUG=False`.
 
 | Command | Parameters | Response | Current state |
 |---|---|---|---|
-| `/info` | none | Ephemeral embed | Shows the name, version, update time, developer, support server, and GitHub. |
-| `/help` | `command?`, `category?` | Ephemeral embed/menu | Main help: overview, the `information` and `wiki` categories, detailed pages for `help`, `info`, and `characters`. |
+| `/info` | none | Ephemeral embed + link buttons | Version (linked to its GitHub release), update time, developer, and live data: servers, latency, uptime, command count, Python and discord.py versions. Links are buttons from `config.json → bot.info_links`; services that do not exist yet are disabled buttons marked «скоро». |
+| `/changelog` | `version?` | Ephemeral embed + link button | Release notes of the running version (or the latest release if that version is not released yet); `version` picks another release. |
+| `/help` | `command?`, `category?` | Ephemeral embed/menu | Main help: overview, the `information` and `wiki` categories, detailed pages for `help`, `info`, `changelog`, and `characters`. |
 | `/characters` | `agent?` | Ephemeral embed/menu | Interactive reference with a menu or a direct jump to an agent via autocomplete. |
+
+### `/changelog`
+
+Release notes come from the published GitHub releases of the repository in
+`bot.urls.github` (`utils/releases.py`). The bot fetches up to 30 releases on
+startup and every hour and keeps them in memory; the `version` autocomplete
+reads only that cache. If the cache is empty when the command runs, it tries
+one fetch. Markdown headings become bold lines and long notes are cut to fit
+the embed; the button opens the full release on GitHub.
 
 ### `/help`
 
@@ -53,7 +63,8 @@ Main
 ├── Fire agents
 │   └── Banyue
 ├── Ice agents
-│   └── Ellen Joe
+│   ├── Ellen Joe
+│   └── Hugo Vlad
 ├── Electric agents
 │   └── Alexandrina (Rina)
 ├── Ether agents

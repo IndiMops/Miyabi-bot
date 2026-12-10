@@ -3,8 +3,6 @@ import unittest
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from cogs.wiki.characters import CharactersCommand
-from embeds.wiki.characters import routes as routes_module
-from embeds.wiki.characters.agents import AliceEmbed
 from embeds.wiki.characters import (
     AGENT_ROUTES,
     AgentRoute,
@@ -12,14 +10,19 @@ from embeds.wiki.characters import (
     find_agent_route,
     search_agent_routes,
 )
+from embeds.wiki.characters import routes as routes_module
 from utils.config import Config
-from embeds.wiki.characters.menu import ATTRIBUTE_SHORTCUT_LABELS
 from views.nav import (
     BACK_OPTION_VALUE,
     NavJumpButton,
     NavSelect,
     build_navigation_level,
 )
+from wiki.loader import load_content
+
+SHORTCUT_LABELS = {
+    attribute.node_key: attribute.shortcut_label for attribute in load_content().attributes
+}
 
 
 class CharacterRouteTests(unittest.TestCase):
@@ -50,7 +53,7 @@ class CharacterRouteTests(unittest.TestCase):
         }
 
         self.assertEqual(
-            [option["value"] for option in CharactersMainEmbeds.Alice_children],
+            [option["value"] for option in CharactersMainEmbeds.get_children("Alice")],
             list(expected_page_counts),
         )
         for section, page_count in expected_page_counts.items():
@@ -63,11 +66,6 @@ class CharacterRouteTests(unittest.TestCase):
         # Overview fields per docs/agent-template.md (rank ... how to obtain).
         self.assertEqual(len(basic_info_pages[0].fields), 9)
         self.assertEqual(len(basic_info_pages[1].fields), 3)
-
-    def test_alice_class_has_no_temporary_variables(self) -> None:
-        # Helper lists used while building pages must not leak as attributes.
-        self.assertFalse(hasattr(AliceEmbed, "fields"))
-        self.assertFalse(hasattr(CharactersMainEmbeds, "fields"))
 
     @staticmethod
     def _view(history):
@@ -98,7 +96,7 @@ class CharacterRouteTests(unittest.TestCase):
                     buttons = self._buttons(history)
                     self.assertEqual(
                         [button.label for button in buttons],
-                        ["Назад", ATTRIBUTE_SHORTCUT_LABELS[route.category_key], "До стихій"],
+                        ["Назад", SHORTCUT_LABELS[route.category_key], "До стихій"],
                     )
                     # Back from the agent page and from any of its sections
                     # leads to the attribute's agent list.
@@ -115,10 +113,10 @@ class CharacterRouteTests(unittest.TestCase):
             [("Назад", ["Main"])],
         )
 
-    def test_every_attribute_has_a_shortcut_label(self) -> None:
+    def test_main_menu_lists_every_attribute_in_data_order(self) -> None:
         self.assertEqual(
-            set(ATTRIBUTE_SHORTCUT_LABELS),
-            {child["value"] for child in CharactersMainEmbeds.Main_children},
+            [child["value"] for child in CharactersMainEmbeds.get_children("Main")],
+            list(SHORTCUT_LABELS),
         )
 
     def test_back_button_from_an_agent_section_opens_the_attribute_list(self) -> None:
@@ -227,14 +225,26 @@ class CharacterRouteTests(unittest.TestCase):
                 for child in CharactersMainEmbeds.get_children(route.category_key)
             ]
 
-            self.assertTrue(hasattr(CharactersMainEmbeds, route.key), route.key)
+            self.assertIn(route.key, CharactersMainEmbeds.nodes, route.key)
             self.assertIn(route.key, category_values, route.key)
 
     def test_only_real_agents_are_routed(self) -> None:
-        # The 35 fire placeholder agents were removed (plan task B7).
+        # Every agent data file is routed, in attribute menu order, then data
+        # file order (plan tasks B7, C3). Derived from the data, so a new
+        # agent needs no test change (C5).
+        content = load_content()
         self.assertEqual(
             [route.key for route in AGENT_ROUTES],
-            ["Alice", "Alexandrina", "Aria", "Banyue", "Ellen", "Remielle", "Roxy"],
+            [
+                agent.key
+                for attribute in content.attributes
+                for agent in content.agents_of(attribute)
+            ],
+        )
+        self.assertEqual(len(AGENT_ROUTES), len(content.agents))
+        self.assertLessEqual(
+            {"Alice", "Banyue", "Ellen", "Alexandrina", "Aria", "Roxy", "Remielle"},
+            {route.key for route in AGENT_ROUTES},
         )
         self.assertEqual(
             [option["value"] for option in CharactersMainEmbeds.get_children("FireCharacters")],
