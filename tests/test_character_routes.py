@@ -229,10 +229,22 @@ class CharacterRouteTests(unittest.TestCase):
             self.assertIn(route.key, category_values, route.key)
 
     def test_only_real_agents_are_routed(self) -> None:
-        # Attribute menu order, then data file order (plan tasks B7, C3).
+        # Every agent data file is routed, in attribute menu order, then data
+        # file order (plan tasks B7, C3). Derived from the data, so a new
+        # agent needs no test change (C5).
+        content = load_content()
         self.assertEqual(
             [route.key for route in AGENT_ROUTES],
-            ["Alice", "Banyue", "Ellen", "Alexandrina", "Aria", "Roxy", "Remielle"],
+            [
+                agent.key
+                for attribute in content.attributes
+                for agent in content.agents_of(attribute)
+            ],
+        )
+        self.assertEqual(len(AGENT_ROUTES), len(content.agents))
+        self.assertLessEqual(
+            {"Alice", "Banyue", "Ellen", "Alexandrina", "Aria", "Roxy", "Remielle"},
+            {route.key for route in AGENT_ROUTES},
         )
         self.assertEqual(
             [option["value"] for option in CharactersMainEmbeds.get_children("FireCharacters")],
