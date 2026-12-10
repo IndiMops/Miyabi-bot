@@ -1,0 +1,596 @@
+{
+  "key": "Alexandrina",
+  "name": "Александріна Себастьян",
+  "attribute": "electric",
+  "aliases": [
+    "Rina",
+    "Ріна",
+    "Alexandrina",
+    "Александріна",
+    "Alexandrina Sebastiane",
+    "Александріна Себастьян"
+  ],
+  "author_name": "Александріна Себастьян",
+  "author_icon_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/c6/Message_Alexandrina_Sebastiane_Icon.png/revision/latest?cb=20240909120114",
+  "thumbnail_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a8/Agent_Alexandrina_Sebastiane_Icon.png/revision/latest?cb=20251124022537",
+  "wiki_url": "https://zenless-zone-zero.fandom.com/wiki/Alexandrina_Sebastiane",
+  "list_label": "Александріна Себастьян",
+  "list_summary": "Support: PEN Ratio для загону, Shock і Electric DMG.",
+  "list_title": "Александріна Себастьян (Rina)",
+  "placeholder": "Оберіть розділ про Ріну...",
+  "sections": [
+    {
+      "key": "AlexandrinaBasicInfo",
+      "label": "Основна інформація",
+      "summary": "Огляд персонажа",
+      "pages": [
+        {
+          "name": "Огляд",
+          "description": "Alexandrina Sebastiane, або просто Rina, — головна покоївка та найдосвідченіша працівниця Victoria Housekeeping Co. Бездоганна, граційна й шляхетна, вона дуже дбає про те, яке враження справляє на інших.\n\nУ бою Rina не б'є сама: вона командує двома Bangboo, Drusilla та Anastella. Поки вони в бою, увесь загін отримує PEN Ratio, а поруч з іншим Electric агентом або колегою з Victoria Housekeeping Rina ще й подовжує Shock і підсилює Electric DMG загону.",
+          "fields": [
+            {
+              "name": "Ранг:",
+              "value": "<:Icon_AgentRank_S:1530870923085742111>",
+              "inline": true
+            },
+            {
+              "name": "Атрибут:",
+              "value": "<:Icon_Electric:1422213503967690817> Електричний",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація:",
+              "value": "Support",
+              "inline": true
+            },
+            {
+              "name": "Фракція:",
+              "value": "Victoria Housekeeping Co.",
+              "inline": true
+            },
+            {
+              "name": "Тип атаки:",
+              "value": "Strike",
+              "inline": true
+            },
+            {
+              "name": "Бойова роль:",
+              "value": "Support (PEN Ratio, Electric DMG)",
+              "inline": true
+            },
+            {
+              "name": "Реліз:",
+              "value": "<t:1720094400:D> (версія 1.0)",
+              "inline": true
+            },
+            {
+              "name": "Отримання:",
+              "value": "Стандартний агент: постійний Signal Search «Star-Studded Cast» і кожен Exclusive Channel",
+              "inline": true
+            },
+            {
+              "name": "Ексклюзивний W-Engine:",
+              "value": "[Weeping Cradle](https://zenless-zone-zero.fandom.com/wiki/Weeping_Cradle)",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/8d/Alexandrina_Sebastiane_Character_Sheet.png/revision/latest/scale-to-width-down/1280?cb=20250225043508"
+        },
+        {
+          "name": "Характеристики",
+          "description": "*Рівень 60, Core Skill F, без W-Engine і Drive Discs.*",
+          "fields": [
+            {
+              "name": "⠀",
+              "value": "- HP: 8 609\n- ATK: 717\n- DEF: 600\n- Impact: 83\n- CRIT Rate: 5%\n- CRIT DMG: 50%",
+              "inline": true
+            },
+            {
+              "name": "⠀",
+              "value": "- Anomaly Mastery: 93\n- Anomaly Proficiency: 92\n- PEN Ratio: 14.4%\n- Energy Regen: 1.2",
+              "inline": true
+            },
+            {
+              "name": "Технічна примітка",
+              "value": "Core Skill F сумарно дає **+75 Base ATK** і **+14.4% PEN Ratio** (тричі по +25 ATK і +4.8% PEN Ratio). Без нього на 60 рівні: ATK 642 і PEN Ratio 0%.\n*Тому одні бази показують 642 ATK, а інші — 717: перша рахує чистий рівень, друга враховує Core Skill.*"
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/8e/Agent_Alexandrina_Sebastiane_Agent_Record.png/revision/latest?cb=20231110044139"
+        }
+      ]
+    },
+    {
+      "key": "AlexandrinaCombatMechanics",
+      "label": "Бойові механіки",
+      "summary": "Особливості бою",
+      "pages": [
+        {
+          "name": "Стиль гри",
+          "description": "Rina — Support, який підсилює весь загін через своїх Bangboo, Drusilla та Anastella. Сама вона майже не б'є: усі атаки виконують вони за її командою.",
+          "fields": [
+            {
+              "name": "Головний ресурс",
+              "value": "Окремої шкали немає. Ключова умова — Drusilla та Anastella мають бути **відправлені в атаку**: лише тоді діє бафф PEN Ratio з Core Passive."
+            },
+            {
+              "name": "Джерела користі",
+              "value": "- PEN Ratio для всього загону (Core Passive);\n- +3 с до Shock і +10% Electric DMG загону (Additional Ability);\n- Energy для союзників після Ultimate;\n- з Potential Vision — ATK і DEF для загону."
+            },
+            {
+              "name": "Простий бойовий цикл",
+              "value": "1. Basic Attack: Whack the Dimwit — відправити Drusilla та Anastella в атаку, бафф PEN Ratio вмикається.\n2. EX Special Attack: Dimwit Disappearing Trick (60 Energy).\n3. Ultimate: The Queen's Attendants, коли Decibel Rating максимальний: союзники отримують Energy.\n4. Перемкнутися на основного DPS, поки Bangboo ще не повернулися.\n5. Повернутися до Rina й знову відправити їх в атаку."
+            },
+            {
+              "name": "Примітка",
+              "value": "*Basic Attack: Shoo the Fool повертає обох Bangboo до Rina, а коли повернулися обидві, бафф Core Passive зникає.*"
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/81/Mindscape_Alexandrina_Sebastiane_Full.png/revision/latest/scale-to-width-down/1280?cb=20240711035152"
+        },
+        {
+          "name": "Drusilla, Anastella та PEN Ratio",
+          "description": "Головна механіка Rina: поки її Bangboo в бою, загін пробиває захист ворогів краще.",
+          "fields": [
+            {
+              "name": "Як увімкнути",
+              "value": "Накажіть Drusilla або Anastella атакувати (Basic Attack, Dash Attack, Special Attack, EX Special Attack тощо). Атаки Bangboo не збивають лічильник комбо Basic Attack, навіть якщо Rina тим часом робить щось інше."
+            },
+            {
+              "name": "Бафф Core Passive",
+              "value": "Увесь загін (разом із Rina) отримує PEN Ratio: **25% від PEN Ratio Rina + 12%** (на Core Skill F), максимум **30%**. Ефект зникає, коли обидві Bangboo повертаються до Rina."
+            },
+            {
+              "name": "Приклади (розрахунок)",
+              "value": "- PEN Ratio Rina 14.4% (лише Core Skill F): +15.6% загону;\n- максимум 30% досягається при 72% PEN Ratio у Rina."
+            },
+            {
+              "name": "Shock і Electric DMG",
+              "value": "**Умова:** у загоні є ще один Electric агент або агент Victoria Housekeeping Co. (Additional Ability).\n- Shock від будь-кого із загону триває на 3 с довше;\n- поки на полі є ворог під Shock, Electric DMG усього загону +10%."
+            },
+            {
+              "name": "Практичний вплив",
+              "value": "Збирайте Rina PEN Ratio й тримайте Bangboo в атаці якомога довше: від цього залежить і її власна шкода, і бафф для DPS."
+            }
+          ]
+        },
+        {
+          "name": "Potential Vision",
+          "description": "Rina має Potential Vision «Big Cleanup» (I–VI). Кожен рівень потребує Potential Silhouette: Rina ×1.",
+          "fields": [
+            {
+              "name": "Big Cleanup I",
+              "value": "Відкриває Basic Attack: Morning Cleanup і Midnight Cleanup. Після EX Special Attack, Chain Attack або Ultimate Rina на 13 с входить у стан **Spotless**: кожні 2.5 с Bangboo атакує ворога й дає 1 стак **Fright** (до 6). На 6 стаках наступна атака стає Midnight Cleanup і витрачає всі стаки. Обидві атаки оновлюють таймер повернення Bangboo."
+            },
+            {
+              "name": "Big Cleanup II–VI",
+              "value": "Відкриває та посилює Awakened Potential: Perfect Service: +1.6% PEN Ratio; поки діє бафф Core Passive, загін отримує ATK і DEF за кожен 1% PEN Ratio Rina (максимум 576 ATK і 468 DEF).\nII: 3 ATK / 2.5 DEF · III: 4.2 / 3.5 · IV: 5.5 / 4.5 · V: 6.7 / 5.5 · VI: 8 / 6.5"
+            },
+            {
+              "name": "Де взяти Potential Silhouette",
+              "value": "Logistics Shop за Daily Performance: 1 000 за штуку, 6 000 за всі шість рівнів."
+            },
+            {
+              "name": "Практичний вплив",
+              "value": "Spotless тримає Bangboo в бою без зайвих команд, а отже й бафф PEN Ratio; Perfect Service робить PEN Ratio Rina ще й джерелом ATK для всього загону."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a3/Potential_Vision_Alexandrina_Sebastiane.png/revision/latest/scale-to-width-down/1280?cb=20260904073210"
+        }
+      ]
+    },
+    {
+      "key": "AlexandrinaSkills",
+      "label": "Навички",
+      "summary": "Набір навичок",
+      "pages": [
+        {
+          "name": "Basic Attack",
+          "description": "Усі атаки виконують Drusilla та Anastella за командою Rina.",
+          "fields": [
+            {
+              "name": "Basic Attack: Whack the Dimwit",
+              "value": "До 4 ударів Bangboo, Physical і Electric DMG.\n**Особливість:** інші дії Rina під час атак Bangboo не збивають лічильник комбо.\n**Lv.12:** 88% / 223.6% / 234.8% / 368.7%."
+            },
+            {
+              "name": "Basic Attack: Shoo the Fool",
+              "value": "Затисніть Basic Attack або Special Attack: Rina кличе Bangboo назад і розкручує їх для атаки на відстані, Electric DMG. Підвищений Anti-Interrupt.\n**Особливість:** повертає Bangboo до Rina, зокрема під час Chain Attack і Ultimate.\n**Lv.12:** 630.8%."
+            }
+          ]
+        },
+        {
+          "name": "Dodge",
+          "description": "Ухилення та атаки після нього.",
+          "fields": [
+            {
+              "name": "Dodge: Dress Adjustment",
+              "value": "Швидке ухилення з невразливістю."
+            },
+            {
+              "name": "Dash Attack: Sudden Surprise",
+              "value": "Basic Attack під час ухилення: Bangboo роблять пронизливу атаку, Physical DMG.\n**Lv.12:** 210.6%."
+            },
+            {
+              "name": "Dodge Counter: Bangboo Callback",
+              "value": "Basic Attack після Perfect Dodge: Bangboo крутяться вперед і вибухають, Electric DMG, невразливість.\n**Lv.12:** 455.3%."
+            }
+          ]
+        },
+        {
+          "name": "Assist",
+          "description": "Rina має Evasive Assist: ухилення замість парирування.",
+          "fields": [
+            {
+              "name": "Quick Assist: Duple Meter Allemande",
+              "value": "Assist, коли активного персонажа підкинуто: Bangboo крутяться вперед і вибухають, Electric DMG, невразливість.\n**Lv.12:** 245.8%."
+            },
+            {
+              "name": "Evasive Assist: Triple Meter Courante",
+              "value": "Assist перед ударом ворога по активному персонажу: ухиляється від атаки й активує Vital View, невразливість."
+            },
+            {
+              "name": "Assist Follow-Up: Quadruple Meter Gavotte",
+              "value": "Basic Attack після Evasive Assist: Bangboo створюють електричний вихор, Electric DMG, невразливість.\n**Lv.12:** 699.2%."
+            }
+          ]
+        },
+        {
+          "name": "Special Attack",
+          "description": "Звичайна та EX-версія удару згори.",
+          "fields": [
+            {
+              "name": "Special Attack: Beat the Blockhead",
+              "value": "Anastella б'є згори, Electric DMG. Підвищений Anti-Interrupt.\n**Lv.12:** 122.9%."
+            },
+            {
+              "name": "EX Special Attack: Dimwit Disappearing Trick",
+              "value": "Bangboo кілька разів б'ють згори, велика Electric DMG. Невразливість, при влучанні запускає Quick Assist.\n**Energy:** 60. **Lv.12:** 1092.7%."
+            }
+          ]
+        },
+        {
+          "name": "Chain Attack / Ultimate",
+          "description": "Під час обох атак Bangboo не реагують на інші команди, але Basic Attack: Shoo the Fool повертає їх до Rina.",
+          "fields": [
+            {
+              "name": "Chain Attack: Code of Conduct",
+              "value": "Bangboo створюють кулю електричного поля, велика Electric DMG. Невразливість, при влучанні запускає Quick Assist.\n**Lv.12:** 2026.1%."
+            },
+            {
+              "name": "Ultimate: The Queen's Attendants",
+              "value": "За максимального Decibel Rating: Bangboo крутяться вперед, велика Electric DMG. Невразливість, при влучанні запускає Quick Assist.\n**Особливість:** інші члени загону відновлюють 10 Energy, а наступний персонаж, що вийде на поле, — ще 20.\n**Lv.12:** 4234.2%."
+            }
+          ]
+        },
+        {
+          "name": "Core Skill",
+          "fields": [
+            {
+              "name": "Core Passive: Mini Destruction Partner",
+              "value": "Коли Rina відправляє Drusilla або Anastella в атаку, увесь загін отримує PEN Ratio: 25% від PEN Ratio Rina + 7.5–12% (12% на Core Skill F), максимум 30%. Ефект зникає, коли обидві Bangboo повертаються до Rina."
+            },
+            {
+              "name": "Additional Ability: Banquet of Perfection",
+              "value": "**Умова:** у загоні є ще один агент з тим самим атрибутом (Electric) або з тієї ж фракції (Victoria Housekeeping Co.).\n- Shock від будь-кого із загону триває на 3 с довше;\n- поки на полі є ворог під Shock, Electric DMG усього загону +10%."
+            },
+            {
+              "name": "Бонуси Core Skill F",
+              "value": "+14.4% PEN Ratio і +75 Base ATK (тричі по +4.8% PEN Ratio і +25 ATK)."
+            }
+          ]
+        },
+        {
+          "name": "Awakened Potential",
+          "description": "Навички Potential Vision «Big Cleanup»; рівні та вартість — у «Бойових механіках».",
+          "fields": [
+            {
+              "name": "Basic Attack: Morning Cleanup",
+              "value": "Після EX Special Attack, Chain Attack або Ultimate Rina на 13 с входить у стан Spotless: кожні 2.5 с Drusilla або Anastella атакує ворога, Physical і Electric DMG, і дає 1 стак Fright (до 6). Оновлює таймер повернення Bangboo.\n**Lv.12:** 105.3% за кожен із 3 ударів."
+            },
+            {
+              "name": "Basic Attack: Midnight Cleanup",
+              "value": "На 6 стаках Fright наступна Morning Cleanup витрачає всі стаки й замінюється цією атакою, Electric DMG. Оновлює таймер повернення Bangboo.\n**Lv.12:** 420.1%."
+            },
+            {
+              "name": "Awakened Potential: Perfect Service",
+              "value": "+1.6% PEN Ratio. Поки діє бафф Core Passive, загін отримує ATK і DEF за кожен 1% PEN Ratio Rina: від 3 ATK / 2.5 DEF (II) до 8 ATK / 6.5 DEF (VI), максимум 576 ATK і 468 DEF."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AlexandrinaMindscapeCinema",
+      "label": "Mindscape Cinema",
+      "summary": "Рівні Mindscape",
+      "pages": [
+        {
+          "name": "M1–M2",
+          "description": "Кожен рівень Mindscape потребує 1 Agent Focus: Rina.",
+          "fields": [
+            {
+              "name": "M1 — Dance Duet",
+              "value": "Після атаки Drusilla та Anastella лишаються на місці ще 5.5 с, перш ніж повернутися до Rina. Бафф Core Passive для персонажів у радіусі 10 м зростає до 130%.\n**Практичний вплив:** бафф PEN Ratio тримається довше, а союзники поруч отримують його в 1.3 раза більшим."
+            },
+            {
+              "name": "M2 — Master's Paragon",
+              "value": "Після входу в бій або виходу на поле шкода Rina +15% на 12 с (не частіше ніж раз на 18 с).\n**Практичний вплив:** невелике посилення її власної шкоди на початку кожного виходу."
+            }
+          ]
+        },
+        {
+          "name": "M3–M4",
+          "fields": [
+            {
+              "name": "M3 — Head Maid's Specialty",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M4 — Needle and Hammer",
+              "value": "Поки на полі обидві Bangboo, Energy Regen Rina +0.5/с. Ефект зникає, коли Drusilla або Anastella повертається до Rina.\n**Практичний вплив:** частіші EX Special Attack, якщо тримати обох Bangboo в атаці."
+            }
+          ]
+        },
+        {
+          "name": "M5–M6",
+          "fields": [
+            {
+              "name": "M5 — Head Maid Perfectionist",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M6 — Stormy Night's Fright",
+              "value": "Коли EX Special Attack, Chain Attack або Ultimate влучає у ворога, Electric DMG усього загону +15% на 8 с.\n**Практичний вплив:** ще один командний бафф, найкорисніший в електричному загоні."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AlexandrinaProgression",
+      "label": "Прокачування",
+      "summary": "Матеріали й розвиток",
+      "pages": [
+        {
+          "name": "Рівень агента",
+          "description": "Рівні 1 → 60 потребують **900 000 EXP**. Між рівнями 10, 20, 30, 40 і 50 потрібна Promotion (наступна сторінка).",
+          "fields": [
+            {
+              "name": "Матеріали",
+              "value": "Senior Investigator Log ×300 (по 3 000 EXP)"
+            },
+            {
+              "name": "За діапазонами",
+              "value": "1 → 10: ×2\n10 → 20: ×8\n20 → 30: ×20\n30 → 40: ×45\n40 → 50: ×75\n50 → 60: ×150"
+            }
+          ]
+        },
+        {
+          "name": "Promotion",
+          "description": "Матеріали для підвищення рівневого ліміту (Support Certification Seals).",
+          "fields": [
+            {
+              "name": "Lv.10",
+              "value": "Basic Support Certification Seal ×4\nDenny ×24 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.20",
+              "value": "Advanced Support Certification Seal ×12\nDenny ×56 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.30",
+              "value": "Advanced Support Certification Seal ×20\nDenny ×120 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.40",
+              "value": "Ruler Certification Seal ×10\nDenny ×200 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.50",
+              "value": "Ruler Certification Seal ×20\nDenny ×400 000",
+              "inline": true
+            },
+            {
+              "name": "Разом",
+              "value": "Basic Support Certification Seal ×4\nAdvanced Support Certification Seal ×32\nRuler Certification Seal ×30\nDenny ×800 000",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Навички та Core Skill",
+          "description": "П'ять основних навичок: Basic Attack, Dodge, Assist, Special Attack, Chain Attack.",
+          "fields": [
+            {
+              "name": "Одна навичка 1 → 12",
+              "value": "Basic Shock Chip ×5\nAdvanced Shock Chip ×15\nSpecialized Shock Chip ×50\nHamster Cage Pass ×1\nDenny ×500 000",
+              "inline": true
+            },
+            {
+              "name": "Усі 5 навичок",
+              "value": "Basic Shock Chip ×25\nAdvanced Shock Chip ×75\nSpecialized Shock Chip ×250\nHamster Cage Pass ×5\nDenny ×2 500 000",
+              "inline": true
+            },
+            {
+              "name": "Core Skill до F",
+              "value": "Higher Dimensional Data: Destructive Advance ×60\nFinale Dance Shoes ×9\nDenny ×405 000"
+            },
+            {
+              "name": "Core Skill за рівнями",
+              "value": "A (Lv.15): Denny ×5 000\nB (Lv.25): Destructive Advance ×2 · Denny ×12 000\nC (Lv.35): Destructive Advance ×4 · Denny ×28 000\nD (Lv.45): Destructive Advance ×9 · Finale Dance Shoes ×2 · Denny ×60 000\nE (Lv.55): Destructive Advance ×15 · Finale Dance Shoes ×3 · Denny ×100 000\nF (Lv.60): Destructive Advance ×30 · Finale Dance Shoes ×4 · Denny ×200 000"
+            }
+          ]
+        },
+        {
+          "name": "Загальна вартість",
+          "description": "Усе для рівня 60, усіх навичок 12 і Core Skill F (без W-Engine, Drive Discs і Potential Vision).",
+          "fields": [
+            {
+              "name": "EXP",
+              "value": "Senior Investigator Log ×300",
+              "inline": true
+            },
+            {
+              "name": "Promotion",
+              "value": "Basic Support Certification Seal ×4\nAdvanced Support Certification Seal ×32\nRuler Certification Seal ×30",
+              "inline": true
+            },
+            {
+              "name": "Навички",
+              "value": "Basic Shock Chip ×25\nAdvanced Shock Chip ×75\nSpecialized Shock Chip ×250\nHamster Cage Pass ×5",
+              "inline": true
+            },
+            {
+              "name": "Core Skill",
+              "value": "Higher Dimensional Data: Destructive Advance ×60\nFinale Dance Shoes ×9",
+              "inline": true
+            },
+            {
+              "name": "Denny",
+              "value": "×3 705 000 (Promotion 800 000 + навички 2 500 000 + Core Skill 405 000)"
+            },
+            {
+              "name": "Potential Vision (окремо)",
+              "value": "Potential Silhouette: Rina ×6 (Daily Performance ×6 000 у Logistics Shop)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AlexandrinaProfile",
+      "label": "Профіль",
+      "summary": "Історія та дані",
+      "pages": [
+        {
+          "name": "Біографія",
+          "description": "Rina — головна покоївка Victoria Housekeeping Co. і найдосвідченіша працівниця компанії. Її родина має значний вплив у цій сфері: усі її члени служили покоївками чи дворецькими в найвпливовіших людей. Частину навичок дворецького в Rina перейняв Von Lycaon.\n\nRina завжди бездоганна з голови до ніг, шляхетна й лагідно усміхнена; для неї дуже важливо, яке враження вона справляє. Навіть із найскладнішими клієнтами вона тримається професійно, хоча Drusilla іноді прямо каже те, що Rina насправді думає.\n\nЇї постійно супроводжують два Bangboo: давня помічниця Drusilla, яка добре розуміє справжні думки Rina, і новенька Anastella, з якої Drusilla любить кепкувати. Улюблене хобі Rina — кулінарія, але її страви здатні витримати лише одиниці.",
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/1/1b/Agent_Alexandrina_Sebastiane_Introduction.png/revision/latest/scale-to-width-down/800?cb=20231110043719"
+        },
+        {
+          "name": "Особисті дані",
+          "fields": [
+            {
+              "name": "Повне ім'я",
+              "value": "Alexandrina Sebastiane",
+              "inline": true
+            },
+            {
+              "name": "Прізвисько",
+              "value": "Rina",
+              "inline": true
+            },
+            {
+              "name": "Стать",
+              "value": "Жіноча",
+              "inline": true
+            },
+            {
+              "name": "Вид",
+              "value": "Людина",
+              "inline": true
+            },
+            {
+              "name": "Зріст",
+              "value": "173 см",
+              "inline": true
+            },
+            {
+              "name": "День народження",
+              "value": "23 вересня",
+              "inline": true
+            },
+            {
+              "name": "Фракція",
+              "value": "Victoria Housekeeping Co.",
+              "inline": true
+            },
+            {
+              "name": "Професія",
+              "value": "Головна покоївка",
+              "inline": true
+            },
+            {
+              "name": "Помічники",
+              "value": "Bangboo Drusilla та Anastella",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/40/Agent_Alexandrina_Sebastiane_Portrait.png/revision/latest?cb=20240707002357"
+        },
+        {
+          "name": "Озвучення та костюми",
+          "fields": [
+            {
+              "name": "Китайська",
+              "value": "Zhang Ruoyu (张若瑜)",
+              "inline": true
+            },
+            {
+              "name": "Англійська",
+              "value": "Morgan Lauré",
+              "inline": true
+            },
+            {
+              "name": "Японська",
+              "value": "Satomi Arai (新井里美)",
+              "inline": true
+            },
+            {
+              "name": "Корейська",
+              "value": "Lee Eun-jo (이은조)",
+              "inline": true
+            },
+            {
+              "name": "Зміна озвучення",
+              "value": "У версії 1.7 англійську акторку змінили: раніше Rina озвучувала Crystal Lee ([Voice Actor Reveal](https://www.youtube.com/watch?v=ejDxtes4GF4))."
+            },
+            {
+              "name": "Костюми",
+              "value": "**Head Maid's Perfection** — стандартний."
+            }
+          ]
+        },
+        {
+          "name": "Медіа",
+          "description": "Офіційні відео й матеріали про Rina — кнопки під повідомленням.",
+          "fields": [
+            {
+              "name": "Відео Zenless Zone Zero",
+              "value": "**Character Demo** «Rules for Wanderers Lost» — демонстрація бою.\n**«Ah... Oh, d—don't look at me...»** — відео до календарних шпалер (Rina та Corin).\n**Victoria Housekeeping Co.'s Mystery Gift** — ролик з Lycaon і Rina."
+            },
+            {
+              "name": "Офіційні сторінки",
+              "value": "**Official Page** — сторінка агента на сайті гри.\n**HoYoLAB** — офіційне представлення Rina."
+            }
+          ],
+          "links": [
+            {
+              "label": "Character Demo",
+              "url": "https://www.youtube.com/watch?v=vUEUNAzts-0"
+            },
+            {
+              "label": "Calendar Wallpaper",
+              "url": "https://www.youtube.com/watch?v=t_DVoDWvhIk"
+            },
+            {
+              "label": "Mystery Gift",
+              "url": "https://www.youtube.com/watch?v=FBVWhewzLdI"
+            },
+            {
+              "label": "Official Page",
+              "url": "https://zenless.hoyoverse.com/en-us/character?id=113612"
+            },
+            {
+              "label": "HoYoLAB",
+              "url": "https://www.hoyolab.com/article/22882127"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "key": "Aria",
+  "name": "Арія",
+  "attribute": "ether",
+  "aliases": [
+    "Aria",
+    "Ariia"
+  ],
+  "author_name": "Арія",
+  "author_icon_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/af/Message_Aria_Icon.png/revision/latest?cb=20260305043606",
+  "thumbnail_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/2d/Agent_Aria_Icon.png/revision/latest?cb=20260626020232",
+  "wiki_url": "https://zenless-zone-zero.fandom.com/wiki/Aria",
+  "list_label": "Арія",
+  "list_summary": "Ether Anomaly DPS з Angels of Delusion: Fandom Power, Abloom і Moment of Delusion.",
+  "placeholder": "Оберіть розділ про Арію...",
+  "sections": [
+    {
+      "key": "AriaBasicInfo",
+      "label": "Основна інформація",
+      "summary": "Огляд персонажа",
+      "pages": [
+        {
+          "name": "Огляд",
+          "description": "Aria — головна вокалістка й обличчя ідол-гурту Angels of Delusion. За яскравим сценічним образом ховається A-H0L0 Type Intelligent Tactical Construct, створений для бою, який понад усе хоче дарувати людям надію своїм голосом.\n\nУ бою вона — Ether Anomaly DPS: збирає на полі Fandom Power, заряджає Basic Attack: Perfect Pitch і завершальним ударом викликає Abloom — додаткову шкоду від будь-якої Attribute Anomaly на ворогові. Ultimate переводить її в стан Moment of Delusion і підсилює ATK усього загону.",
+          "fields": [
+            {
+              "name": "Ранг:",
+              "value": "<:Icon_AgentRank_S:1530870923085742111>",
+              "inline": true
+            },
+            {
+              "name": "Атрибут:",
+              "value": "<:Icon_Ether:1422213491674189937> Ефір",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація:",
+              "value": "<:Icon_Anomaly:1530871749804036136> Аномалія",
+              "inline": true
+            },
+            {
+              "name": "Фракція:",
+              "value": "Angels of Delusion",
+              "inline": true
+            },
+            {
+              "name": "Тип атаки:",
+              "value": "Strike",
+              "inline": true
+            },
+            {
+              "name": "Бойова роль:",
+              "value": "Anomaly DPS",
+              "inline": true
+            },
+            {
+              "name": "Реліз:",
+              "value": "4 березня 2026 (версія 2.6)",
+              "inline": true
+            },
+            {
+              "name": "Отримання:",
+              "value": "Лімітований агент, Exclusive Channel «Neon Angel»",
+              "inline": true
+            },
+            {
+              "name": "Ексклюзивний W-Engine:",
+              "value": "[Angel in the Shell](https://zenless-zone-zero.fandom.com/wiki/Angel_in_the_Shell)",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/db/Angels_of_Delusion_Aria_Concept_Artwork.png/revision/latest/scale-to-width-down/1280?cb=20251212122858"
+        },
+        {
+          "name": "Характеристики",
+          "description": "*Характеристики на 60 рівні з повністю відкритим Core Skill F, без W-Engine і Drive Discs.*",
+          "fields": [
+            {
+              "name": "⠀",
+              "value": "- HP: 7 749\n- ATK: 863\n- DEF: 619\n- Impact: 87\n- CRIT Rate: 5%\n- CRIT DMG: 50%",
+              "inline": true
+            },
+            {
+              "name": "⠀",
+              "value": "- Anomaly Mastery: 151\n- Anomaly Proficiency: 116\n- PEN Ratio: 0%\n- Energy Regen: 1,2",
+              "inline": true
+            },
+            {
+              "name": "Технічна примітка",
+              "value": "Без Core Skill на 60 рівні: Base ATK 788 і Anomaly Mastery 115. Core Skill F додає +75 Base ATK і +36 Anomaly Mastery, тому бази показують або 788 ATK, або 863.\nCore Passive у бою додатково дає +90 Anomaly Proficiency на Core Skill F (+45 на базовому рівні); у таблиці цього бонусу немає."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/0/0b/Agent_Aria_Portrait.png/revision/latest/scale-to-width-down/800?cb=20260102062809"
+        }
+      ]
+    },
+    {
+      "key": "AriaCombatMechanics",
+      "label": "Бойові механіки",
+      "summary": "Особливості бою",
+      "pages": [
+        {
+          "name": "Стиль гри",
+          "description": "Aria — Ether Anomaly DPS, чий ігровий процес обертається навколо трьох елементів:",
+          "fields": [
+            {
+              "name": "Fandom Power",
+              "value": "Сфери, які Aria створює на полі атаками; вони миттєво підвищують заряд її Basic Attack: Perfect Pitch."
+            },
+            {
+              "name": "Abloom",
+              "value": "Головне джерело шкоди: заряд III Perfect Pitch по ворогу під Attribute Anomaly завдає додаткову шкоду цієї Anomaly."
+            },
+            {
+              "name": "Moment of Delusion",
+              "value": "Стан після Ultimate (до 15 с): посилений заряд III, стаки All-Out Cheering і +50 ATK усьому загону."
+            },
+            {
+              "name": "Спрощений бойовий цикл:",
+              "value": "1. Basic Attack: Sweet Melody до 4-го удару, потім Special Attack: Full-Sugar Electronica - No Ice — по 1 Fandom Power.\n2. EX Special Attack: Fall Into Delusion → Instantly Hooked — по 3 Fandom Power за влучання.\n3. Маючи 2+ Fandom Power, затиснути Basic Attack: швидкий заряд III Perfect Pitch.\n4. Бити ним ворога під Anomaly (від Aria чи союзників), щоб викликати Abloom.\n5. Chain Attack дає ще 4 Fandom Power.\n6. Ultimate → Moment of Delusion: витратити All-Out Cheering на посилені заряди III.\n7. Повторити цикл."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/1/1e/Agent_Mechanics_Intro_Aria_1.png/revision/latest/scale-to-width-down/800?cb=20260228041735"
+        },
+        {
+          "name": "Fandom Power і Perfect Pitch",
+          "description": "Fandom Power — сфери на полі, а Basic Attack: Perfect Pitch — заряджена атака, яка їх поглинає.",
+          "fields": [
+            {
+              "name": "Як з'являється Fandom Power",
+              "value": "- 4-й удар Basic Attack: Sweet Melody — 1;\n- Special Attack: Full-Sugar Electronica - No Ice — 1;\n- кожен EX Special Attack при влучанні — 3;\n- Chain Attack: Dream Collab — 4;\n- активація Ether Veil — 4 (Additional Ability, не частіше ніж раз на 1 с);\n- кожен невитрачений стак All-Out Cheering — 2."
+            },
+            {
+              "name": "Заряд Perfect Pitch",
+              "value": "Затисніть Basic Attack: до трьох рівнів заряду; атака спрацьовує, коли ви відпустите кнопку або заряд досягне максимуму. Кожна поглинута Fandom Power одразу дає +1 рівень заряду і +10% Ether Anomaly Buildup наступному Perfect Pitch (до 2 стаків). Під час заряду Anti-Interrupt вищий, а отримана шкода −40%."
+            },
+            {
+              "name": "Швидкий заряд III",
+              "value": "Після 4-го удару Sweet Melody, No Ice, EX Special Attack, заряду III, Quick Assist, Chain Attack або Ultimate затисніть Basic Attack: 2 Fandom Power одразу запускають заряд III."
+            },
+            {
+              "name": "Рівні заряду (Lv.12)",
+              "value": "I — 363%\nII — 415.1%\nIII — 550%",
+              "inline": true
+            },
+            {
+              "name": "Чому заряд III",
+              "value": "Лише його удар викликає Abloom, а в Moment of Delusion він посилюється до 642.1%.",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Abloom і Moment of Delusion",
+          "description": "Abloom — додаткова шкода від Anomaly, Moment of Delusion — стан після Ultimate, у якому Aria найсильніша.",
+          "fields": [
+            {
+              "name": "Abloom: умова",
+              "value": "Важкий удар заряду III Perfect Pitch по ворогу під Ether, Electric, Fire, Physical, Ice або Wind Anomaly. Не потребує власної шкали Anomaly: працює й з Anomaly союзників."
+            },
+            {
+              "name": "Abloom: шкода (Core Skill F)",
+              "value": "Ще один екземпляр Attribute Anomaly DMG: частка від шкоди початкової Anomaly за кожні 10 початкової Anomaly Mastery.\nEther — 27.5% · Fire — 35.7% · Electric — 14.3%\nIce — 3.6% · Physical — 2.5% · Wind — 1.4%\nЯкщо ціль у Stun, частка зростає ще на 50%."
+            },
+            {
+              "name": "Moment of Delusion",
+              "value": "Ultimate: 100% Energy вводить Aria в цей стан до 15 с:\n- 3 стаки All-Out Cheering; під час заряду кожен стак дає +2 рівні заряду;\n- заряд III Perfect Pitch замінюється посиленою версією;\n- Ether Veil: Delusion Reprise — +50 ATK усьому загону на 30 с;\n- невитрачені стаки на вході й виході перетворюються на 2 Fandom Power кожен."
+            },
+            {
+              "name": "Практичний вплив",
+              "value": "Abloom б'є тим сильніше, чим вища Anomaly Mastery, тож Aria любить загони, де Anomaly на ворогові тримається постійно, а Stun союзника посилює її ще більше."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AriaSkills",
+      "label": "Навички",
+      "summary": "Набір навичок",
+      "pages": [
+        {
+          "name": "Basic Attack",
+          "description": "Звичайна серія ударів і заряджена атака, що поглинає Fandom Power.",
+          "fields": [
+            {
+              "name": "Basic Attack: Sweet Melody",
+              "value": "До 4 ударів уперед, Ether DMG.\n**Особливість:** влучання 4-м ударом створює 1 Fandom Power.\n**Lv.12:** 67.3% / 144.2% / 188.4% / 388.9%."
+            },
+            {
+              "name": "Basic Attack: Perfect Pitch",
+              "value": "Заряджена атака (затисніть Basic Attack): до трьох рівнів заряду, потім потужний удар униз перед собою, велика Ether DMG.\n**Особливість:** поглинає Fandom Power (+1 рівень заряду кожна); 2 Fandom Power після певних дій одразу дають заряд III; заряд III викликає Abloom. Під час заряду −40% отриманої шкоди, під час удару невразливість.\n**Lv.12:** I — 363%, II — 415.1%, III — 550%; посилений III — 642.1%.\n*Докладніше — у «Бойових механіках».*"
+            }
+          ]
+        },
+        {
+          "name": "Dodge",
+          "description": "Ухилення та атаки після нього не скидають лічильник серії Sweet Melody.",
+          "fields": [
+            {
+              "name": "Dodge: On-Beat Precision",
+              "value": "Швидкий ривок-ухилення з невразливістю."
+            },
+            {
+              "name": "Dash Attack: Silky-Smooth Combo",
+              "value": "Basic Attack під час ухилення: швидкий ривок з ударом уперед, Ether DMG.\n**Lv.12:** 92%."
+            },
+            {
+              "name": "Dodge Counter: Slide-Shift Variation",
+              "value": "Basic Attack після Perfect Dodge: потужний удар по цілі, Ether DMG, невразливість. Після нього можна одразу продовжити 3-м ударом Sweet Melody.\n**Lv.12:** 483.2%."
+            }
+          ]
+        },
+        {
+          "name": "Assist",
+          "description": "Aria має Defensive Assist: парирування замість ухилення.",
+          "fields": [
+            {
+              "name": "Quick Assist: Shatter Fantasy",
+              "value": "Assist, коли активного персонажа підкинуто: потужний удар по цілі, Ether DMG, невразливість. Далі можна одразу 3-й удар Sweet Melody, а з 2 Fandom Power — швидкий заряд III Perfect Pitch.\n**Lv.12:** 100.2%."
+            },
+            {
+              "name": "Defensive Assist: Clutch Save",
+              "value": "Assist перед ударом ворога по активному персонажу: парирує атаку й завдає великого Daze, невразливість.\n**Lv.12 Daze:** Light — 407.7%, Heavy — 514.4%, Chain — 250.4%."
+            },
+            {
+              "name": "Assist Follow-Up: Encore Song",
+              "value": "Basic Attack після Defensive Assist: потужна серія ударів по цілі, велика Ether DMG, невразливість. Після нього доступний Special Attack: Full-Sugar Electronica - No Ice.\n**Lv.12:** 727.6%."
+            }
+          ]
+        },
+        {
+          "name": "Special Attack",
+          "description": "Звичайний Special Attack, його швидка версія та два EX Special Attack по 40 Energy.",
+          "fields": [
+            {
+              "name": "Special Attack: Full-Sugar Electronica",
+              "value": "Удар ногою вперед, Ether DMG; підвищений Anti-Interrupt.\n**Lv.12:** 109.3%."
+            },
+            {
+              "name": "Special Attack: Full-Sugar Electronica - No Ice",
+              "value": "Після 4-го удару Sweet Melody, Assist Follow-Up, Chain Attack або Ultimate: швидший удар ногою, Ether DMG, невразливість. Влучання створює 1 Fandom Power.\n**Lv.12:** 129.7%."
+            },
+            {
+              "name": "EX Special Attack: Fall Into Delusion",
+              "value": "Потужний удар ногою, а за ним звукова хвиля, Ether DMG, невразливість. Влучання створює 3 Fandom Power.\n**Energy:** 40. **Lv.12:** 1022.7%."
+            },
+            {
+              "name": "EX Special Attack: Instantly Hooked",
+              "value": "Продовження Fall Into Delusion: потужний удар униз перед собою, Ether DMG, невразливість. Влучання створює ще 3 Fandom Power.\n**Energy:** 40. **Lv.12:** 1089%."
+            }
+          ]
+        },
+        {
+          "name": "Chain Attack / Ultimate",
+          "description": "Найсильніші атаки Aria.",
+          "fields": [
+            {
+              "name": "Chain Attack: Dream Collab",
+              "value": "Серія атак уперед, велика Ether DMG, невразливість. На початку створює 4 Fandom Power.\n**Lv.12:** 1632.4%."
+            },
+            {
+              "name": "Ultimate: 100% Energy",
+              "value": "За максимального Decibel Rating: кілька потужних пострілів по цілі, велика Ether DMG, невразливість.\n**Особливість:** вводить у Moment of Delusion (до 15 с), дає 3 стаки All-Out Cheering і вмикає Ether Veil: Delusion Reprise (+50 ATK загону на 30 с).\n**Lv.12:** 3245%."
+            }
+          ]
+        },
+        {
+          "name": "Core Skill",
+          "fields": [
+            {
+              "name": "Core Passive: Innate Stage Presence",
+              "value": "- +Anomaly Proficiency: від 45 до 90 на Core Skill F;\n- важкий удар заряду III Perfect Pitch по ворогу під Ether, Electric, Fire, Physical, Ice або Wind Anomaly викликає **Abloom**: ще один екземпляр шкоди цієї Anomaly, частка від неї за кожні 10 початкової Anomaly Mastery (Core Skill F: Ether 27.5%, Fire 35.7%, Electric 14.3%, Ice 3.6%, Physical 2.5%, Wind 1.4%);\n- якщо ціль у Stun, частка зростає ще на 50%."
+            },
+            {
+              "name": "Additional Ability: Collaborative Stage",
+              "value": "**Умова:** у загоні є Stun, Support або Anomaly агент чи агент з тієї ж фракції.\n- активація Ether Veil створює 4 Fandom Power (не частіше ніж раз на 1 с);\n- Corruption (Ether Anomaly), яку накладає будь-хто із загону, триває на 3 с довше."
+            },
+            {
+              "name": "Бонуси Core Skill F",
+              "value": "+75 Base ATK і +36 Anomaly Mastery (тричі по +25 ATK і +12 AM)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AriaMindscapeCinema",
+      "label": "Mindscape Cinema",
+      "summary": "Рівні Mindscape",
+      "pages": [
+        {
+          "name": "M1–M2",
+          "description": "Кожен рівень Mindscape потребує 1 Agent Focus: Aria.",
+          "fields": [
+            {
+              "name": "M1 — Energetic Sound Waves",
+              "value": "Basic Attack, Special Attack та EX Special Attack Aria ігнорують 10% Ether Anomaly Buildup RES цілі. Abloom може бути критичним: базово 25% CRIT Rate і 25% CRIT DMG; кожна одиниця початкової Anomaly Mastery понад 100 додає 0.5% CRIT Rate цього ефекту.\n**Практичний вплив:** частіші Ether Anomaly і помітно сильніший Abloom за високої Anomaly Mastery."
+            },
+            {
+              "name": "M2 — Fantastical Beat",
+              "value": "Атаки та Abloom Aria ігнорують 16% DEF цілі; у Moment of Delusion — ще 8%.\n**Практичний вплив:** просте посилення всієї її шкоди, особливо після Ultimate."
+            }
+          ]
+        },
+        {
+          "name": "M3–M4",
+          "fields": [
+            {
+              "name": "M3 — Delulu",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M4 — Mechanical Angel",
+              "value": "Коли Aria викликає Abloom, вона отримує 4 Energy і 70 Decibels; не частіше ніж раз на 10 с.\n**Практичний вплив:** частіші EX Special Attack і швидший Ultimate."
+            }
+          ]
+        },
+        {
+          "name": "M5–M6",
+          "fields": [
+            {
+              "name": "M5 — Tears in the Rain",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M6 — Construct's Dream",
+              "value": "На початку бою Aria отримує 1 200 Decibels (в Investigation Zone — раз на 180 с). Moment of Delusion більше не закінчується, а посилений Basic Attack: Perfect Pitch і Ultimate завдають +40% Ether DMG. У Moment of Delusion, коли ворог потрапляє під Anomaly, Aria отримує 1 стак All-Out Cheering (раз на 6 с); надлишок понад 3 стаки стає 2 Fandom Power.\n**Практичний вплив:** після першого Ultimate Aria до кінця бою лишається в найсильнішому стані, і цей Ultimate настає раніше."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AriaProgression",
+      "label": "Прокачування",
+      "summary": "Матеріали й розвиток",
+      "pages": [
+        {
+          "name": "Рівень агента",
+          "description": "Рівні 1 → 60 потребують **900 000 EXP**. Між рівнями 10, 20, 30, 40 і 50 потрібна Promotion (наступна сторінка).",
+          "fields": [
+            {
+              "name": "Матеріали",
+              "value": "Senior Investigator Log ×300 (по 3 000 EXP)"
+            },
+            {
+              "name": "За діапазонами",
+              "value": "1 → 10: ×2\n10 → 20: ×8\n20 → 30: ×20\n30 → 40: ×45\n40 → 50: ×75\n50 → 60: ×150"
+            }
+          ]
+        },
+        {
+          "name": "Promotion",
+          "description": "Матеріали для підвищення рівневого ліміту (Anomaly Certification Seals).",
+          "fields": [
+            {
+              "name": "Lv.10",
+              "value": "Basic Anomaly Certification Seal ×4\nDenny ×24 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.20",
+              "value": "Advanced Anomaly Certification Seal ×12\nDenny ×56 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.30",
+              "value": "Advanced Anomaly Certification Seal ×20\nDenny ×120 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.40",
+              "value": "Controller Certification Seal ×10\nDenny ×200 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.50",
+              "value": "Controller Certification Seal ×20\nDenny ×400 000",
+              "inline": true
+            },
+            {
+              "name": "Разом",
+              "value": "Basic Anomaly Certification Seal ×4\nAdvanced Anomaly Certification Seal ×32\nController Certification Seal ×30\nDenny ×800 000",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Навички та Core Skill",
+          "description": "П'ять основних навичок: Basic Attack, Dodge, Assist, Special Attack, Chain Attack.",
+          "fields": [
+            {
+              "name": "Одна навичка 1 → 12",
+              "value": "Basic Ether Chip ×5\nAdvanced Ether Chip ×15\nSpecialized Ether Chip ×50\nHamster Cage Pass ×1\nDenny ×500 000",
+              "inline": true
+            },
+            {
+              "name": "Усі 5 навичок",
+              "value": "Basic Ether Chip ×25\nAdvanced Ether Chip ×75\nSpecialized Ether Chip ×250\nHamster Cage Pass ×5\nDenny ×2 500 000",
+              "inline": true
+            },
+            {
+              "name": "Core Skill до F",
+              "value": "Higher Dimensional Data: Falling Fist ×60\nClouded Crystalline Substance ×9\nDenny ×405 000"
+            },
+            {
+              "name": "Core Skill за рівнями",
+              "value": "A (Lv.15): Denny ×5 000\nB (Lv.25): Falling Fist ×2 · Denny ×12 000\nC (Lv.35): Falling Fist ×4 · Denny ×28 000\nD (Lv.45): Falling Fist ×9 · Clouded Crystalline Substance ×2 · Denny ×60 000\nE (Lv.55): Falling Fist ×15 · Clouded Crystalline Substance ×3 · Denny ×100 000\nF (Lv.60): Falling Fist ×30 · Clouded Crystalline Substance ×4 · Denny ×200 000"
+            }
+          ]
+        },
+        {
+          "name": "Загальна вартість",
+          "description": "Усе для рівня 60, усіх навичок 12 і Core Skill F (без W-Engine і Drive Discs).",
+          "fields": [
+            {
+              "name": "EXP",
+              "value": "Senior Investigator Log ×300",
+              "inline": true
+            },
+            {
+              "name": "Promotion",
+              "value": "Basic Anomaly Certification Seal ×4\nAdvanced Anomaly Certification Seal ×32\nController Certification Seal ×30",
+              "inline": true
+            },
+            {
+              "name": "Навички",
+              "value": "Basic Ether Chip ×25\nAdvanced Ether Chip ×75\nSpecialized Ether Chip ×250\nHamster Cage Pass ×5",
+              "inline": true
+            },
+            {
+              "name": "Core Skill",
+              "value": "Higher Dimensional Data: Falling Fist ×60\nClouded Crystalline Substance ×9",
+              "inline": true
+            },
+            {
+              "name": "Denny",
+              "value": "×3 705 000 (Promotion 800 000 + навички 2 500 000 + Core Skill 405 000)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AriaProfile",
+      "label": "Профіль",
+      "summary": "Історія та дані",
+      "pages": [
+        {
+          "name": "Біографія",
+          "description": "Aria — головна вокалістка й центр ідол-гурту Angels of Delusion. Яскрава й енергійна, вона заряджає теплом і силою всіх своїх фанатів — Delulus. Співу вона ніколи професійно не вчилася: спершу просто копіювала виступи своєї кумирки, співачки Cersea, яка вже пішла зі сцени, аж поки не зрозуміла, що має власний талант. А от танці їй даються важко, і фанати люблять її саме за те, що вона все одно викладається на повну.\n\nНасправді Aria — A-H0L0 Type Intelligent Tactical Construct, створений для бою. Із часом вона зненавиділа завдавати іншим болю. Колись покинуту в Hollow, її знову пробудив спів Cersea, і саме тоді в ній зародилося бажання співати. На справжню сцену Aria вийшла, коли Nangong Yu та Sunna запросили її до Angels of Delusion.\n\nЧерез минуле вона почувається невпевнено як конструкт: у справжній формі сором'язлива й говорить повільно, але щойно вмикає проєкцію айдола — знову стає маленьким сонцем для команди й публіки.",
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/82/Mindscape_Aria_Full.png/revision/latest/scale-to-width-down/1280?cb=20260305135514"
+        },
+        {
+          "name": "Особисті дані",
+          "fields": [
+            {
+              "name": "Ім'я",
+              "value": "Aria",
+              "inline": true
+            },
+            {
+              "name": "Стать",
+              "value": "Жіноча",
+              "inline": true
+            },
+            {
+              "name": "Вид",
+              "value": "Intelligent Construct (A-H0L0 Type Intelligent Tactical Construct)",
+              "inline": true
+            },
+            {
+              "name": "Зріст",
+              "value": "150 см",
+              "inline": true
+            },
+            {
+              "name": "День народження",
+              "value": "7 червня",
+              "inline": true
+            },
+            {
+              "name": "Фракція",
+              "value": "Angels of Delusion",
+              "inline": true
+            },
+            {
+              "name": "Роль у гурті",
+              "value": "Головна вокалістка, центр",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e5/Agent_Aria_%28Robot%29_Portrait.png/revision/latest/scale-to-width-down/800?cb=20260206220126"
+        },
+        {
+          "name": "Озвучення та костюми",
+          "fields": [
+            {
+              "name": "Китайська",
+              "value": "Jing Chen (静宸)",
+              "inline": true
+            },
+            {
+              "name": "Англійська",
+              "value": "Rebecca Wang",
+              "inline": true
+            },
+            {
+              "name": "Японська",
+              "value": "Kaori Maeda (前田佳織里)",
+              "inline": true
+            },
+            {
+              "name": "Корейська",
+              "value": "Cha Young-hee (차영희)",
+              "inline": true
+            },
+            {
+              "name": "Костюми",
+              "value": "**Energetic Idol** — стандартний.\n**Discordant Note** — платний костюм з Today's Outfit ([відео](https://www.youtube.com/watch?v=lH6FJeh1qHQ)).\n**Cuteness Loading** — нагорода події Angels Support Operation."
+            }
+          ]
+        },
+        {
+          "name": "Медіа",
+          "description": "Офіційні відео й матеріали про Aria — кнопки під повідомленням.",
+          "fields": [
+            {
+              "name": "Відео Zenless Zone Zero",
+              "value": "**Agent Record** — коротке представлення агента.\n**Character Demo** «Prelude: Mechanical Desire» — демонстрація бою.\n**Aria EP** «Angel Loading...^_−☆» — музичний ролик.\n**For Display Only** — короткий ролик з Aria."
+            },
+            {
+              "name": "HoYoLAB",
+              "value": "Офіційний пост Agent Record з представленням Aria."
+            }
+          ],
+          "links": [
+            {
+              "label": "Agent Record",
+              "url": "https://www.youtube.com/watch?v=beGhb8w1-kU"
+            },
+            {
+              "label": "Character Demo",
+              "url": "https://www.youtube.com/watch?v=eFaQVb4mneE"
+            },
+            {
+              "label": "Aria EP",
+              "url": "https://www.youtube.com/watch?v=HuW-WYjg-fA"
+            },
+            {
+              "label": "For Display Only",
+              "url": "https://www.youtube.com/watch?v=tmDwdYwm0HI"
+            },
+            {
+              "label": "HoYoLAB",
+              "url": "https://www.hoyolab.com/article/43039871"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,581 @@
+{
+  "key": "Alice",
+  "name": "Аліса Таймфілд",
+  "attribute": "physical",
+  "aliases": [
+    "Аліса",
+    "Alice",
+    "Alice Thymefield",
+    "Alisa",
+    "Alisa Thymefield"
+  ],
+  "color": "#243A63",
+  "author_name": "Аліса Таймфілд",
+  "author_icon_url": "https://res.cloudinary.com/z5ozewii/image/upload/v1785055164/Message_Alice_Thymefield_Icon_webp_vr2vav.png",
+  "thumbnail_url": "https://res.cloudinary.com/z5ozewii/image/upload/v1785057256/Agent_Alice_Thymefield_Icon_ojp90y.png",
+  "wiki_url": "https://zenless-zone-zero.fandom.com/wiki/Alice_Thymefield",
+  "list_label": "Аліса",
+  "list_summary": "Відкриває демонстраційні сторінки огляду, навичок і збірки.",
+  "list_emoji": "<:Agent_Alice_Thymefield_Icon:1422224006219698248>",
+  "placeholder": "Оберіть розділ про Алісу...",
+  "sections": [
+    {
+      "key": "AliceBasicInfo",
+      "label": "Основна інформація",
+      "summary": "Огляд персонажа",
+      "pages": [
+        {
+          "name": "Огляд",
+          "description": "Alice Thymefield — спадкоємиця престижної родини Thymefield, талановита фехтувальниця та дослідниця Ether science. Вона навчається у Celestia School for Girls, є зразковою ученицею та входить до складу Spook Shack.\n\nПопри сильний страх перед привидами й надприродними явищами, Alice відчуває до них майже нездорову цікавість. У бою вона виступає як Physical Anomaly DPS, накопичує ресурс Blade Etiquette та витрачає його на заряджену атаку Starshine Waltz, здатну активувати особливий ефект Polarized Assault.",
+          "fields": [
+            {
+              "name": "Ранг:",
+              "value": "<:Icon_AgentRank_S:1530870923085742111>",
+              "inline": true
+            },
+            {
+              "name": "Атрибут:",
+              "value": "<:Icon_Physical:1422213096117764116> Фізичний",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація:",
+              "value": "<:Icon_Anomaly:1530871749804036136> Аномалія",
+              "inline": true
+            },
+            {
+              "name": "Фракція:",
+              "value": "<:Faction_Spook_Shack:1530872488047804486> Spook Shack",
+              "inline": true
+            },
+            {
+              "name": "Тип атаки:",
+              "value": "Slash",
+              "inline": true
+            },
+            {
+              "name": "Бойова роль:",
+              "value": "Anomaly DPS",
+              "inline": true
+            },
+            {
+              "name": "Реліз:",
+              "value": "<t:1754484720:D> (версія 2.1)",
+              "inline": true
+            },
+            {
+              "name": "Отримання:",
+              "value": "Лімітований агент, Exclusive Channel «Sworn to Noble Courage»",
+              "inline": true
+            },
+            {
+              "name": "Ексклюзивний W-Engine:",
+              "value": "<:Practiced_Perfection:1533459749700636673> [Відточена досконалість](https://zenless-zone-zero.fandom.com/wiki/Practiced_Perfection)",
+              "inline": true
+            }
+          ],
+          "image": "https://i.imgur.com/2Hf0bg6.png"
+        },
+        {
+          "name": "Характеристики",
+          "description": "*Характеристики на 60 рівні з повністю відкритим Core Skill F, без W-Engine і Drive Discs.*\n\n",
+          "fields": [
+            {
+              "name": "⠀",
+              "value": "- HP: 7 673\n- ATK: 880\n- DEF: 606\n- Impact: 86\n- CRIT Rate: 5%\n- CRIT DMG: 50%",
+              "inline": true
+            },
+            {
+              "name": "⠀",
+              "value": "- Anomaly Mastery: 142\n- Anomaly Proficiency: 118\n- PEN Ratio: 0%\n- Energy Regen: 1,2",
+              "inline": true
+            },
+            {
+              "name": "Технічна примітка",
+              "value": "Без бонусів Core Skill її базові характеристики на 60 рівні становлять приблизно:\n- Base ATK: 805,7\n- Anomaly Mastery: 106\n\nCore Skill F сумарно надає:\n- +75 Base ATK\n- +36 Anomaly Mastery.\n\n*Саме тому в одних базах можна побачити 806 ATK і 106 AM, а в інших 880 ATK і 142 AM. Просто одна показує чистий рівень, а інша враховує Core Skill.*"
+            }
+          ],
+          "image": "https://i.imgur.com/4kwWaeR.png"
+        }
+      ]
+    },
+    {
+      "key": "AliceCombatMechanics",
+      "label": "Бойові механіки",
+      "summary": "Особливості бою",
+      "pages": [
+        {
+          "name": "Стиль гри",
+          "description": "Alice є активним Anomaly DPS, ігровий процес якого обертається навколо трьох елементів:",
+          "fields": [
+            {
+              "name": "Blade Etiquette",
+              "value": "Унікальний ресурс Alice (до 3 смуг), потрібний для зарядженої атаки Starshine Waltz."
+            },
+            {
+              "name": "Starshine Waltz",
+              "value": "Потужна заряджена атака, що витрачає від однієї до трьох смуг Blade Etiquette."
+            },
+            {
+              "name": "Polarized Assault",
+              "value": "Особливий Assault, який не потребує заповнення шкали Physical Anomaly та може викликати Disorder разом з будь-якою Attribute Anomaly, навіть з Physical."
+            },
+            {
+              "name": "Спрощений бойовий цикл:",
+              "value": "1. Накопичити Blade Etiquette атаками та активаціями аномалій.\n2. Викликати Assault і Disorder.\n3. Накопичити 300 Blade Etiquette.\n4. Використати повністю заряджену Starshine Waltz.\n5. Завершальний удар запускає Polarized Assault, а з ним — Disorder.\n6. Використати Ultimate для відновлення 200 Blade Etiquette.\n7. Повторити цикл."
+            },
+            {
+              "name": "Примітка",
+              "value": "*Найкраще використовувати Starshine Waltz із повним зарядом у три смуги. Використання однієї чи двох смуг можливе, але не активує головну частину її механіки — Polarized Assault.*"
+            }
+          ],
+          "image": "https://i.imgur.com/R1YEorB.png"
+        },
+        {
+          "name": "Blade Etiquette та Starshine Waltz",
+          "description": "Blade Etiquette — ресурс, який Alice накопичує в бою, а Starshine Waltz — заряджена атака, що його витрачає.",
+          "fields": [
+            {
+              "name": "Запас",
+              "value": "Максимум **300** Blade Etiquette: 3 смуги по 100."
+            },
+            {
+              "name": "Як накопичується",
+              "value": "- влучання атаками Alice;\n- +10 за кожен Assault, викликаний накопиченням Anomaly;\n- +10 за EX Special Attack: Aurora Thrust;\n- +200 за Ultimate: Starfall Finale;\n- +30 за кожен Disorder загону та +300 на початку бою, якщо в загоні є ще Anomaly або Support агент (Additional Ability; в Investigation Zone — раз на 180 с).\nВлучання самих Starshine Waltz і Ultimate ресурсу не дають."
+            },
+            {
+              "name": "Як використати Starshine Waltz",
+              "value": "Коли є хоча б 1 смуга, затисніть Basic Attack: заряд витрачає до 3 смуг. Атака спрацьовує, щойно ви відпустите кнопку або коли залишиться менше 1 смуги: серія ударів по області навколо цілі, кількість ударів залежить від заряду. Під час атаки Alice невразлива."
+            },
+            {
+              "name": "Рівні заряду (Lv.12)",
+              "value": "I — 378.1%\nII — 609.1%\nIII — 1931.5%",
+              "inline": true
+            },
+            {
+              "name": "Чому чекати заряд III",
+              "value": "Він завдає приблизно в 5 разів більше шкоди, ніж заряд I, а його завершальний удар запускає Polarized Assault.",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Polarized Assault і Disorder",
+          "description": "Polarized Assault — особливий Assault Alice, на якому тримається її шкода через Disorder.",
+          "fields": [
+            {
+              "name": "Як викликати",
+              "value": "Завершальний удар Starshine Waltz із зарядом III. З M2 — також завершальний удар Ultimate: Starfall Finale."
+            },
+            {
+              "name": "Чим відрізняється від звичайного Assault",
+              "value": "- завдає 100% шкоди звичайного Assault;\n- не потребує накопичення шкали Physical Anomaly;\n- поєднується з будь-якою Attribute Anomaly на ворогові, навіть з Physical, і викликає Disorder."
+            },
+            {
+              "name": "Бонус до Disorder",
+              "value": "Якщо Disorder спрацьовує, поки ворог під Physical Anomaly, за кожну секунду, що лишилася до її кінця, множник шкоди Disorder зростає на 18% (до +180%)."
+            },
+            {
+              "name": "Інші бонуси Core Passive",
+              "value": "- поки на ворогові діє Physical Anomaly будь-кого із загону, Alice кожні 0.95 с завдає додаткову шкоду — 2.5% від шкоди цієї Anomaly;\n- кожен Assault на 30 с підвищує її Physical Anomaly Buildup Rate (до 25% на Core Skill F)."
+            },
+            {
+              "name": "Практичний вплив",
+              "value": "Що раніше після Physical Anomaly спрацює Disorder, то більший бонус: запускайте Polarized Assault, поки Physical Anomaly на ворогові ще свіжа."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AliceSkills",
+      "label": "Навички",
+      "summary": "Набір навичок",
+      "pages": [
+        {
+          "name": "Basic Attack",
+          "description": "Звичайна серія ударів і заряджена атака за Blade Etiquette.",
+          "fields": [
+            {
+              "name": "Basic Attack: Celestial Overture",
+              "value": "До 5 ударів мечем уперед, Physical DMG.\n**Особливість:** після Assault, викликаного накопиченням Attribute Anomaly, 5-й удар наступної серії посилюється.\n**Lv.12:** 111.2% / 176% / 133.2% / 224.1% / 261.2%; посилений 5-й удар — 437.2%."
+            },
+            {
+              "name": "Basic Attack: Starshine Waltz",
+              "value": "Заряджена атака, доступна від 1 смуги Blade Etiquette: затисніть Basic Attack, заряд витрачає до 3 смуг. Серія ударів по області навколо цілі, велика Physical DMG.\n**Особливість:** заряд III запускає Polarized Assault; влучання не дають Blade Etiquette; невразливість.\n**Lv.12:** заряд I — 378.1%, II — 609.1%, III — 1931.5%.\n*Докладніше — у «Бойових механіках».*"
+            }
+          ]
+        },
+        {
+          "name": "Dodge",
+          "description": "Ухилення та атаки після нього.",
+          "fields": [
+            {
+              "name": "Dodge: Jumpy Bunny",
+              "value": "Швидкий ривок-ухилення з невразливістю."
+            },
+            {
+              "name": "Dash Attack: Blade-Dancer's Gale",
+              "value": "Basic Attack під час ухилення: удар мечем уперед, Physical DMG.\n**Lv.12:** 151.2%."
+            },
+            {
+              "name": "Dodge Counter: Ceremony of Swordlight",
+              "value": "Basic Attack після Perfect Dodge: удар мечем і ногою по ворогах попереду, Physical DMG, невразливість.\n**Lv.12:** 568.9%."
+            }
+          ]
+        },
+        {
+          "name": "Assist",
+          "description": "Alice має Defensive Assist: парирування замість ухилення.",
+          "fields": [
+            {
+              "name": "Quick Assist: Intertwined Stab",
+              "value": "Assist, коли активного персонажа підкинуто: удар мечем і ногою, Physical DMG, невразливість.\n**Lv.12:** 327.2%."
+            },
+            {
+              "name": "Defensive Assist: Parry Guard",
+              "value": "Assist перед ударом ворога по активному персонажу: парирує атаку й завдає великого Daze, невразливість.\n**Lv.12 Daze:** Light — 366.3%, Heavy — 463.7%, Chain — 226.1%."
+            },
+            {
+              "name": "Assist Follow-Up: Cross Riposte",
+              "value": "Basic Attack після Defensive Assist: ривок уперед з ударом мечем, Physical DMG, невразливість.\n**Lv.12:** 666%."
+            }
+          ]
+        },
+        {
+          "name": "Special Attack",
+          "description": "Обидва EX Special Attack коштують 40 Energy і дають +10 Blade Etiquette.",
+          "fields": [
+            {
+              "name": "Special Attack: Piercing Dawn",
+              "value": "Кидає клинок, що пробиває ворогів попереду, Physical DMG. Може викликати Perfect Dodge; після нього Basic Attack одразу робить 5-й удар серії. Невразливість.\n**Lv.12:** 125.1%."
+            },
+            {
+              "name": "EX Special Attack: Aurora Thrust - Northern Cross",
+              "value": "Стік уперед + EX: випад крізь ворогів попереду, велика Physical DMG. Може викликати Perfect Dodge, невразливість.\n**Energy:** 40. **Lv.12:** 920.9%."
+            },
+            {
+              "name": "EX Special Attack: Aurora Thrust - Southern Cross",
+              "value": "EX без руху стіка або зі стіком назад: відскок з ударом, потім випад уперед, Physical DMG. Може викликати Perfect Dodge, невразливість.\n**Energy:** 40. **Lv.12:** 1064.4%."
+            }
+          ]
+        },
+        {
+          "name": "Chain Attack / Ultimate",
+          "description": "Найсильніші атаки Alice.",
+          "fields": [
+            {
+              "name": "Chain Attack: Starfall Intermission",
+              "value": "Серія потужних ударів по ворогах попереду, велика Physical DMG, невразливість.\n**Lv.12:** 1332.9%."
+            },
+            {
+              "name": "Ultimate: Starfall Finale",
+              "value": "За максимального Decibel Rating: потужні удари по великій області попереду, велика Physical DMG, невразливість.\n**Особливість:** відновлює 200 Blade Etiquette (влучання ресурсу не дають); з M2 завершальний удар запускає Polarized Assault.\n**Lv.12:** 4524.7%."
+            }
+          ]
+        },
+        {
+          "name": "Core Skill",
+          "fields": [
+            {
+              "name": "Core Passive: Twin Rainbows of the Swordheart",
+              "value": "- поки на ворогові діє Physical Anomaly будь-кого із загону, Alice кожні 0.95 с завдає додаткову шкоду — 2.5% від шкоди цієї Anomaly;\n- Disorder на ворогові під Physical Anomaly: +18% до множника шкоди Disorder за кожну секунду, що лишилася (до +180%);\n- атаки накопичують Blade Etiquette (максимум 300 = 3 смуги), +10 за Assault через накопичення Anomaly;\n- заряд III Starshine Waltz запускає Polarized Assault (100% шкоди Assault);\n- кожен Assault на 30 с підвищує Physical Anomaly Buildup Rate: від 12.5% до 25% на Core Skill F."
+            },
+            {
+              "name": "Additional Ability: Mystery Hunt",
+              "value": "**Умова:** у загоні є ще Anomaly або Support агент.\n- +30 Blade Etiquette за кожен Disorder загону;\n- кожна одиниця Anomaly Mastery понад 140 дає 1.6 Anomaly Proficiency;\n- +300 Blade Etiquette на початку бою (в Investigation Zone — раз на 180 с)."
+            },
+            {
+              "name": "Бонуси Core Skill F",
+              "value": "+75 Base ATK і +36 Anomaly Mastery (тричі по +25 ATK і +12 AM)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AliceMindscapeCinema",
+      "label": "Mindscape Cinema",
+      "summary": "Рівні Mindscape",
+      "pages": [
+        {
+          "name": "M1–M2",
+          "description": "Кожен рівень Mindscape потребує 1 Agent Focus: Alice.",
+          "fields": [
+            {
+              "name": "M1 — Palmful of Cilantro",
+              "value": "Polarized Assault дає Alice 25 Blade Etiquette. Кожен Assault, який викликає Alice, знижує DEF цілі на 20% на 30 с.\n**Практичний вплив:** швидше повертає ресурс для наступного заряду III і посилює шкоду всього загону по цілі."
+            },
+            {
+              "name": "M2 — Sage at the Sword's Tip",
+              "value": "Завершальний удар Ultimate: Starfall Finale теж запускає Polarized Assault. Assault DMG усього загону +15%, шкода Disorder по ворогах під Physical Anomaly +15%. На початку бою Alice одразу отримує 1 000 Decibels (в Investigation Zone — раз на 180 с).\n**Практичний вплив:** другий спосіб запускати Polarized Assault і швидший перший Ultimate."
+            }
+          ]
+        },
+        {
+          "name": "M3–M4",
+          "fields": [
+            {
+              "name": "M3 — Symmetrism",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M4 — Rosemary on Her Lips",
+              "value": "Alice ігнорує 10% Physical RES цілі. Посилений Basic Attack: Celestial Overture накопичує на 25% більше Physical Anomaly Buildup.\n**Практичний вплив:** більше шкоди та частіші Assault, а отже й більше Blade Etiquette."
+            }
+          ]
+        },
+        {
+          "name": "M5–M6",
+          "fields": [
+            {
+              "name": "M5 — Passion for the Supernatural",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M6 — A Heart of Thyme",
+              "value": "Після заряду III Starshine Waltz або Ultimate: Starfall Finale Alice на 30 с входить у Victory State. Поки він діє, влучання будь-кого із загону по цілі викликає додаткову атаку Alice: Physical DMG у 3 300% від її Anomaly Proficiency, гарантований CRIT, не частіше ніж раз на 1 с і до 6 разів (новий Victory State оновлює лічильник).\n**Практичний вплив:** велике посилення в парі з союзниками, що часто б'ють."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AliceProgression",
+      "label": "Прокачування",
+      "summary": "Матеріали й розвиток",
+      "pages": [
+        {
+          "name": "Рівень агента",
+          "description": "Рівні 1 → 60 потребують **900 000 EXP**. Між рівнями 10, 20, 30, 40 і 50 потрібна Promotion (наступна сторінка).",
+          "fields": [
+            {
+              "name": "Матеріали",
+              "value": "Senior Investigator Log ×300 (по 3 000 EXP)"
+            },
+            {
+              "name": "За діапазонами",
+              "value": "1 → 10: ×2\n10 → 20: ×8\n20 → 30: ×20\n30 → 40: ×45\n40 → 50: ×75\n50 → 60: ×150"
+            }
+          ]
+        },
+        {
+          "name": "Promotion",
+          "description": "Матеріали для підвищення рівневого ліміту (Anomaly Certification Seals).",
+          "fields": [
+            {
+              "name": "Lv.10",
+              "value": "Basic Anomaly Certification Seal ×4\nDenny ×24 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.20",
+              "value": "Advanced Anomaly Certification Seal ×12\nDenny ×56 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.30",
+              "value": "Advanced Anomaly Certification Seal ×20\nDenny ×120 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.40",
+              "value": "Controller Certification Seal ×10\nDenny ×200 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.50",
+              "value": "Controller Certification Seal ×20\nDenny ×400 000",
+              "inline": true
+            },
+            {
+              "name": "Разом",
+              "value": "Basic Anomaly Certification Seal ×4\nAdvanced Anomaly Certification Seal ×32\nController Certification Seal ×30\nDenny ×800 000",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Навички та Core Skill",
+          "description": "П'ять основних навичок: Basic Attack, Dodge, Assist, Special Attack, Chain Attack.",
+          "fields": [
+            {
+              "name": "Одна навичка 1 → 12",
+              "value": "Basic Physical Chip ×5\nAdvanced Physical Chip ×15\nSpecialized Physical Chip ×50\nHamster Cage Pass ×1\nDenny ×500 000",
+              "inline": true
+            },
+            {
+              "name": "Усі 5 навичок",
+              "value": "Basic Physical Chip ×25\nAdvanced Physical Chip ×75\nSpecialized Physical Chip ×250\nHamster Cage Pass ×5\nDenny ×2 500 000",
+              "inline": true
+            },
+            {
+              "name": "Core Skill до F",
+              "value": "Higher Dimensional Data: Toxic Edge ×60\nSycophant's Refinement ×9\nDenny ×405 000"
+            },
+            {
+              "name": "Core Skill за рівнями",
+              "value": "A (Lv.15): Denny ×5 000\nB (Lv.25): Toxic Edge ×2 · Denny ×12 000\nC (Lv.35): Toxic Edge ×4 · Denny ×28 000\nD (Lv.45): Toxic Edge ×9 · Sycophant's Refinement ×2 · Denny ×60 000\nE (Lv.55): Toxic Edge ×15 · Sycophant's Refinement ×3 · Denny ×100 000\nF (Lv.60): Toxic Edge ×30 · Sycophant's Refinement ×4 · Denny ×200 000"
+            }
+          ]
+        },
+        {
+          "name": "Загальна вартість",
+          "description": "Усе для рівня 60, усіх навичок 12 і Core Skill F (без W-Engine і Drive Discs).",
+          "fields": [
+            {
+              "name": "EXP",
+              "value": "Senior Investigator Log ×300",
+              "inline": true
+            },
+            {
+              "name": "Promotion",
+              "value": "Basic Anomaly Certification Seal ×4\nAdvanced Anomaly Certification Seal ×32\nController Certification Seal ×30",
+              "inline": true
+            },
+            {
+              "name": "Навички",
+              "value": "Basic Physical Chip ×25\nAdvanced Physical Chip ×75\nSpecialized Physical Chip ×250\nHamster Cage Pass ×5",
+              "inline": true
+            },
+            {
+              "name": "Core Skill",
+              "value": "Higher Dimensional Data: Toxic Edge ×60\nSycophant's Refinement ×9",
+              "inline": true
+            },
+            {
+              "name": "Denny",
+              "value": "×3 705 000 (Promotion 800 000 + навички 2 500 000 + Core Skill 405 000)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AliceProfile",
+      "label": "Профіль",
+      "summary": "Історія та дані",
+      "pages": [
+        {
+          "name": "Біографія",
+          "description": "Alice Thymefield — молода спадкоємиця Thymefield, однієї з найстаріших шляхетних родин New Eridu, відомої дослідженнями в Ether science. Змалку вона вивчає фехтування та Ether science і в обох має винятковий талант. Зараз Alice навчається в Celestia School for Girls (філія High Ambitions Academy) і вважається зразковою ученицею.\n\nВона надзвичайно цінує порядок і понад усе — симетрію: саме за нею Alice вирішує, що красиве, а що ні. Привиди й моторошні історії лякають її до тремтіння, але цікавість щоразу перемагає.\n\nБатьки Alice рано пішли з життя, дідусь тяжко хворіє, тож вона прагне власними силами відродити родину. Попри боязкість, задуману справу вона доводить до кінця й ніколи не лишає друзів у біді. До Spook Shack, форуму Inter-Knot, де розгадують таємниці, її привела Ukinami Yuzuha."
+        },
+        {
+          "name": "Особисті дані",
+          "fields": [
+            {
+              "name": "Повне ім'я",
+              "value": "Alice Thymefield",
+              "inline": true
+            },
+            {
+              "name": "Стать",
+              "value": "Жіноча",
+              "inline": true
+            },
+            {
+              "name": "Вид",
+              "value": "Thiren (кролик)",
+              "inline": true
+            },
+            {
+              "name": "Зріст",
+              "value": "163 см (з вухами)",
+              "inline": true
+            },
+            {
+              "name": "День народження",
+              "value": "30 серпня",
+              "inline": true
+            },
+            {
+              "name": "Фракція",
+              "value": "Spook Shack",
+              "inline": true
+            },
+            {
+              "name": "Навчання",
+              "value": "Celestia School for Girls",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація",
+              "value": "Фехтування, Ether science",
+              "inline": true
+            },
+            {
+              "name": "Родина",
+              "value": "Родина Thymefield: батько Lionel Thymefield і мати (обоє померли), дідусь",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Озвучення та костюми",
+          "fields": [
+            {
+              "name": "Китайська",
+              "value": "Duoduo (多多)",
+              "inline": true
+            },
+            {
+              "name": "Англійська",
+              "value": "Diana Garnet",
+              "inline": true
+            },
+            {
+              "name": "Японська",
+              "value": "Minami Tanaka (田中美海)",
+              "inline": true
+            },
+            {
+              "name": "Корейська",
+              "value": "Park Shi-yoon (박시윤)",
+              "inline": true
+            },
+            {
+              "name": "Костюми",
+              "value": "**Celestian Etiquette** — стандартний.\n**Sea of Thyme** — платний S-костюм з Today's Outfit ([відео](https://www.youtube.com/watch?v=Veo34JyRIj4))."
+            }
+          ]
+        },
+        {
+          "name": "Медіа",
+          "description": "Офіційні відео й матеріали про Alice — кнопки під повідомленням.",
+          "fields": [
+            {
+              "name": "Відео Zenless Zone Zero",
+              "value": "**Agent Record** — коротке представлення агента.\n**Character Teaser** «A Lady's Tenet» — сюжетний ролик.\n**Character Demo** «Sword and Waltz» — демонстрація бою.\n**For Display Only** — короткий ролик з Alice."
+            },
+            {
+              "name": "HoYoLAB",
+              "value": "Офіційний пост Agent Record з представленням Alice."
+            }
+          ],
+          "links": [
+            {
+              "label": "Agent Record",
+              "url": "https://www.youtube.com/watch?v=IUnJ0me5qPA"
+            },
+            {
+              "label": "Character Teaser",
+              "url": "https://www.youtube.com/watch?v=kBQnjxq8Fc8"
+            },
+            {
+              "label": "Character Demo",
+              "url": "https://www.youtube.com/watch?v=Fp7tFxXMoRM"
+            },
+            {
+              "label": "For Display Only",
+              "url": "https://www.youtube.com/watch?v=tXqB9eezMxo"
+            },
+            {
+              "label": "HoYoLAB",
+              "url": "https://www.hoyolab.com/article/39231485"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

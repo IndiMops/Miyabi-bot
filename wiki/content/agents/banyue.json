@@ -1,0 +1,635 @@
+{
+  "key": "Banyue",
+  "name": "Баньюе",
+  "attribute": "fire",
+  "aliases": [
+    "Банюе",
+    "Баньює",
+    "Бань Юе",
+    "Ban Yue"
+  ],
+  "author_name": "Баньюе",
+  "author_icon_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e8/Agent_Banyue_Circle_Icon.png/revision/latest?cb=20251217205201",
+  "thumbnail_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/7/70/Agent_Banyue_Icon.png/revision/latest?cb=20251126110600",
+  "wiki_url": "https://zenless-zone-zero.fandom.com/wiki/Banyue",
+  "list_label": "Баньюе",
+  "list_summary": "Rupture DPS: Sheer DMG, Wrathful Fires і серії EX Special Attack у Visage of Wrath.",
+  "placeholder": "Оберіть розділ про Баньюе...",
+  "sections": [
+    {
+      "key": "BanyueBasicInfo",
+      "label": "Основна інформація",
+      "summary": "Огляд персонажа",
+      "pages": [
+        {
+          "name": "Огляд",
+          "description": "Banyue — Intelligent Construct і майстер бойових мистецтв, якого учні звуть «Banyue Shifu». Він тримає безіменну школу бойових мистецтв у Failume Heights, давно дружить з Yixuan із Yunkui Summit, а нині є одним із Judges Krampus Compliance Authority.\n\nУ бою Banyue — Rupture DPS: уся його Fire DMG є Sheer DMG, що ігнорує DEF ворога. Він накопичує Wrathful Fires, входить у стан Visage of Wrath і розряджає серію EX Special Attack, які обирає комбінаціями кнопок, як у файтингу.",
+          "fields": [
+            {
+              "name": "Ранг:",
+              "value": "<:Icon_AgentRank_S:1530870923085742111>",
+              "inline": true
+            },
+            {
+              "name": "Атрибут:",
+              "value": "<:Icon_Fire:1422213479208845332> Вогняний",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація:",
+              "value": "Rupture",
+              "inline": true
+            },
+            {
+              "name": "Фракція:",
+              "value": "Krampus Compliance Authority",
+              "inline": true
+            },
+            {
+              "name": "Тип атаки:",
+              "value": "Strike",
+              "inline": true
+            },
+            {
+              "name": "Бойова роль:",
+              "value": "Rupture DPS (Sheer DMG)",
+              "inline": true
+            },
+            {
+              "name": "Реліз:",
+              "value": "17 грудня 2025 (версія 2.4)",
+              "inline": true
+            },
+            {
+              "name": "Отримання:",
+              "value": "Лімітований агент, Exclusive Channel «Through Night's Inferno»",
+              "inline": true
+            },
+            {
+              "name": "Ексклюзивний W-Engine:",
+              "value": "[Wrathful Vajra](https://zenless-zone-zero.fandom.com/wiki/Wrathful_Vajra)",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/ed/Mindscape_Banyue_Full.png/revision/latest/scale-to-width-down/1280?cb=20251217204848"
+        },
+        {
+          "name": "Характеристики",
+          "description": "*Характеристики на 60 рівні з повністю відкритим Core Skill F, без W-Engine і Drive Discs.*",
+          "fields": [
+            {
+              "name": "⠀",
+              "value": "- HP: 8 497\n- ATK: 859\n- DEF: 445\n- Impact: 95\n- CRIT Rate: 19.4%\n- CRIT DMG: 50%",
+              "inline": true
+            },
+            {
+              "name": "⠀",
+              "value": "- Anomaly Mastery: 90\n- Anomaly Proficiency: 89\n- PEN Ratio: 0%\n- Energy Regen: 1.2",
+              "inline": true
+            },
+            {
+              "name": "Технічна примітка",
+              "value": "Без Core Skill на 60 рівні: ATK 784 і CRIT Rate 5%. Core Skill F сумарно дає +75 Base ATK і +14.4% CRIT Rate (тричі по +25 ATK і +4.8% CRIT Rate).\n\n**Sheer Force** — головний стат Rupture: 30% ATK плюс, завдяки Core Passive, 0.1 за кожну одиницю Max HP. За цими характеристиками це приблизно 1 107 (розрахунок за формулою Fandom). PEN і PEN Ratio на Sheer DMG не впливають, а замість Energy Rupture-агенти використовують Adrenaline."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/43/Agent_Banyue_Portrait.png/revision/latest/scale-to-width-down/800?cb=20251126110424"
+        }
+      ]
+    },
+    {
+      "key": "BanyueCombatMechanics",
+      "label": "Бойові механіки",
+      "summary": "Особливості бою",
+      "pages": [
+        {
+          "name": "Стиль гри",
+          "description": "Banyue — Rupture DPS, який б'є з поля. Його кит тримається на трьох елементах:",
+          "fields": [
+            {
+              "name": "Adrenaline та EX Special Attack",
+              "value": "Замість Energy Rupture-агенти витрачають Adrenaline. Banyue не має звичайного Special Attack: його EX Special Attack обираються гілками Basic Attack або комбінаціями кнопок."
+            },
+            {
+              "name": "Wrathful Fires",
+              "value": "Унікальний ресурс (до 150). Від 120 Banyue може увійти в Visage of Wrath."
+            },
+            {
+              "name": "Visage of Wrath",
+              "value": "Посилений стан: 4 Mountain's Might роблять EX Special Attack безкоштовними, а завершують цикл Crushing Peaks і Toppling Mountain."
+            },
+            {
+              "name": "Спрощений бойовий цикл:",
+              "value": "1. Накопичити Wrathful Fires: EX Special Attack, парирування Immovable Mountain, Perfect Dodge, Defensive Assist.\n2. На 120+ затиснути Basic Attack — Immolate, вхід у Visage of Wrath.\n3. Витратити 4 Mountain's Might на різні EX Special Attack (або затиснути Special Attack для автоматичної серії).\n4. Після двох різних EX затиснути Basic Attack — Crushing Peaks, далі автоматично Toppling Mountain.\n5. Повторити, найкраще — під час Stun ворога."
+            },
+            {
+              "name": "Примітка",
+              "value": "*Chain Attack і Ultimate теж переводять Banyue у Visage of Wrath, якщо в нього понад 120 Wrathful Fires.*"
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/ee/Agent_Mechanics_Intro_Banyue_1.png/revision/latest/scale-to-width-down/800?cb=20251212151825"
+        },
+        {
+          "name": "Wrathful Fires і Visage of Wrath",
+          "description": "Wrathful Fires — ресурс Banyue, а Visage of Wrath — стан, у якому він його розряджає.",
+          "fields": [
+            {
+              "name": "Як накопичуються Wrathful Fires",
+              "value": "- 0.5 за кожну витрачену одиницю Adrenaline;\n- +4 за Defensive Assist;\n- +4 за парирування Dodge: Immovable Mountain (+6 за Perfect Block), не частіше ніж раз на 1 с;\n- +4 за Perfect Dodge, не частіше ніж раз на 1 с.\nМаксимум — 150. У Visage of Wrath ресурс не накопичується."
+            },
+            {
+              "name": "Вхід у Visage of Wrath",
+              "value": "Від 120 Wrathful Fires: Basic Attack: Immolate (затиснути Basic Attack), Chain Attack або Ultimate. Поза боєм Basic Attack: Inflame перетворює HP (до 50% Max HP) на Wrathful Fires — один раз після виходу на поле."
+            },
+            {
+              "name": "Mountain's Might",
+              "value": "На вході — 4 заряди. Поки вони є, EX Special Attack не коштує Adrenaline: витрачає 1 заряд і відновлює 10 Adrenaline. Затиснутий Special Attack запускає чотири різні EX і Toppling Mountain у фіксованому порядку."
+            },
+            {
+              "name": "Фінал",
+              "value": "Після двох різних EX Special Attack — Crushing Peaks (Lv.12: 756.7%), що автоматично переходить у Toppling Mountain (1739.9%, витрачає 120 Wrathful Fires). Після Toppling Mountain стан завершується, залишок Mountain's Might згорає."
+            },
+            {
+              "name": "Бонуси Core Passive",
+              "value": "Кожен EX Special Attack або Assist Follow-Up на 30 с дає +300 Sheer Force, +36% Fire DMG і +36% CRIT DMG (Core Skill F). Additional Ability додає стаки Vidyaraja (+5% Fire DMG, до 3)."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/2b/Agent_Mechanics_Intro_Banyue_2.png/revision/latest/scale-to-width-down/800?cb=20251212151837"
+        },
+        {
+          "name": "EX Special Attack і Cancel",
+          "description": "Кожен EX Special Attack має гілку з Basic Attack і швидку комбінацію кнопок. **BA** — Basic Attack, **SP** — Special Attack.",
+          "fields": [
+            {
+              "name": "Гілки з Basic Attack",
+              "value": "- Towering Peaks (BA), 1–2 удар + SP → **Lion's Roar**;\n- Towering Peaks, 3–4 удар + SP → **Earth Shaker**;\n- Majestic Summit (SP), 1–2 удар + BA → **Mountain Tremor**;\n- Majestic Summit, 3–4 удар + BA → **One's Path**.\nПісля Assist Follow-Up, Dodge Counter або Quick Assist: затиснути SP — Earth Shaker, затиснути BA — One's Path."
+            },
+            {
+              "name": "Швидкі комбінації",
+              "value": "BA BA SP — Lion's Roar\nSP SP BA — Mountain Tremor\nSP BA SP — One's Path\nBA SP BA — Earth Shaker\nПрацюють під час EX Special Attack, Immolate, Chain Attack, Ultimate, Assist Follow-Up, Dodge Counter і Quick Assist."
+            },
+            {
+              "name": "Wrath-версії",
+              "value": "Під час One's Path: BA BA SP → **Lion's Roar - Wrath**.\nПід час Earth Shaker: SP SP BA → **Mountain Tremor - Wrath**.\nКоштують 40 Adrenaline замість 20 і б'ють приблизно вдвічі сильніше."
+            },
+            {
+              "name": "Cancel і Perfect Cancel",
+              "value": "Нова комбінація перериває поточний EX Special Attack. Переривання у вікні Perfect Interrupt — це Perfect Cancel; пізніше переривання не скасовує ефект перерваної атаки. У Visage of Wrath з Mountain's Might Perfect Cancel виконати легше."
+            },
+            {
+              "name": "Dodge: Battle Cry",
+              "value": "Пів оберту стіка + Dodge: відскок назад із провокацією ворогів, невразливість. Після будь-якого EX Special Attack із Battle Cry можна одразу ввести комбінацію наступного EX."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "BanyueSkills",
+      "label": "Навички",
+      "summary": "Набір навичок",
+      "pages": [
+        {
+          "name": "Basic Attack",
+          "description": "Дві звичайні серії ударів і заряджений вхід у Visage of Wrath.",
+          "fields": [
+            {
+              "name": "Basic Attack: Towering Peaks",
+              "value": "До 4 ударів уперед на кнопку Basic Attack, Fire DMG. Під час серії підвищено Interrupt Level; 1–4 удари відкривають гілки EX Special Attack.\n**Lv.12:** 79.2% / 100.4% / 203.6% / 232.9%."
+            },
+            {
+              "name": "Basic Attack: Majestic Summit",
+              "value": "Друга серія — до 4 ударів на кнопку Special Attack, Fire DMG, підвищений Anti-Interrupt Level. Теж відкриває гілки EX.\n**Lv.12:** 105.6% / 140.8% / 271.9% / 184.8%."
+            },
+            {
+              "name": "Basic Attack: Immolate",
+              "value": "Поза Visage of Wrath і від 120 Wrathful Fires — затиснути Basic Attack: Fire DMG навколо Banyue і вхід у Visage of Wrath.\n**Lv.12:** 221.7%."
+            },
+            {
+              "name": "Basic Attack: Inflame",
+              "value": "Поза боєм, при HP понад 50% і менш ніж 120 Wrathful Fires — затиснути Basic Attack: Banyue витрачає HP (не нижче 50% Max HP) на Wrathful Fires; на 120 одразу входить у Visage of Wrath. Один шанс після виходу на поле (в Investigation Zone — раз на 180 с)."
+            }
+          ]
+        },
+        {
+          "name": "Basic Attack: Visage of Wrath",
+          "description": "Завершальні атаки циклу Visage of Wrath.",
+          "fields": [
+            {
+              "name": "Basic Attack: Crushing Peaks",
+              "value": "У Visage of Wrath після двох різних EX Special Attack (через гілки або комбінації) — затиснути Basic Attack: Banyue кидає намистини, що сковують ворогів, і завдає великої Fire DMG, потім автоматично виконує Toppling Mountain. Невразливість.\n**Lv.12:** 756.7%."
+            },
+            {
+              "name": "Basic Attack: Toppling Mountain",
+              "value": "У Visage of Wrath — затиснути Basic Attack: витрачає 120 Wrathful Fires і жбурляє у ворога величезну гору, велика Fire DMG. Після атаки Banyue виходить із Visage of Wrath. Невразливість.\n**Lv.12:** 1739.9%."
+            }
+          ]
+        },
+        {
+          "name": "Dodge",
+          "description": "Звичайне ухилення, парирування на полі та відскок для комбінацій.",
+          "fields": [
+            {
+              "name": "Dodge: Overcome Peaks",
+              "value": "Швидкий ривок-ухилення з невразливістю."
+            },
+            {
+              "name": "Dodge: Immovable Mountain",
+              "value": "Dodge під час атаки без руху стіка: захисна стійка. Удар ворога парирується і накопичує Daze; удар у момент активації — Perfect Block. Невразливість під час успішного парирування.\n**Lv.12 Daze:** 143.7%."
+            },
+            {
+              "name": "Dodge: Battle Cry",
+              "value": "Пів оберту стіка + Dodge: відскок назад із провокацією ворогів, невразливість. Після EX Special Attack дозволяє ввести комбінацію наступного EX."
+            },
+            {
+              "name": "Dash Attack: Scattering Sands",
+              "value": "Basic Attack під час ухилення (або затиснути під час Battle Cry): кидок намистин уперед, Fire DMG; далі — 2-й удар Towering Peaks або Majestic Summit.\n**Lv.12:** 80.4%."
+            },
+            {
+              "name": "Dodge Counter: Stoneburst",
+              "value": "Після Perfect Dodge (Basic Attack після Overcome Peaks або затиснути після Battle Cry): удар уперед, Fire DMG, невразливість; далі — 3-й удар однієї із серій.\n**Lv.12:** 390.7%."
+            }
+          ]
+        },
+        {
+          "name": "Assist",
+          "description": "Banyue має Defensive Assist, а його парирування Immovable Mountain теж відкриває Assist Follow-Up.",
+          "fields": [
+            {
+              "name": "Quick Assist: Batholith",
+              "value": "Assist, коли активного персонажа підкинуто: серія атак по ворогах попереду, Fire DMG, невразливість.\n**Lv.12:** 147.1%."
+            },
+            {
+              "name": "Defensive Assist: Iron Bastion",
+              "value": "Assist перед ударом ворога по активному персонажу: парирує атаку й завдає великого Daze, невразливість. Дає +4 Wrathful Fires.\n**Lv.12 Daze:** Light — 407.7%, Heavy — 514.4%, Chain — 250.4%."
+            },
+            {
+              "name": "Assist Follow-Up: Lofty Ascent",
+              "value": "Basic Attack після Defensive Assist: ривок уперед з атакою, Fire DMG, невразливість.\n**Lv.12:** 483.6%."
+            },
+            {
+              "name": "Assist Follow-Up: Pierce Heavens",
+              "value": "Basic Attack після успішного парирування Immovable Mountain: ривок уперед з атакою, Fire DMG, невразливість.\n**Lv.12:** 443.8%."
+            }
+          ]
+        },
+        {
+          "name": "Special Attack",
+          "description": "Звичайного Special Attack немає: усі шість атак — EX Special Attack за Adrenaline, з невразливістю. Як їх викликати — у «Бойових механіках».",
+          "fields": [
+            {
+              "name": "EX Special Attack: Lion's Roar",
+              "value": "Звукова хвиля вперед, Fire DMG.\n**Adrenaline:** 20. **Lv.12:** 307.7%.",
+              "inline": true
+            },
+            {
+              "name": "EX Special Attack: Mountain Tremor",
+              "value": "Кидок гори, Fire DMG.\n**Adrenaline:** 20. **Lv.12:** 342.9%.",
+              "inline": true
+            },
+            {
+              "name": "EX Special Attack: One's Path",
+              "value": "Кидок намистин, Fire DMG.\n**Adrenaline:** 20. **Lv.12:** 325.2%.",
+              "inline": true
+            },
+            {
+              "name": "EX Special Attack: Earth Shaker",
+              "value": "Серія ударів об землю, Fire DMG.\n**Adrenaline:** 20. **Lv.12:** 510%.",
+              "inline": true
+            },
+            {
+              "name": "EX Special Attack: Lion's Roar - Wrath",
+              "value": "Потужна звукова хвиля; лише під час One's Path.\n**Adrenaline:** 40. **Lv.12:** 600.4%.",
+              "inline": true
+            },
+            {
+              "name": "EX Special Attack: Mountain Tremor - Wrath",
+              "value": "Ще більша гора; лише під час Earth Shaker.\n**Adrenaline:** 40. **Lv.12:** 650.6%.",
+              "inline": true
+            },
+            {
+              "name": "Cancel",
+              "value": "Нова комбінація перериває поточний EX; у вікні Perfect Interrupt це Perfect Cancel. У Visage of Wrath з Mountain's Might EX не коштують Adrenaline (1 Mountain's Might, +10 Adrenaline)."
+            }
+          ]
+        },
+        {
+          "name": "Chain Attack / Ultimate",
+          "description": "Найсильніші атаки Banyue; обидві можуть одразу перевести його у Visage of Wrath.",
+          "fields": [
+            {
+              "name": "Chain Attack: Blazing Wrath",
+              "value": "Велика атака по області попереду, велика Fire DMG, невразливість.\n**Особливість:** понад 120 Wrathful Fires — після атаки вхід у Visage of Wrath.\n**Lv.12:** 1121.9%."
+            },
+            {
+              "name": "Ultimate: The World Trembles",
+              "value": "За максимального Decibel Rating: велика атака по області попереду, велика Fire DMG, невразливість.\n**Особливість:** понад 120 Wrathful Fires — після атаки вхід у Visage of Wrath.\n**Lv.12:** 3197.8%."
+            }
+          ]
+        },
+        {
+          "name": "Core Skill",
+          "fields": [
+            {
+              "name": "Core Passive: One With the Mountains",
+              "value": "- кожна одиниця Max HP дає 0.1 Sheer Force; уся Fire DMG Banyue — Sheer DMG, що ігнорує DEF і рахується від Sheer Force;\n- на виході на поле +60 Adrenaline (в Investigation Zone — раз на 180 с);\n- Wrathful Fires (до 150), Visage of Wrath і 4 Mountain's Might — докладно в «Бойових механіках»;\n- EX Special Attack або Assist Follow-Up на 30 с дає Sheer Force, Fire DMG і CRIT DMG: від +150 / 18% / 18% до +300 / 36% / 36% на Core Skill F."
+            },
+            {
+              "name": "Additional Ability: Mountain's Zenith",
+              "value": "**Умова:** у загоні є Support або Stun агент.\nУ Visage of Wrath кожен EX Special Attack за Mountain's Might (через гілку Basic Attack або комбінацію) дає стак Vidyaraja: +5% Fire DMG, до 3 стаків, 8 с (повторне отримання оновлює тривалість)."
+            },
+            {
+              "name": "Бонуси Core Skill F",
+              "value": "+14.4% CRIT Rate і +75 Base ATK (тричі по +4.8% CRIT Rate і +25 ATK)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "BanyueMindscapeCinema",
+      "label": "Mindscape Cinema",
+      "summary": "Рівні Mindscape",
+      "pages": [
+        {
+          "name": "M1–M2",
+          "description": "Кожен рівень Mindscape потребує 1 Agent Focus: Banyue.",
+          "fields": [
+            {
+              "name": "M1 — Greed Burns Like Fire",
+              "value": "One's Path і Earth Shaker накладають Tremor: −10% Fire RES ворога на 30 с. По цілі в Tremor Lion's Roar, Mountain Tremor (обидві, разом із Wrath-версіями), Toppling Mountain і Crushing Peaks завдають на 10% більше Sheer DMG. Crushing Peaks по ворогу в Stun продовжує Stun на 2 с (раз за Stun, не стакається з подібними ефектами).\n**Практичний вплив:** більше шкоди всього циклу та довше вікно Stun для фіналу."
+            },
+            {
+              "name": "M2 — Anger Cuts Like a Blade",
+              "value": "Бонуси Core Passive до CRIT DMG і Fire DMG зростають ще на 15%. У Visage of Wrath кожен EX Special Attack за Mountain's Might відновлює ще 5 Adrenaline.\n**Практичний вплив:** сильніші удари та швидший запас Adrenaline на наступний цикл."
+            }
+          ]
+        },
+        {
+          "name": "M3–M4",
+          "fields": [
+            {
+              "name": "M3 — Ignorance Binds Like Chains",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M4 — Purge Unit - Type Zero",
+              "value": "Lion's Roar - Wrath, Mountain Tremor - Wrath, Toppling Mountain і Crushing Peaks завдають на 30% більше шкоди.\n**Практичний вплив:** посилює найсильніші атаки, тобто основну шкоду Banyue."
+            }
+          ]
+        },
+        {
+          "name": "M5–M6",
+          "fields": [
+            {
+              "name": "M5 — Student",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M6 — Descended Vidyaraja",
+              "value": "Будь-який EX Special Attack у будь-який момент дає Vidyaraja; її бонус Fire DMG зростає ще на 8%, тривалість — до 30 с. Crushing Peaks додатково завдає ворогам поруч Fire DMG у 600% від Sheer Force. Dodge: Battle Cry одразу після EX Special Attack теж дає Vidyaraja.\n**Практичний вплив:** Vidyaraja легко тримати й поза Visage of Wrath, а фінал циклу б'є ще сильніше."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "BanyueProgression",
+      "label": "Прокачування",
+      "summary": "Матеріали й розвиток",
+      "pages": [
+        {
+          "name": "Рівень агента",
+          "description": "Рівні 1 → 60 потребують **900 000 EXP**. Між рівнями 10, 20, 30, 40 і 50 потрібна Promotion (наступна сторінка).",
+          "fields": [
+            {
+              "name": "Матеріали",
+              "value": "Senior Investigator Log ×300 (по 3 000 EXP)"
+            },
+            {
+              "name": "За діапазонами",
+              "value": "1 → 10: ×2\n10 → 20: ×8\n20 → 30: ×20\n30 → 40: ×45\n40 → 50: ×75\n50 → 60: ×150"
+            }
+          ]
+        },
+        {
+          "name": "Promotion",
+          "description": "Матеріали для підвищення рівневого ліміту (Rupture Certification Seals).",
+          "fields": [
+            {
+              "name": "Lv.10",
+              "value": "Basic Rupture Certification Seal ×4\nDenny ×24 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.20",
+              "value": "Advanced Rupture Certification Seal ×12\nDenny ×56 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.30",
+              "value": "Advanced Rupture Certification Seal ×20\nDenny ×120 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.40",
+              "value": "Arbiter Certification Seal ×10\nDenny ×200 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.50",
+              "value": "Arbiter Certification Seal ×20\nDenny ×400 000",
+              "inline": true
+            },
+            {
+              "name": "Разом",
+              "value": "Basic Rupture Certification Seal ×4\nAdvanced Rupture Certification Seal ×32\nArbiter Certification Seal ×30\nDenny ×800 000",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Навички та Core Skill",
+          "description": "П'ять основних навичок: Basic Attack, Dodge, Assist, Special Attack, Chain Attack.",
+          "fields": [
+            {
+              "name": "Одна навичка 1 → 12",
+              "value": "Basic Burn Chip ×5\nAdvanced Burn Chip ×15\nSpecialized Burn Chip ×50\nHamster Cage Pass ×1\nDenny ×500 000",
+              "inline": true
+            },
+            {
+              "name": "Усі 5 навичок",
+              "value": "Basic Burn Chip ×25\nAdvanced Burn Chip ×75\nSpecialized Burn Chip ×250\nHamster Cage Pass ×5\nDenny ×2 500 000",
+              "inline": true
+            },
+            {
+              "name": "Core Skill до F",
+              "value": "Higher Dimensional Data: Miasmic Elytron ×60\nCrimson Miasma Spike ×9\nDenny ×405 000"
+            },
+            {
+              "name": "Core Skill за рівнями",
+              "value": "A (Lv.15): Denny ×5 000\nB (Lv.25): Miasmic Elytron ×2 · Denny ×12 000\nC (Lv.35): Miasmic Elytron ×4 · Denny ×28 000\nD (Lv.45): Miasmic Elytron ×9 · Crimson Miasma Spike ×2 · Denny ×60 000\nE (Lv.55): Miasmic Elytron ×15 · Crimson Miasma Spike ×3 · Denny ×100 000\nF (Lv.60): Miasmic Elytron ×30 · Crimson Miasma Spike ×4 · Denny ×200 000"
+            }
+          ]
+        },
+        {
+          "name": "Загальна вартість",
+          "description": "Усе для рівня 60, усіх навичок 12 і Core Skill F (без W-Engine і Drive Discs).",
+          "fields": [
+            {
+              "name": "EXP",
+              "value": "Senior Investigator Log ×300",
+              "inline": true
+            },
+            {
+              "name": "Promotion",
+              "value": "Basic Rupture Certification Seal ×4\nAdvanced Rupture Certification Seal ×32\nArbiter Certification Seal ×30",
+              "inline": true
+            },
+            {
+              "name": "Навички",
+              "value": "Basic Burn Chip ×25\nAdvanced Burn Chip ×75\nSpecialized Burn Chip ×250\nHamster Cage Pass ×5",
+              "inline": true
+            },
+            {
+              "name": "Core Skill",
+              "value": "Higher Dimensional Data: Miasmic Elytron ×60\nCrimson Miasma Spike ×9",
+              "inline": true
+            },
+            {
+              "name": "Denny",
+              "value": "×3 705 000 (Promotion 800 000 + навички 2 500 000 + Core Skill 405 000)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "BanyueProfile",
+      "label": "Профіль",
+      "summary": "Історія та дані",
+      "pages": [
+        {
+          "name": "Біографія",
+          "description": "Banyue — Intelligent Construct, який давно живе у Waifei й тримає школу бойових мистецтв у Failume Heights. Учні та сусіди звуть його «Banyue Shifu». Школа навіть не має назви: відкрити її колись порадила Yixuan, нинішня High Preceptor Yunkui Summit і його давня подруга.\n\nВін стриманий, шляхетний і має гостре почуття справедливості: нещадний до Ethereals, але ніколи не підніме руки на невинних. Учнів навчає суворо, проте поза школою м'який і чуйний. Його минуле — бойова машина TOPS під назвою «Purge Unit - Type Zero» — досі важить на ньому провиною.\n\nBanyue відстає від технологій і сучасних трендів: потай вчить інтернет-сленг, але плутається в ньому. Має дивну любов до всього круглого, боїться мишей і ніяковіє від компліментів. Тепер він — Judge Krampus Compliance Authority, хоча й далі очолює свою школу.",
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/0/03/Dynamic_Wallpaper_Banyue.png/revision/latest/scale-to-width-down/1280?cb=20260104233840"
+        },
+        {
+          "name": "Особисті дані",
+          "fields": [
+            {
+              "name": "Ім'я",
+              "value": "Banyue",
+              "inline": true
+            },
+            {
+              "name": "Стать",
+              "value": "Чоловіча",
+              "inline": true
+            },
+            {
+              "name": "Вид",
+              "value": "Intelligent Construct",
+              "inline": true
+            },
+            {
+              "name": "Модель",
+              "value": "Purge Unit - Type Zero",
+              "inline": true
+            },
+            {
+              "name": "Зріст",
+              "value": "200 см",
+              "inline": true
+            },
+            {
+              "name": "День народження",
+              "value": "24 липня",
+              "inline": true
+            },
+            {
+              "name": "Фракція",
+              "value": "Krampus Compliance Authority (Judge)",
+              "inline": true
+            },
+            {
+              "name": "Пов'язаний з",
+              "value": "TOPS",
+              "inline": true
+            },
+            {
+              "name": "Заняття",
+              "value": "Майстер бойових мистецтв, голова власної школи",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/95/Unarchived_Agent_Footage_-_Banyue_1.png/revision/latest/scale-to-width-down/800?cb=20251211051140"
+        },
+        {
+          "name": "Озвучення та костюми",
+          "fields": [
+            {
+              "name": "Китайська",
+              "value": "Liu Beichen (刘北辰)",
+              "inline": true
+            },
+            {
+              "name": "Англійська",
+              "value": "Christopher Sabat",
+              "inline": true
+            },
+            {
+              "name": "Японська",
+              "value": "Show Hayami (速水奨)",
+              "inline": true
+            },
+            {
+              "name": "Корейська",
+              "value": "Kim Sang-baek (김상백)",
+              "inline": true
+            },
+            {
+              "name": "Костюми",
+              "value": "**Blazestone Heart** — стандартний."
+            }
+          ]
+        },
+        {
+          "name": "Медіа",
+          "description": "Офіційні відео й матеріали про Banyue — кнопки під повідомленням.",
+          "fields": [
+            {
+              "name": "Відео Zenless Zone Zero",
+              "value": "**Agent Record** — коротке представлення агента.\n**Character Demo** «Martial Arts Review» — демонстрація бою.\n**EP** «I Ask» — музичне відео агента.\n**For Display Only** — короткий ролик з Banyue."
+            },
+            {
+              "name": "HoYoLAB",
+              "value": "Офіційний пост Agent Record з представленням Banyue."
+            }
+          ],
+          "links": [
+            {
+              "label": "Agent Record",
+              "url": "https://www.youtube.com/watch?v=OcWEmu8CsmE"
+            },
+            {
+              "label": "Character Demo",
+              "url": "https://www.youtube.com/watch?v=HUymJ5QYCAk"
+            },
+            {
+              "label": "EP «I Ask»",
+              "url": "https://www.youtube.com/watch?v=-GaV5ouXOOw"
+            },
+            {
+              "label": "For Display Only",
+              "url": "https://www.youtube.com/watch?v=GZVVrfcvx0w"
+            },
+            {
+              "label": "HoYoLAB",
+              "url": "https://www.hoyolab.com/article/41700148"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
