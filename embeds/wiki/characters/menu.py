@@ -37,6 +37,18 @@ AGENT_EMBEDS = {
     ROXY_ROUTE.key: RoxyEmbed,
 }
 
+# Labels of the "back to this attribute's agents" button on agent pages.
+ATTRIBUTE_SHORTCUT_LABELS = {
+    "PhysicalCharacters": "До фізичних агентів",
+    "FireCharacters": "До вогняних агентів",
+    "IceCharacters": "До крижаних агентів",
+    "ElectricCharacters": "До електричних агентів",
+    "EtherCharacters": "До ефірних агентів",
+    "WindCharacters": "До вітряних агентів",
+    "LumifluxCharacters": "До люміфлюкс-агентів",
+}
+
+
 def _footer(embed: discord.Embed) -> discord.Embed:
     return embed.set_footer(
         text="Mops Storage © 2020-{curent_year} Всі права захищено • {dev_site_url}".format(
@@ -61,6 +73,10 @@ def _attribute_page(title: str, description: str, field_name: str, agents) -> di
 
 
 class CharactersMainEmbeds:
+    # An exception to the generic navigation: Back and the agent shortcuts are
+    # buttons under the select instead of select options (views/nav.py).
+    NAV_CONTROLS_AS_BUTTONS = True
+
     Main_placeholder = "Оберіть атрибут агента..."
     Main = discord.Embed(
         title="Агенти Zenless Zone Zero: Хто вони такі?",
@@ -204,6 +220,26 @@ class CharactersMainEmbeds:
     @classmethod
     def get_placeholder(cls, key: str, fallback: str) -> str:
         return getattr(cls, f"{key}_placeholder", fallback)
+
+    @classmethod
+    def get_shortcuts(cls, history: List[str]) -> List[dict]:
+        """Extra buttons on an agent's pages: back to its attribute list and
+        to the attribute menu (views/nav.py). Other levels get none."""
+        if len(history) < 3 or history[2] not in AGENT_EMBEDS:
+            return []
+        category = history[1]
+        emoji = next(
+            (child.get("emoji") for child in cls.Main_children if child["value"] == category),
+            None,
+        )
+        return [
+            {
+                "label": ATTRIBUTE_SHORTCUT_LABELS[category],
+                "history": ["Main", category],
+                "emoji": emoji,
+            },
+            {"label": "До стихій", "history": ["Main"]},
+        ]
 
 
 def _attach(key: str, value) -> None:

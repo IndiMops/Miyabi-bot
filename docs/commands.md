@@ -88,8 +88,12 @@ alternative names:
 /characters agent:Alice
 ```
 
-A direct jump restores the full route `Main → category → agent`, so the `Back`
-option returns first to the category and then to the main menu. The registry
+A direct jump restores the full route `Main → category → agent`, so the
+«Назад» (`Back`) option returns first to the category and then to the main
+menu. From any section of an agent «Назад» goes to the attribute's agent list,
+not to the agent's first tab. In `/characters` «Назад» is a button under the menu; agent pages also have two more buttons: «До
+<attribute> агентів» (for example «До ефірних агентів») and «До стихій» (the
+attribute menu); other levels have none. The registry
 of keys, aliases, and routes lives in `embeds/wiki/characters/routes.py`.
 
 ## Dev commands

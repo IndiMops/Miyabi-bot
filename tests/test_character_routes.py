@@ -1,5 +1,6 @@
+import asyncio
 import unittest
-from unittest.mock import patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from cogs.wiki.characters import CharactersCommand
 from embeds.wiki.characters import routes as routes_module
@@ -12,7 +13,13 @@ from embeds.wiki.characters import (
     search_agent_routes,
 )
 from utils.config import Config
-from views.nav import BACK_OPTION_VALUE, build_navigation_level
+from embeds.wiki.characters.menu import ATTRIBUTE_SHORTCUT_LABELS
+from views.nav import (
+    BACK_OPTION_VALUE,
+    NavJumpButton,
+    NavSelect,
+    build_navigation_level,
+)
 
 
 class CharacterRouteTests(unittest.TestCase):
@@ -62,6 +69,68 @@ class CharacterRouteTests(unittest.TestCase):
         self.assertFalse(hasattr(AliceEmbed, "fields"))
         self.assertFalse(hasattr(CharactersMainEmbeds, "fields"))
 
+    @staticmethod
+    def _view(history):
+        _, view = build_navigation_level(history, CharactersMainEmbeds, "Оберіть...", {})
+        return view
+
+    @classmethod
+    def _buttons(cls, history):
+        return [item for item in cls._view(history).children if isinstance(item, NavJumpButton)]
+
+    def test_controls_are_buttons_not_select_options(self) -> None:
+        select = next(
+            item
+            for item in self._view(["Main", "EtherCharacters", "Aria"]).children
+            if isinstance(item, NavSelect)
+        )
+        self.assertNotIn(BACK_OPTION_VALUE, [option.value for option in select.options])
+        self.assertEqual(select._shortcuts, {})
+
+    def test_agent_pages_get_back_attribute_and_root_buttons(self) -> None:
+        for route in AGENT_ROUTES:
+            sections = [
+                option["value"] for option in CharactersMainEmbeds.get_children(route.key)
+            ]
+            category = ["Main", route.category_key]
+            for history in (route.history, [*route.history, sections[-1]]):
+                with self.subTest(history=history):
+                    buttons = self._buttons(history)
+                    self.assertEqual(
+                        [button.label for button in buttons],
+                        ["Назад", ATTRIBUTE_SHORTCUT_LABELS[route.category_key], "До стихій"],
+                    )
+                    # Back from the agent page and from any of its sections
+                    # leads to the attribute's agent list.
+                    self.assertEqual(
+                        [button.target_history for button in buttons],
+                        [category, category, ["Main"]],
+                    )
+
+    def test_attribute_list_has_only_back_and_root_has_no_buttons(self) -> None:
+        self.assertEqual(self._buttons(["Main"]), [])
+        buttons = self._buttons(["Main", "EtherCharacters"])
+        self.assertEqual(
+            [(button.label, button.target_history) for button in buttons],
+            [("Назад", ["Main"])],
+        )
+
+    def test_every_attribute_has_a_shortcut_label(self) -> None:
+        self.assertEqual(
+            set(ATTRIBUTE_SHORTCUT_LABELS),
+            {child["value"] for child in CharactersMainEmbeds.Main_children},
+        )
+
+    def test_back_button_from_an_agent_section_opens_the_attribute_list(self) -> None:
+        back = self._buttons(["Main", "EtherCharacters", "Aria", "AriaSkills"])[0]
+        interaction = MagicMock()
+        interaction.response.edit_message = AsyncMock()
+
+        asyncio.run(back.callback(interaction))
+
+        kwargs = interaction.response.edit_message.await_args.kwargs
+        self.assertEqual(kwargs["embed"].title, "Ефірні агенти")
+
     def test_alice_opens_basic_info_and_keeps_tabs_in_sections(self) -> None:
         history = ["Main", "PhysicalCharacters", "Alice"]
         embed, view = build_navigation_level(
@@ -88,7 +157,6 @@ class CharacterRouteTests(unittest.TestCase):
                 "AliceMindscapeCinema",
                 "AliceProgression",
                 "AliceProfile",
-                BACK_OPTION_VALUE,
             ],
         )
 
