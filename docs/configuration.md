@@ -55,7 +55,9 @@ With `DEBUG=True` this list is ignored, so dev modules are loaded too.
 | `assets.fallback_avatar` | local path | Reserved, but the current code does not apply a fallback. |
 | `assets.fallback_banner` | local path | Reserved, but the current code does not apply a fallback. |
 | `urls.support_server` | URL | Support server link in `/info`. |
-| `urls.github` | URL | Repository link in `/info`. |
+| `urls.github` | URL | Repository: the `/info` link, release links, and the source of `/changelog`. |
+| `urls.website`, `urls.docs`, `urls.status_page`, `urls.topgg`, `urls.developer_website` | URL | Targets of the `/info` buttons for the bot's services (placeholders until they exist). |
+| `info_links` | list | `/info` buttons: `label`, `url_key` (a key of `urls`), `emoji`, `available`. With `available: false` the button is disabled and marked «скоро»; set it to `true` once the service is live. At most 25 buttons. |
 | `disabled_cogs_folder` | list of strings | Names of folders inside `cogs/` that are skipped with `DEBUG=False`. |
 
 ### `dev`

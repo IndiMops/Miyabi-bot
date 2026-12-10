@@ -54,8 +54,23 @@ COMMAND_DOCS: dict[str, CommandDoc] = {
         ),
         CommandDoc(
             name="info",
-            description="Показує інформацію про бота, включаючи версію, розробника та інші деталі.",
+            description=(
+                "Показує інформацію про бота: версію, розробника, кількість серверів, "
+                "затримку, час роботи та посилання на сервіси бота."
+            ),
             usage="{info}",
+        ),
+        CommandDoc(
+            name="changelog",
+            description=(
+                "Показує, що нового в релізі бота. Без параметра — реліз, на якому "
+                "бот працює зараз."
+            ),
+            usage="{changelog} `<version: версія релізу>`",
+            examples=(
+                ("{changelog}", "Зміни в поточній версії бота"),
+                ("{changelog} `version: v0.2.0`", "Зміни в релізі v0.2.0"),
+            ),
         ),
         CommandDoc(
             name="characters",
@@ -71,7 +86,7 @@ COMMAND_DOCS: dict[str, CommandDoc] = {
 
 HELP_CATEGORIES: tuple[HelpCategory, ...] = (
     HelpCategory(
-        key="information", label="Інформація", emoji="📃", commands=("help", "info")
+        key="information", label="Інформація", emoji="📃", commands=("help", "info", "changelog")
     ),
     HelpCategory(key="wiki", label="Вікі", emoji="📚", commands=("characters",)),
 )
