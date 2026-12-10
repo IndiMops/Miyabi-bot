@@ -13,7 +13,8 @@ embeds/
 └── wiki/
     └── characters/
         ├── menu.py           # main page of /characters + tree from wiki data
-        └── routes.py         # AgentRoute, aliases, search (routes from wiki data)
+        ├── content.py        # the content in use (tree + routes), swapped on reload
+        └── routes.py         # AgentRoute and RouteIndex (aliases, search)
 ```
 
 ## Placement rules

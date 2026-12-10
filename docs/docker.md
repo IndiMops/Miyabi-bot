@@ -107,6 +107,32 @@ test) is, in order:
 The image contains no Git, so without `BOT_VERSION` it shows the config
 version and logs one warning at startup.
 
+## Wiki database
+
+By default the bot shows the wiki content bundled in the image. To show the
+content of the wiki database instead (plan block D; edited by the admin panel
+later), the database lives on the `wiki-data` volume, mounted at
+`/app/data/wiki`:
+
+```bash
+# Create the database and load the bundled content (draft and published):
+docker compose run --rm --no-deps bot python -m wiki.storage --database /app/data/wiki/wiki.sqlite3 upgrade
+docker compose run --rm --no-deps bot python -m wiki.storage --database /app/data/wiki/wiki.sqlite3 import
+```
+
+Then set in `.env` and recreate the bot (`docker compose up -d bot`):
+
+```env
+WIKI_DATABASE=/app/data/wiki/wiki.sqlite3
+WIKI_CONTENT_STATE=published   # the beta bot: draft
+```
+
+The bot logs `Wiki content loaded from database …` at startup and checks the
+content version every minute. If the database is missing, empty or at another
+schema revision, it logs the reason and keeps the bundled content. Back the
+database up with `python -m wiki.storage backup --to /app/data/wiki/backups`
+(the same volume) or copy the volume.
+
 ## Logs
 
 | Where | What | Rotation |

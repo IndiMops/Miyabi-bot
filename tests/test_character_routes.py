@@ -1,16 +1,9 @@
 import asyncio
 import unittest
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 from cogs.wiki.characters import CharactersCommand
-from embeds.wiki.characters import (
-    AGENT_ROUTES,
-    AgentRoute,
-    CharactersMainEmbeds,
-    find_agent_route,
-    search_agent_routes,
-)
-from embeds.wiki.characters import routes as routes_module
+from embeds.wiki.characters import AgentRoute, RouteIndex, current_characters
 from utils.config import Config
 from views.nav import (
     BACK_OPTION_VALUE,
@@ -19,6 +12,13 @@ from views.nav import (
     build_navigation_level,
 )
 from wiki.loader import load_content
+
+# The bundled content, as the bot shows it without a wiki database.
+CHARACTERS = current_characters()
+CharactersMainEmbeds = CHARACTERS.tree
+AGENT_ROUTES = CHARACTERS.routes.routes
+find_agent_route = CHARACTERS.routes.find
+search_agent_routes = CHARACTERS.routes.search
 
 SHORTCUT_LABELS = {
     attribute.node_key: attribute.shortcut_label for attribute in load_content().attributes
@@ -274,8 +274,7 @@ def _fake_routes(count: int) -> tuple[AgentRoute, ...]:
 
 class AgentSearchRankingTests(unittest.TestCase):
     def test_autocomplete_prioritizes_exact_alias(self) -> None:
-        with patch.object(routes_module, "AGENT_ROUTES", _fake_routes(30)):
-            matches = search_agent_routes("test agent 1")
+        matches = RouteIndex(_fake_routes(30)).search("test agent 1")
 
         # Exact alias first, then prefix matches ("test agent 10".."19").
         self.assertEqual(matches[0].key, "Agent01")
@@ -285,8 +284,7 @@ class AgentSearchRankingTests(unittest.TestCase):
         )
 
     def test_autocomplete_is_limited_to_discord_capacity(self) -> None:
-        with patch.object(routes_module, "AGENT_ROUTES", _fake_routes(30)):
-            matches = search_agent_routes("")
+        matches = RouteIndex(_fake_routes(30)).search("")
 
         self.assertEqual(len(matches), 25)
         self.assertEqual(len({route.key for route in matches}), 25)
@@ -300,9 +298,8 @@ class AgentSearchRankingTests(unittest.TestCase):
             aliases=("Test agent 1",),
         )
 
-        with patch.object(routes_module, "AGENT_ROUTES", (first, clash)):
-            with self.assertRaisesRegex(ValueError, "Duplicate agent alias"):
-                routes_module._build_route_index()
+        with self.assertRaisesRegex(ValueError, "Duplicate agent alias"):
+            RouteIndex((first, clash))
 
 
 class CharacterAutocompleteTests(unittest.IsolatedAsyncioTestCase):

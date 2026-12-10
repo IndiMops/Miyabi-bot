@@ -43,8 +43,11 @@ services:
     environment:
       # Overrides the 127.0.0.1 value a local .env usually has.
       STATUS_HEARTBEAT_URL: http://status:8787/heartbeat
+      # The bot reads the wiki database only when WIKI_DATABASE is set in .env
+      # (/app/data/wiki/wiki.sqlite3); see docs/docker.md → "Wiki database".
     volumes:
       - bot-logs:/app/logs
+      - wiki-data:/app/data/wiki
     # No healthcheck: the bot has no local endpoint that reflects its state.
     # Its health is what status_service reports from heartbeats.
 
@@ -75,5 +78,6 @@ services:
 
 volumes:
   bot-logs:
+  wiki-data:
   status-logs:
   status-data:

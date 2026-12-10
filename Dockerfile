@@ -21,8 +21,8 @@ RUN python -m pip install --require-hashes --only-binary=:all: -r requirements.l
 RUN groupadd --system --gid 10001 miyabi \
     && useradd --system --uid 10001 --gid miyabi --no-create-home \
         --home-dir /nonexistent --shell /usr/sbin/nologin miyabi \
-    && mkdir -p /app/logs /app/data \
-    && chown miyabi:miyabi /app/logs /app/data
+    && mkdir -p /app/logs /app/data /app/data/wiki \
+    && chown miyabi:miyabi /app/logs /app/data /app/data/wiki
 
 # Application code (explicit allowlist; .env and other secrets are never copied).
 COPY bot.py config.json ./

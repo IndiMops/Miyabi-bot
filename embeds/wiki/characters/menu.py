@@ -1,15 +1,18 @@
 """The /characters navigation tree.
 
 Only the main page lives in code; the attribute pages and every agent come
-from the wiki data files (`wiki/content/`) through `wiki.registry.NavTree`.
+from the wiki content (the JSON files or the wiki database) through
+`wiki.registry.NavTree`. `content.py` holds the tree in use.
 """
 
 import discord
 
 from utils.config import Config
 from utils.misc import hex_to_color
-from wiki.loader import load_content
+from wiki.loader import WikiContent
 from wiki.registry import NavTree, Node, footer
+
+MAIN_PLACEHOLDER = "Оберіть атрибут агента..."
 
 
 def build_main_page() -> discord.Embed:
@@ -33,8 +36,6 @@ def build_main_page() -> discord.Embed:
     return footer(embed)
 
 
-# The shared tree: embeds are singletons, copy one before changing it per user.
-CharactersMainEmbeds = NavTree(
-    Node(embed=build_main_page(), placeholder="Оберіть атрибут агента..."),
-    load_content(),
-)
+def build_tree(content: WikiContent) -> NavTree:
+    """The whole /characters tree; embeds are shared, copy one before changing it per user."""
+    return NavTree(Node(embed=build_main_page(), placeholder=MAIN_PLACEHOLDER), content)

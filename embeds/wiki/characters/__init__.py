@@ -1,17 +1,16 @@
 """Character command embeds and navigation registry."""
 
-from .menu import CharactersMainEmbeds
-from .routes import (
-    AGENT_ROUTES,
-    AgentRoute,
-    find_agent_route,
-    search_agent_routes,
+from .content import (
+    CharactersContent,
+    current_characters,
+    install_characters,
 )
+from .routes import AgentRoute, RouteIndex
 
 __all__ = [
-    "AGENT_ROUTES",
     "AgentRoute",
-    "CharactersMainEmbeds",
-    "find_agent_route",
-    "search_agent_routes",
+    "CharactersContent",
+    "RouteIndex",
+    "current_characters",
+    "install_characters",
 ]

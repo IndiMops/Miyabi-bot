@@ -13,10 +13,11 @@ import unittest
 import discord
 
 from embeds.general import MAX_PAGE_LINKS
-from embeds.wiki.characters import AGENT_ROUTES, CharactersMainEmbeds
+from embeds.wiki.characters import current_characters
 from views.nav import MAX_SELECT_OPTIONS, build_navigation_level
 
-TREE = CharactersMainEmbeds
+TREE = current_characters().tree
+AGENT_ROUTES = current_characters().routes.routes
 ROOT = "Main"
 
 # Discord limits (https://discord.com/developers/docs/resources/message#embed-object-embed-limits).
