@@ -79,6 +79,12 @@ class WikiContent:
 
 
 def check_content(attributes: list[Attribute], agents: list[Agent]) -> WikiContent:
+    """All consistency checks across attributes and agents.
+
+    Agent and section keys and search terms are unique (`check_agents`),
+    every agent's attribute exists, and no key clashes with a menu node.
+    """
+    agents = check_agents(agents)
     known = {attribute.key for attribute in attributes}
     for agent in agents:
         if agent.attribute not in known:
@@ -91,7 +97,15 @@ def check_content(attributes: list[Attribute], agents: list[Agent]) -> WikiConte
     return WikiContent(tuple(attributes), tuple(agents))
 
 
+def read_content(directory: Path = CONTENT_DIR) -> WikiContent:
+    """Content from a directory laid out like `wiki/content/` (not cached)."""
+    return check_content(
+        load_attributes(directory / ATTRIBUTES_FILE.name),
+        load_agents(directory / AGENTS_DIR.name),
+    )
+
+
 @functools.cache
 def load_content() -> WikiContent:
     """The wiki content shipped with the bot (read once per process)."""
-    return check_content(load_attributes(), load_agents())
+    return read_content()
