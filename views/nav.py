@@ -8,6 +8,13 @@ from views.pagination import PaginationView, TimeoutView
 
 MAX_SELECT_OPTIONS = 25
 BACK_OPTION_VALUE = "BACK"
+BACK_OPTION_LABEL = "Назад"
+# Values of shortcut options (see `get_shortcuts`): prefix + index.
+SHORTCUT_OPTION_PREFIX = "SHORTCUT:"
+# Row of Back/shortcut buttons for menus that opt in with
+# `NAV_CONTROLS_AS_BUTTONS = True`: above the link buttons (LINK_BUTTON_ROW = 4);
+# pagination uses row 0 and the select the next free row.
+NAV_BUTTON_ROW = 3
 
 
 def _get_visible_children(
@@ -44,6 +51,38 @@ def _get_level_placeholder(
     return get_placeholder(key, fallback)
 
 
+def _get_shortcuts(embed_cls: Type[Any], history: List[str]) -> List[Dict[str, Any]]:
+    """Optional extra jumps of a level, shown as options after `Back`:
+    `get_shortcuts(history)` returns dicts with `label`, `history` (the target
+    path) and an optional `emoji`."""
+    get_shortcuts = getattr(embed_cls, "get_shortcuts", None)
+    if get_shortcuts is None:
+        return []
+    return list(get_shortcuts(history))
+
+
+def _controls_as_buttons(embed_cls: Type[Any]) -> bool:
+    """By default Back and shortcuts are select options. A menu class can set
+    `NAV_CONTROLS_AS_BUTTONS = True` to show them as buttons instead (only
+    levels built through `build_navigation_level`)."""
+    return bool(getattr(embed_cls, "NAV_CONTROLS_AS_BUTTONS", False))
+
+
+def _back_history(history: List[str], shows_sibling_tabs: bool) -> List[str]:
+    """Where Back leads. A sibling tab is a peer of its parent's own page (an
+    agent's sections all belong to the agent), so Back leaves the parent too
+    instead of returning to its first tab."""
+    return history[:-2] if shows_sibling_tabs else history[:-1]
+
+
+def _options_page_size(history: List[str], embed_cls: Type[Any]) -> int:
+    """Child options per select page after reserving Back and shortcuts."""
+    if _controls_as_buttons(embed_cls):
+        return MAX_SELECT_OPTIONS
+    reserved = int(len(history) > 1) + len(_get_shortcuts(embed_cls, history))
+    return MAX_SELECT_OPTIONS - reserved
+
+
 class NavSelect(Select):
     def __init__(
         self,
@@ -69,7 +108,7 @@ class NavSelect(Select):
             menu_key,
             placeholder,
         )
-        page_size = MAX_SELECT_OPTIONS - int(len(self.history) > 1)
+        page_size = _options_page_size(self.history, embed_cls)
         page_count = max(1, math.ceil(len(children) / page_size))
         self._option_page = max(0, min(option_page, page_count - 1))
 
@@ -93,10 +132,22 @@ class NavSelect(Select):
             else:
                 options.append(discord.SelectOption(label=child, value=child))
 
-        if len(self.history) > 1:
+        self._shortcuts: Dict[str, List[str]] = {}
+        controls_in_select = not _controls_as_buttons(embed_cls)
+        if controls_in_select and len(self.history) > 1:
             options.append(discord.SelectOption(
-                label="Back",
+                label=BACK_OPTION_LABEL,
                 value=BACK_OPTION_VALUE,
+            ))
+
+        shortcuts = _get_shortcuts(embed_cls, self.history) if controls_in_select else []
+        for index, shortcut in enumerate(shortcuts):
+            value = f"{SHORTCUT_OPTION_PREFIX}{index}"
+            self._shortcuts[value] = list(shortcut["history"])
+            options.append(discord.SelectOption(
+                label=shortcut["label"],
+                value=value,
+                emoji=shortcut.get("emoji"),
             ))
 
         super().__init__(placeholder=self._placeholder,
@@ -106,7 +157,12 @@ class NavSelect(Select):
         choice = self.values[0]
 
         if choice == BACK_OPTION_VALUE:
-            self.history.pop()
+            self.history = _back_history(self.history, self._shows_sibling_tabs)
+            await self._show_level(interaction)
+            return
+
+        if choice in self._shortcuts:
+            self.history = self._shortcuts[choice].copy()
             await self._show_level(interaction)
             return
 
@@ -127,6 +183,71 @@ class NavSelect(Select):
         if self.view is not None:
             self.view.stop()
         await interaction.response.edit_message(embed=embed, view=view)
+
+
+class NavJumpButton(discord.ui.Button):
+    """Back or a shortcut shown as a button (`NAV_CONTROLS_AS_BUTTONS`)."""
+
+    def __init__(
+        self,
+        label: str,
+        target_history: List[str],
+        embed_cls: Type[Any],
+        placeholder: str,
+        page_state: Dict[str, int],
+        *,
+        emoji: Optional[str] = None,
+    ):
+        super().__init__(
+            label=label,
+            emoji=emoji,
+            style=discord.ButtonStyle.secondary,
+            row=NAV_BUTTON_ROW,
+        )
+        self.target_history = list(target_history)
+        self.embed_cls = embed_cls
+        self._placeholder = placeholder
+        self.page_state = page_state
+
+    async def callback(self, interaction: discord.Interaction):
+        embed, view = build_navigation_level(
+            self.target_history.copy(),
+            self.embed_cls,
+            self._placeholder,
+            self.page_state,
+        )
+        view.bind_to_interaction(interaction)
+        if self.view is not None:
+            self.view.stop()
+        await interaction.response.edit_message(embed=embed, view=view)
+
+
+def _add_nav_buttons(
+    view: View,
+    history: List[str],
+    embed_cls: Type[Any],
+    placeholder: str,
+    page_state: Dict[str, int],
+) -> None:
+    if not _controls_as_buttons(embed_cls) or len(history) <= 1:
+        return
+    _, shows_sibling_tabs, _ = _get_visible_children(history, embed_cls)
+    view.add_item(NavJumpButton(
+        BACK_OPTION_LABEL,
+        _back_history(history, shows_sibling_tabs),
+        embed_cls,
+        placeholder,
+        page_state,
+    ))
+    for shortcut in _get_shortcuts(embed_cls, history):
+        view.add_item(NavJumpButton(
+            shortcut["label"],
+            shortcut["history"],
+            embed_cls,
+            placeholder,
+            page_state,
+            emoji=shortcut.get("emoji"),
+        ))
 
 
 class NavView(TimeoutView):
@@ -160,7 +281,7 @@ def build_navigation_level(
     current = history[-1]
     children, _, _ = _get_visible_children(history, embed_cls)
     pages = embed_cls.get_pages(current)
-    page_size = MAX_SELECT_OPTIONS - int(len(history) > 1)
+    page_size = _options_page_size(history, embed_cls)
 
     if pages:
         initial_page = min(page_state.get(current, 0), len(pages) - 1)
@@ -200,6 +321,7 @@ def build_navigation_level(
                 ),
             )
 
+        _add_nav_buttons(view, history, embed_cls, placeholder, page_state)
         return view.initial, view
 
     embed = embed_cls.get_embed(current)
@@ -209,5 +331,6 @@ def build_navigation_level(
         placeholder,
         page_state=page_state,
     )
+    _add_nav_buttons(view, history, embed_cls, placeholder, page_state)
     view.show_links(embed)
     return embed, view

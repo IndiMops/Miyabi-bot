@@ -15,7 +15,9 @@
                 "fire": "#FF5A45",
                 "ice": "#66C7FF",
                 "electric": "#6F8CFF",
-                "ether": "#B56CFF"
+                "ether": "#B56CFF",
+                "wind": "#A6C5FD",
+                "lumiflux": "#FFA9DD"
             }
         },
         "assets": {

@@ -47,8 +47,8 @@ In normal mode (`DEBUG=False`) the following are loaded:
 
 - `/info`;
 - `/help`;
-- `/characters` — contains Alice's pages and safe placeholders for the other
-  attributes.
+- `/characters` — the agent wiki: one agent per attribute so far (Physical,
+  Fire, Ice, Electric, Ether, Wind, Lumiflux).
 
 In debug mode the test commands `/ping`, `/pagination_test`, and `/deep_menu`
 are loaded as well. They **have no owner check**, so with global sync they are
