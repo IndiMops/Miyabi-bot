@@ -63,7 +63,8 @@ Main
 ├── Fire agents
 │   └── Banyue
 ├── Ice agents
-│   └── Ellen Joe
+│   ├── Ellen Joe
+│   └── Hugo Vlad
 ├── Electric agents
 │   └── Alexandrina (Rina)
 ├── Ether agents
