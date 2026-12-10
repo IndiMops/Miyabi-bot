@@ -212,6 +212,28 @@ matching number of embeds. Pagination switches both the embed and the slice of
 select options at once, and the page number is preserved when navigating into
 an item and returning via `Back`.
 
+## Wiki data (block C, in progress)
+
+The `wiki/` package describes wiki content as data instead of code:
+
+- `wiki/models.py` — Pydantic models `Agent` → `Section` → `Page` →
+  `Field`/`Link`. They reject unknown keys and check the Discord limits
+  (title, description, 25 fields, field sizes, 5 link buttons, select option
+  texts) and that images are stable `https` links, so a broken data file fails
+  when it is loaded or tested.
+- `wiki/loader.py` — loads `wiki/content/agents/*.json` (one file per agent)
+  and checks that agent keys, section keys and search terms are unique.
+- `wiki/builder.py` — builds the page embeds (full titles with "— i/n",
+  author, thumbnail, footer, link buttons), the section tabs and the
+  `AgentRoute`; `AgentMenu` exposes one agent through the navigation contract
+  above.
+- `scripts/export_wiki_agents.py` — converts the code-defined agents in
+  `embeds/wiki/characters/agents/` to data files and proves that every rebuilt
+  page equals the original (`tests/test_wiki_export.py`).
+
+`/characters` still uses the agent packages; switching it to the data files
+and removing the packages is the next step (plan tasks C3–C4).
+
 ## Technical notes
 
 - All current commands are slash commands. The `"."` prefix provides no

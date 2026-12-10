@@ -14,7 +14,7 @@ Run the checks that match the current CI:
 
 ```powershell
 python -m pip check
-python -m compileall -q bot.py cogs embeds utils views status_service
+python -m compileall -q bot.py cogs embeds utils views wiki status_service
 python -m ruff check --select E9,F63,F7,F82 .
 python -m pytest
 ```
