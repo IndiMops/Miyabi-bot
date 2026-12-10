@@ -18,6 +18,7 @@ any change.
 | `DEBUG` | no | `False` | Console log level and control over loading disabled cog folders. |
 | `SYNC_COMMANDS` | no | `True` | Sync slash commands with Discord on startup. With `False` the bot only fetches the existing registrations to learn command IDs; new or changed commands do not appear until a start with `True`. |
 | `BOT_VERSION` | no | empty | Build version `<version>+<commit>`, set by the Docker image build. The presence status shows only the part before `+`; without it, `bot.version`. See [Docker → Version](docker.md#version). |
+| `WIKI_DATABASE` | no | `data/wiki.sqlite3` | SQLite file of the wiki content for the admin panel and `python -m wiki.storage` (plan block D). The bot does not read it yet. See [Development → Wiki database](development.md#wiki-database). |
 | `STATUS_HEARTBEAT_URL`, `STATUS_HEARTBEAT_SECRET`, and other `STATUS_*` | no | disabled | Heartbeat to the status service. See [Status monitoring](status-monitoring.md). |
 
 A template without secrets is [`.env.example`](../.env.example).

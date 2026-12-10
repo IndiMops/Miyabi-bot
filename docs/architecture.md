@@ -31,6 +31,11 @@ Miyabi-bot/
 │   ├── loader.py             # loads and cross-checks wiki/content/
 │   ├── builder.py            # data -> page embeds, tabs, AgentRoute
 │   ├── registry.py           # NavTree: node registry of /characters
+│   ├── storage/              # SQLite database of the content (plan block D)
+│   │   ├── schema.py         # SQLModel tables (normalized, draft/published)
+│   │   ├── repository.py     # database <-> data models, publish, history
+│   │   ├── migrations/       # Alembic migrations (shipped in the image)
+│   │   └── __main__.py       # CLI: upgrade, import, export, backup, status
 │   └── content/
 │       ├── attributes.json   # attribute branches in menu order
 │       └── agents/*.json     # one file per agent (rules: docs/agent-template.md)
@@ -246,6 +251,36 @@ data file and a new attribute one entry in `attributes.json`; no code changes.
 The seven agents were moved from code to data in plan task C4 with a script
 that rebuilt every page and compared it with the original; the whole tree
 (57 nodes, routes and shortcuts) was identical.
+
+### Wiki database (block D, in progress)
+
+The admin panel (plan block D) will edit the content in a SQLite database
+(`data/wiki.sqlite3`, or `WIKI_DATABASE`); the JSON files in `wiki/content/`
+stay as the seed, the fallback for the bot without a database (local runs,
+tests) and an exportable backup. The bot does not read the database yet
+(plan task D3).
+
+- `wiki/storage/schema.py` — normalized SQLModel tables: `attributes`,
+  `agents` → `agent_aliases`, `sections` → `pages` → `page_fields`,
+  `page_links`. Every agent and attribute exists in up to two states, each a
+  separate tree of rows: `draft` (the working copy the admin panel edits; the
+  beta bot will show it) and `published` (what the stable bot shows).
+  `revisions` is an append-only log of JSON snapshots (history and rollback);
+  `meta` holds the content versions `version.draft` and `version.published`,
+  which grow on every change the bots must notice (plan task D8).
+- `wiki/storage/repository.py` — `WikiRepository` converts rows to and from
+  the Pydantic models. Every write validates the whole agent (Discord limits
+  span several rows) and the cross-agent checks of `check_content` first and
+  then replaces that agent's rows in one transaction. Saving changes only the
+  draft (with optimistic locking through the draft revision); publishing
+  copies the draft into the published tree and requires the agent's
+  attribute to be published. Bots will load tolerantly: an invalid or
+  clashing document is left out and reported, the rest still loads.
+- Migrations live in `wiki/storage/migrations/` and run from Python
+  (`python -m wiki.storage upgrade`); there is no `alembic.ini`.
+- `wiki/storage/files.py` writes content in the canonical JSON form (LF, model
+  field order, defaults left out), so exporting unchanged content reproduces
+  the committed files byte for byte (`.gitattributes` keeps them LF).
 
 ## Technical notes
 

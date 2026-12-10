@@ -80,6 +80,7 @@ small functional change: it will produce a large unrelated diff.
 | [`tests/test_wiki_images.py`](../tests/test_wiki_images.py) | No signed Discord attachment links anywhere in `embeds/` source files. |
 | [`tests/test_wiki_models.py`](../tests/test_wiki_models.py) | Wiki data models and loader: Discord limits, stable images, unknown keys, duplicate keys and search terms, the Ukrainian page-count plural; every committed data file loads. |
 | [`tests/test_wiki_builder.py`](../tests/test_wiki_builder.py) | Building pages from data: numbered titles, author, thumbnail, footer, link buttons, attribute color, the navigation contract of one agent, its route. |
+| [`tests/test_wiki_storage.py`](../tests/test_wiki_storage.py) | The wiki database: migrations match the models and downgrade/upgrade, import and export reproduce `wiki/content/` byte for byte, the navigation tree from the database equals the JSON tree, drafts vs published, publishing rules, optimistic locking, rollback on invalid data, history and restore, tolerant loading, backups, the CLI. |
 | [`tests/test_wiki_registry.py`](../tests/test_wiki_registry.py) | The `/characters` node registry: attributes and agents from data, attribute list pages (also empty ones), agent and section nodes, shortcuts only on agent levels. |
 | [`tests/test_info_and_changelog.py`](../tests/test_info_and_changelog.py) | `/info` live stats and link buttons; `/changelog` release parsing, Markdown conversion, embed limits, the release cache and the default release. |
 | [`tests/test_status_heartbeat.py`](../tests/test_status_heartbeat.py) | Bot-side heartbeat payload, reporter settings, delivery with retry/backoff, env float parsing. |
@@ -196,6 +197,31 @@ If the tag and `bot.version` differ, the workflow stops with an error that
 names both values. Delete the unpublished tag (`git push --delete origin
 vX.Y.Z` and `git tag -d vX.Y.Z`), fix the version through a PR, and tag
 again.
+
+## Wiki database
+
+The admin panel's SQLite database (plan block D) is managed with one command,
+the same locally and in the Docker image. The database is `--database PATH`,
+otherwise `WIKI_DATABASE`, otherwise `data/wiki.sqlite3`.
+
+```powershell
+python -m wiki.storage upgrade                 # create the file or apply new migrations
+python -m wiki.storage import                  # load wiki/content/ (draft and published)
+python -m wiki.storage status                  # schema, counts, versions, unpublished changes
+python -m wiki.storage export --to wiki/content --prune   # update the JSON files from the database
+python -m wiki.storage backup --to data/backups --keep 14 # consistent copy of the database
+```
+
+`import` refuses a database that already has content unless `--replace` is
+given (the history is kept); `--draft-only` publishes nothing. `export` writes
+the published content unless `--state draft`.
+
+Changing the tables: edit `wiki/storage/schema.py`, run `python -m
+wiki.storage --database <a scratch copy at the current head> revision -m
+"what changed"`, review the generated script in
+`wiki/storage/migrations/versions/` (SQLite needs batch mode, which the
+environment enables), and commit it with the model change.
+`tests/test_wiki_storage.py` fails when the migrations and the models differ.
 
 ## Logs
 

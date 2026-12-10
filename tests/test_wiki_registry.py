@@ -43,6 +43,17 @@ class ContentTests(unittest.TestCase):
         with self.assertRaises(WikiDataError):
             check_content([Attribute(**ETHER)], [make_agent(attribute="fire")])
 
+    def test_search_terms_must_be_unique_across_agents(self) -> None:
+        first = make_agent()
+        second = make_agent(
+            key="Other",
+            name="Інша",
+            aliases=["Тест"],  # also an alias of the first agent
+            sections=[{**first.sections[0].model_dump(), "key": "OtherBasicInfo"}],
+        )
+        with self.assertRaises(WikiDataError):
+            check_content([Attribute(**ETHER)], [first, second])
+
     def test_agent_key_cannot_clash_with_a_menu_node(self) -> None:
         with self.assertRaises(WikiDataError):
             check_content([Attribute(**ETHER)], [make_agent(key="EtherCharacters")])
