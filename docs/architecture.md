@@ -166,9 +166,28 @@ The `value` must exactly match the name of the corresponding class attribute.
 Children may also be strings or tuples, but dictionaries with explicit `label`
 and `value` are easier to read and maintain.
 
-Navigation keeps its history in the view's memory and adds `Back` after the
-first level. If a node has `<Key>_pages`, it switches to
-[`PaginationView`](../views/pagination.py).
+Navigation keeps its history in the view's memory and adds a `Back` option
+(labelled «Назад», `BACK_OPTION_LABEL`) after the first level. If a node has
+`<Key>_pages`, it switches to [`PaginationView`](../views/pagination.py).
+
+When a paginated leaf is one of its parent's children (an agent's section),
+the select keeps showing the parent's tabs and choosing a tab replaces the
+current one. `Back` on such a sibling tab leaves the parent as well (for
+example, from an agent's «Навички» straight to the attribute's agent list),
+because all tabs are peers of the parent's own page.
+
+A menu class may also define `get_shortcuts(history)`: a list of dicts with
+`label`, `history` (the target path) and an optional `emoji`. Each becomes a
+select option after `Back` (value `SHORTCUT:<index>`) that jumps straight to
+that path; they reduce the number of child options per select page.
+
+This is the default for every menu. A menu class can opt out with
+`NAV_CONTROLS_AS_BUTTONS = True`: then `Back` and the shortcuts become
+`NavJumpButton`s in row 3 (`NAV_BUTTON_ROW`), under the select and above the
+link buttons, and the select holds only children (all 25 options). Only
+`/characters` (`CharactersMainEmbeds`) does this, with the shortcuts «До
+<attribute> агентів» and «До стихій» on agent pages. Button mode works for
+levels built through `build_navigation_level`.
 
 A page can also carry link buttons: build it as a
 [`LinkedEmbed`](../embeds/general.py) with `links=[(label, url), ...]` (at most

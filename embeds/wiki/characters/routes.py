@@ -35,7 +35,72 @@ ALICE_ROUTE = AgentRoute(
     ),
 )
 
-AGENT_ROUTES = (ALICE_ROUTE,)
+ALEXANDRINA_ROUTE = AgentRoute(
+    key="Alexandrina",
+    display_name="Александріна Себастьян",
+    category_key="ElectricCharacters",
+    aliases=(
+        "Rina",
+        "Ріна",
+        "Alexandrina",
+        "Александріна",
+        "Alexandrina Sebastiane",
+        "Александріна Себастьян",
+    ),
+)
+
+ARIA_ROUTE = AgentRoute(
+    key="Aria",
+    display_name="Арія",
+    category_key="EtherCharacters",
+    aliases=("Aria", "Ariia"),
+)
+
+BANYUE_ROUTE = AgentRoute(
+    key="Banyue",
+    display_name="Баньюе",
+    category_key="FireCharacters",
+    aliases=("Банюе", "Баньює", "Бань Юе", "Ban Yue"),
+)
+
+ELLEN_ROUTE = AgentRoute(
+    key="Ellen",
+    display_name="Еллен Джо",
+    category_key="IceCharacters",
+    aliases=("Еллен", "Елен", "Елен Джо", "Ellen", "Ellen Joe"),
+)
+
+REMIELLE_ROUTE = AgentRoute(
+    key="Remielle",
+    display_name="Ремієль Дан",
+    category_key="LumifluxCharacters",
+    aliases=(
+        "Ремієль",
+        "Ремієлла",
+        "Ремі",
+        "Remielle",
+        "Remielle Dan",
+        "Remie",
+        "Ramiel",
+    ),
+)
+
+ROXY_ROUTE = AgentRoute(
+    key="Roxy",
+    display_name="Роксі Іфріта Прайс",
+    category_key="WindCharacters",
+    aliases=("Роксі", "Роксі Прайс", "Roxy", "Roxy Pryce", "Roxy Ifrita Pryce"),
+)
+
+AGENT_ROUTES = (
+    ALICE_ROUTE,
+    ALEXANDRINA_ROUTE,
+    ARIA_ROUTE,
+    BANYUE_ROUTE,
+    ELLEN_ROUTE,
+    REMIELLE_ROUTE,
+    ROXY_ROUTE,
+)
 
 
 def normalize_agent_query(value: str) -> str:

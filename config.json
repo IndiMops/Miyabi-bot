@@ -2,8 +2,8 @@
     "bot": {
         "name": "Miyabi",
         "prefix": ".",
-        "version": "0.2.0",
-        "last_update": 1795270073,
+        "version": "0.3.0",
+        "last_update": 1796892660,
         "nav_menu_timeout": 600.0,
         "color": {
             "default": "#4c5d6d",
@@ -15,7 +15,9 @@
                 "fire": "#FF5A45",
                 "ice": "#66C7FF",
                 "electric": "#6F8CFF",
-                "ether": "#B56CFF"
+                "ether": "#B56CFF",
+                "wind": "#A6C5FD",
+                "lumiflux": "#FFA9DD"
             }
         },
         "assets": {

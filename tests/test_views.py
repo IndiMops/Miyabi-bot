@@ -9,8 +9,10 @@ import discord
 from views.nav import (
     BACK_OPTION_VALUE,
     MAX_SELECT_OPTIONS,
+    NavJumpButton,
     NavSelect,
     NavView,
+    SHORTCUT_OPTION_PREFIX,
     build_navigation_level,
 )
 from embeds.general import LinkedEmbed
@@ -359,3 +361,51 @@ class LinkButtonTests(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShortcutMenu(FakeMenu):
+    """FakeMenu with a shortcut back to the root on the Sub level."""
+
+    @classmethod
+    def get_shortcuts(cls, history):
+        if history[-1] == "Sub":
+            return [{"label": "Home", "history": ["Main"]}]
+        return []
+
+
+class ButtonControlsMenu(ShortcutMenu):
+    NAV_CONTROLS_AS_BUTTONS = True
+
+
+class NavControlsTests(unittest.IsolatedAsyncioTestCase):
+    async def test_default_menu_keeps_back_and_shortcuts_in_the_select(self) -> None:
+        _, view = build_navigation_level(["Main", "Sub"], ShortcutMenu, "Pick...", {})
+
+        select = view.children[0]
+        self.assertEqual(
+            [option.value for option in select.options],
+            ["Leaf", BACK_OPTION_VALUE, f"{SHORTCUT_OPTION_PREFIX}0"],
+        )
+        self.assertFalse(any(isinstance(item, NavJumpButton) for item in view.children))
+
+    async def test_opt_in_menu_shows_back_and_shortcuts_as_buttons(self) -> None:
+        _, view = build_navigation_level(["Main", "Sub"], ButtonControlsMenu, "Pick...", {})
+
+        select = next(item for item in view.children if isinstance(item, NavSelect))
+        self.assertEqual([option.value for option in select.options], ["Leaf"])
+        buttons = [item for item in view.children if isinstance(item, NavJumpButton)]
+        self.assertEqual(
+            [(button.label, button.target_history) for button in buttons],
+            [("Назад", ["Main"]), ("Home", ["Main"])],
+        )
+
+    async def test_jump_button_opens_its_target(self) -> None:
+        _, view = build_navigation_level(["Main", "Sub"], ButtonControlsMenu, "Pick...", {})
+        back = next(item for item in view.children if isinstance(item, NavJumpButton))
+        interaction = make_interaction()
+
+        await back.callback(interaction)
+
+        kwargs = interaction.response.edit_message.await_args.kwargs
+        self.assertEqual(kwargs["embed"].title, "Main")
+        self.assertTrue(view.is_finished())

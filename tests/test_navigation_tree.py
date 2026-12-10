@@ -91,7 +91,9 @@ class NavigationTreeStructureTests(unittest.TestCase):
                 "IceCharacters",
                 "ElectricCharacters",
                 "EtherCharacters",
-                "Alice",
+                "WindCharacters",
+                "LumifluxCharacters",
+                *(route.key for route in AGENT_ROUTES),
             }
             <= keys
         )
