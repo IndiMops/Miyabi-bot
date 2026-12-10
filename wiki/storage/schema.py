@@ -224,3 +224,24 @@ class MetaRow(SQLModel, table=True):
 
     name: str = Field(primary_key=True)
     value: str
+
+
+class Role(StrEnum):
+    ADMIN = "admin"  # everything: publish, delete, attributes, accounts, history
+    EDITOR = "editor"  # agent drafts only (edit and create); never publishes
+
+
+class AccountRow(SQLModel, table=True):
+    """Who may sign in to the admin panel (by Discord user ID) and with which role.
+
+    The owner (`config.json → dev.id`) is always an admin and needs no row.
+    """
+
+    __tablename__ = "admin_users"
+    __table_args__ = (CheckConstraint("role IN ('admin', 'editor')", name="role"),)
+
+    discord_id: str = Field(primary_key=True)
+    role: str
+    display_name: str | None = None
+    added_by: str
+    created_at: datetime = Field(default_factory=utcnow)

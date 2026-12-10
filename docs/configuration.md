@@ -19,6 +19,10 @@ any change.
 | `SYNC_COMMANDS` | no | `True` | Sync slash commands with Discord on startup. With `False` the bot only fetches the existing registrations to learn command IDs; new or changed commands do not appear until a start with `True`. |
 | `BOT_VERSION` | no | empty | Build version `<version>+<commit>`, set by the Docker image build. The presence status shows only the part before `+`; without it, `bot.version`. See [Docker → Version](docker.md#version). |
 | `WIKI_DATABASE` | no | empty | SQLite file of the wiki content (plan block D). When set, the bot reads `/characters` from it and reloads within a minute after every change; when empty, the bot shows the JSON content bundled with it. `python -m wiki.storage` uses `data/wiki.sqlite3` when it is empty. See [Docker → Wiki database](docker.md#wiki-database). |
+| `ADMIN_BASE_URL` | for the admin panel | `http://localhost:8080` | Public address of the admin panel, e.g. `https://admin.miyabi-bot.app`; plain `http` only for localhost. The Discord redirect URL is this plus `/auth/callback`. See [Admin panel](admin.md). |
+| `DISCORD_CLIENT_SECRET` | for the admin panel | none | OAuth2 client secret of the bot's Discord application (sign-in to the admin panel). Never commit it. |
+| `DISCORD_CLIENT_ID` | no | `bot.application_id` | OAuth2 client ID, if it differs from `config.json → bot.application_id`. |
+| `ADMIN_SESSION_SECRET` | for the admin panel | none | Key that signs the admin session cookie; at least 32 characters. Changing it signs everyone out. |
 | `WIKI_CONTENT_STATE` | no | `published` | What the bot shows from the wiki database: `published` (the stable bot) or `draft` (the beta bot, to check changes before publishing). |
 | `STATUS_HEARTBEAT_URL`, `STATUS_HEARTBEAT_SECRET`, and other `STATUS_*` | no | disabled | Heartbeat to the status service. See [Status monitoring](status-monitoring.md). |
 

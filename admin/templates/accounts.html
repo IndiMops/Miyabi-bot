@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Доступ{% endblock %}
+{% block content %}
+<h1>Доступ до панелі</h1>
+<p class="muted">Адміністратор може все: публікувати, видаляти, керувати стихіями й доступом. Редактор змінює й створює чернетки агентів; їх видно лише на бета-боті, доки адміністратор не опублікує.</p>
+
+<section class="card">
+  <table class="table">
+    <thead><tr><th>Discord ID</th><th>Ім'я</th><th>Роль</th><th></th></tr></thead>
+    <tbody>
+    {% for account in accounts %}
+      <tr>
+        <td class="mono">{{ account.discord_id }}</td>
+        <td>{{ account.display_name or "—" }}{% if account.is_owner %} <span class="muted">(власник)</span>{% endif %}</td>
+        <td><span class="badge badge-{{ account.role.value }}">{{ "адмін" if account.role.value == "admin" else "редактор" }}</span></td>
+        <td>
+          {% if not account.is_owner %}
+          <form method="post" action="/accounts/{{ account.discord_id }}/delete" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit" class="link danger">Скасувати доступ</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Додати або змінити</h2>
+  <form method="post" action="/accounts" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Discord ID <input name="discord_id" required pattern="[0-9]{17,20}" inputmode="numeric" autocomplete="off"></label>
+    <label>Ім'я (необов'язково) <input name="display_name" maxlength="100"></label>
+    <label>Роль
+      <select name="role">
+        <option value="editor">редактор</option>
+        <option value="admin">адмін</option>
+      </select>
+    </label>
+    <button type="submit" class="button">Зберегти</button>
+  </form>
+  <p class="muted">Discord ID: Налаштування Discord → Розширені → «Режим розробника», потім правий клік на користувачі → «Копіювати ID».</p>
+</section>
+{% endblock %}

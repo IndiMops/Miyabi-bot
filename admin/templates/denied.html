@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Немає доступу{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Немає доступу</h1>
+  <p>Обліковий запис <strong>{{ discord_user.display_name }}</strong> не має доступу до адмін-панелі.</p>
+  <p>Щоб отримати доступ, передайте адміністратору свій Discord ID:</p>
+  <p class="mono">{{ discord_user.id }}</p>
+  <a class="button" href="/login">На сторінку входу</a>
+</section>
+{% endblock %}

@@ -18,6 +18,8 @@ The code always remains the source of truth.
 7. [Docker](docker.md)
 8. [Agent page template](agent-template.md) — structure and content rules for
    `/characters` agent pages
+9. [Admin panel](admin.md) — editing the wiki in a browser: setup, roles,
+   Discord sign-in
 
 The directory also contains the
 [Privacy Policy](privacy.md) and [Terms of Service](terms.md).

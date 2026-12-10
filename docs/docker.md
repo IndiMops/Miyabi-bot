@@ -133,6 +133,14 @@ schema revision, it logs the reason and keeps the bundled content. Back the
 database up with `python -m wiki.storage backup --to /app/data/wiki/backups`
 (the same volume) or copy the volume.
 
+## Admin panel
+
+`docker compose --profile admin up -d admin` starts the wiki admin panel from
+the same image (`python -m admin serve`). It needs `DISCORD_CLIENT_SECRET` and
+`ADMIN_SESSION_SECRET` in `.env`, uses the database on the `wiki-data`
+volume, migrates it on startup and listens on `127.0.0.1:8080` of the host
+only. Setup and publishing through Cloudflare Tunnel: [Admin panel](admin.md).
+
 ## Logs
 
 | Where | What | Rotation |
