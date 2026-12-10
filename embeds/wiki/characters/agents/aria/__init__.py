@@ -4,6 +4,8 @@ Each section lives in its own module (see docs/agent-template.md), so pages
 can be filled in independently.
 """
 
+from typing import ClassVar
+
 import discord
 
 from . import basic_info, combat, mindscape, profile, progression, skills
@@ -20,11 +22,11 @@ SECTIONS = (
 
 class AriaEmbed:
     Main_placeholder = "Оберіть розділ про Арію..."
-    Main_children = [section.tab for section in SECTIONS]
+    Main_children: ClassVar[list[dict[str, str]]] = [section.tab for section in SECTIONS]
 
     # Entering Aria immediately opens the first section while keeping all
     # section tabs available in the select menu.
-    Main_pages = list(basic_info.SECTION.pages)
+    Main_pages: ClassVar[list[discord.Embed]] = list(basic_info.SECTION.pages)
     Main = Main_pages[0]
 
     @classmethod
@@ -51,4 +53,4 @@ for _section in SECTIONS:
     setattr(AriaEmbed, f"{_section.key}_pages", list(_section.pages))
 del _section
 
-__all__ = ["AriaEmbed", "SECTIONS"]
+__all__ = ["SECTIONS", "AriaEmbed"]
