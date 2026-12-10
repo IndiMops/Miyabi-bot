@@ -24,11 +24,16 @@ Miyabi-bot/
 │   ├── dev/                  # demo deep-menu
 │   └── wiki/
 │       └── characters/
-│           ├── menu.py       # root tree registry
-│           ├── routes.py     # keys, aliases, and breadcrumbs
-│           ├── sections.py   # Section: a select tab with its pages
-│           └── agents/       # one package per character, one module per section
-│                             # (rules: docs/agent-template.md)
+│           ├── menu.py       # main page + the tree built from wiki data
+│           └── routes.py     # AgentRoute, aliases, search (routes from data)
+├── wiki/                     # wiki content as data (plan block C)
+│   ├── models.py             # Pydantic Agent/Section/Page/Field, Attribute
+│   ├── loader.py             # loads and cross-checks wiki/content/
+│   ├── builder.py            # data -> page embeds, tabs, AgentRoute
+│   ├── registry.py           # NavTree: node registry of /characters
+│   └── content/
+│       ├── attributes.json   # attribute branches in menu order
+│       └── agents/*.json     # one file per agent (rules: docs/agent-template.md)
 ├── views/
 │   ├── nav.py                # nested select menus
 │   └── pagination.py         # button pagination
@@ -212,7 +217,7 @@ matching number of embeds. Pagination switches both the embed and the slice of
 select options at once, and the page number is preserved when navigating into
 an item and returning via `Back`.
 
-## Wiki data (block C, in progress)
+## Wiki data (block C)
 
 The `wiki/` package describes wiki content as data instead of code:
 
@@ -227,12 +232,20 @@ The `wiki/` package describes wiki content as data instead of code:
   author, thumbnail, footer, link buttons), the section tabs and the
   `AgentRoute`; `AgentMenu` exposes one agent through the navigation contract
   above.
-- `scripts/export_wiki_agents.py` — converts the code-defined agents in
-  `embeds/wiki/characters/agents/` to data files and proves that every rebuilt
-  page equals the original (`tests/test_wiki_export.py`).
+- `wiki/registry.py` — `NavTree` keeps every `/characters` node (main page,
+  attribute pages, agents, sections) in one dictionary and serves the
+  navigation contract, including `get_shortcuts` and
+  `NAV_CONTROLS_AS_BUTTONS`. `embeds/wiki/characters/menu.py` defines only the
+  main page and creates the tree; `routes.py` builds `AGENT_ROUTES` from the
+  same data (attribute menu order, then file order).
+- `wiki/content/attributes.json` — the attribute branches (label, emoji,
+  description, list heading, placeholder, shortcut label, optional images).
 
-`/characters` still uses the agent packages; switching it to the data files
-and removing the packages is the next step (plan tasks C3–C4).
+The content is loaded once per process (`load_content`). A new agent is one
+data file and a new attribute one entry in `attributes.json`; no code changes.
+The seven agents were moved from code to data in plan task C4 with a script
+that rebuilt every page and compared it with the original; the whole tree
+(57 nodes, routes and shortcuts) was identical.
 
 ## Technical notes
 

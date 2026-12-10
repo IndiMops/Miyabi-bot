@@ -1,0 +1,65 @@
+[
+  {
+    "key": "physical",
+    "label": "Фізичні агенти",
+    "emoji": "<:Icon_Physical:1422213096117764116>",
+    "description": "Фізичні агенти спеціалізуються на ближньому бою та використовують фізичні атаки для знищення ворогів. Вони відомі своєю витривалістю та здатністю завдавати значної шкоди в бою.",
+    "list_heading": "Агенти фізичного атрибуту",
+    "placeholder": "Оберіть фізичного агента...",
+    "shortcut_label": "До фізичних агентів",
+    "thumbnail_url": "https://res.cloudinary.com/z5ozewii/image/upload/v1794583182/Icon_Physical_ytljtg.png",
+    "image_url": "https://res.cloudinary.com/z5ozewii/image/upload/c_limit,w_1536,q_auto,f_webp/v1794583115/Christmas_2023_Artwork_qboriq.png"
+  },
+  {
+    "key": "fire",
+    "label": "Вогняні агенти",
+    "emoji": "<:Icon_Fire:1422213479208845332>",
+    "description": "Вогняні агенти завдають Fire DMG і накопичують Fire Anomaly Buildup, що викликає Burn: ворог певний час отримує безперервну Fire DMG, а Burn на ворогах, вразливих до вогню, може переривати їхні дії.",
+    "list_heading": "Агенти вогняного атрибуту",
+    "placeholder": "Оберіть вогняного агента...",
+    "shortcut_label": "До вогняних агентів"
+  },
+  {
+    "key": "ice",
+    "label": "Крижані агенти",
+    "emoji": "<:Icon_Ice:1422213464071475302>",
+    "description": "Крижані агенти завдають Ice DMG і накопичують Ice Attribute Anomaly. Вона викликає Freeze, що знерухомлює ворога й завершується ударом Shatter, та Frostbite, що підвищує CRIT DMG, який отримує ціль.",
+    "list_heading": "Агенти крижаного атрибуту",
+    "placeholder": "Оберіть крижаного агента...",
+    "shortcut_label": "До крижаних агентів"
+  },
+  {
+    "key": "electric",
+    "label": "Електричні агенти",
+    "emoji": "<:Icon_Electric:1422213503967690817>",
+    "description": "Електричні агенти завдають Electric DMG і накладають на ворогів Shock.",
+    "list_heading": "Агенти електричного атрибуту",
+    "placeholder": "Оберіть електричного агента...",
+    "shortcut_label": "До електричних агентів"
+  },
+  {
+    "key": "ether",
+    "label": "Ефірні агенти",
+    "emoji": "<:Icon_Ether:1422213491674189937>",
+    "description": "Ефірні агенти завдають Ether DMG і накопичують Ether Anomaly, що викликає Corruption.",
+    "list_heading": "Агенти ефірного атрибуту",
+    "placeholder": "Оберіть ефірного агента...",
+    "shortcut_label": "До ефірних агентів"
+  },
+  {
+    "key": "wind",
+    "label": "Вітряні агенти",
+    "description": "Агенти атрибута Wind накладають Windswept: він перериває дії ворога й підсилює Wind DMG по ньому. Перша шкода іншого атрибута під Windswept викликає Contamination — тоді посилюється й шкода цього атрибута.",
+    "list_heading": "Агенти вітряного атрибуту",
+    "placeholder": "Оберіть вітряного агента...",
+    "shortcut_label": "До вітряних агентів"
+  },
+  {
+    "key": "lumiflux",
+    "label": "Люміфлюкс-агенти",
+    "description": "Lumiflux не має власного типу шкоди: агент цього атрибута завдає шкоди атрибутом наступного агента в загоні. Його атаки не накопичують Anomaly Buildup, зате накладають Lumiflux Buildup, і Anomaly союзників на такому ворогові стає Refringed — сильнішою.",
+    "list_heading": "Агенти атрибута Lumiflux",
+    "placeholder": "Оберіть агента Lumiflux...",
+    "shortcut_label": "До люміфлюкс-агентів"
+  }
+]

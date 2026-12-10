@@ -1,0 +1,575 @@
+{
+  "key": "Ellen",
+  "name": "Еллен Джо",
+  "attribute": "ice",
+  "aliases": [
+    "Еллен",
+    "Елен",
+    "Елен Джо",
+    "Ellen",
+    "Ellen Joe"
+  ],
+  "author_name": "Еллен Джо",
+  "author_icon_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/32/Message_Ellen_Joe_Icon.png/revision/latest?cb=20240909120310",
+  "thumbnail_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/ed/Agent_Ellen_Joe_Icon.png/revision/latest?cb=20251215071723",
+  "wiki_url": "https://zenless-zone-zero.fandom.com/wiki/Ellen_Joe",
+  "list_label": "Еллен Джо",
+  "list_summary": "Ice DPS з Victoria Housekeeping Co.: накопичує заряди Flash Freeze і витрачає їх на потужні крижані удари ножицями.",
+  "placeholder": "Оберіть розділ про Еллен...",
+  "sections": [
+    {
+      "key": "EllenBasicInfo",
+      "label": "Основна інформація",
+      "summary": "Огляд персонажа",
+      "pages": [
+        {
+          "name": "Огляд",
+          "description": "Ellen Joe — найновіша покоївка Victoria Housekeeping Co., Thiren-акула, яка паралельно навчається в школі New Eridu. Вона лінива, вічно сонна й не любить нічого, що забирає сили, але з підтримкою команди здатна показати грізну міць.\n\nУ бою Ellen — Ice DPS, що б'є гігантськими ножицями. Вона накопичує заряди Flash Freeze зарядженими ривками й EX Special Attack, а потім витрачає їх на потужні крижані Basic Attack.",
+          "fields": [
+            {
+              "name": "Ранг:",
+              "value": "<:Icon_AgentRank_S:1530870923085742111>",
+              "inline": true
+            },
+            {
+              "name": "Атрибут:",
+              "value": "<:Icon_Ice:1422213464071475302> Крижаний",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація:",
+              "value": "Attack",
+              "inline": true
+            },
+            {
+              "name": "Фракція:",
+              "value": "Victoria Housekeeping Co.",
+              "inline": true
+            },
+            {
+              "name": "Тип атаки:",
+              "value": "Slash",
+              "inline": true
+            },
+            {
+              "name": "Бойова роль:",
+              "value": "Ice DPS",
+              "inline": true
+            },
+            {
+              "name": "Реліз:",
+              "value": "<t:1720094400:D> (версія 1.0)",
+              "inline": true
+            },
+            {
+              "name": "Отримання:",
+              "value": "Лімітований агент, Exclusive Channel «Mellow Waveride»",
+              "inline": true
+            },
+            {
+              "name": "Ексклюзивний W-Engine:",
+              "value": "[Deep Sea Visitor](https://zenless-zone-zero.fandom.com/wiki/Deep_Sea_Visitor)",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/59/Agent_Ellen_Joe_Agent_Record_3.png/revision/latest/scale-to-width-down/800?cb=20231117091622"
+        },
+        {
+          "name": "Характеристики",
+          "description": "*Характеристики на 60 рівні з повністю відкритим Core Skill F, без W-Engine і Drive Discs.*",
+          "fields": [
+            {
+              "name": "⠀",
+              "value": "- HP: 7 673\n- ATK: 938\n- DEF: 606\n- Impact: 93\n- CRIT Rate: 19,4%\n- CRIT DMG: 50%",
+              "inline": true
+            },
+            {
+              "name": "⠀",
+              "value": "- Anomaly Mastery: 94\n- Anomaly Proficiency: 93\n- PEN Ratio: 0%\n- Energy Regen: 1,2",
+              "inline": true
+            },
+            {
+              "name": "Технічна примітка",
+              "value": "Без бонусів Core Skill на 60 рівні: ATK 863 і CRIT Rate 5%.\n\nCore Skill F сумарно надає:\n- +75 Base ATK;\n- +14,4% CRIT Rate.\n\n*Тому в одних базах видно 863 ATK і 5% CRIT Rate, а в інших — 938 ATK і 19,4%: друга цифра враховує Core Skill.*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "EllenCombatMechanics",
+      "label": "Бойові механіки",
+      "summary": "Особливості бою",
+      "pages": [
+        {
+          "name": "Стиль гри",
+          "description": "Ellen — Ice DPS, уся шкода якої тримається на зарядах Flash Freeze.",
+          "fields": [
+            {
+              "name": "Flash Freeze Charge",
+              "value": "Ресурс Ellen (до 6 зарядів). Поки є хоча б один, Basic Attack і Dash Attack витрачають заряди на посилені крижані удари."
+            },
+            {
+              "name": "Roaming і Arctic Ambush",
+              "value": "Затиснутий Dodge вмикає ривок Roaming; затиснутий з нього Basic Attack — заряджений удар ножицями, головне джерело зарядів."
+            },
+            {
+              "name": "Quick Charge",
+              "value": "Скорочує час заряджання Arctic Ambush; дають Perfect Dodge і Quick Assist."
+            },
+            {
+              "name": "Спрощений бойовий цикл:",
+              "value": "1. Затиснути Dodge (Roaming), потім затиснути Basic Attack — Charged Scissors дає 3 заряди.\n2. Витратити заряди на Basic Attack: Flash Freeze Trimming (3 удари, 1 заряд на удар).\n3. Коли є Energy — EX Special Attack: Tail Swipe → Sharknami (+1 заряд кожен), далі одразу 3-й удар Basic Attack.\n4. Після Perfect Dodge чи Quick Assist — знову Arctic Ambush з Quick Charge.\n5. Під час Stun — Chain Attack і Ultimate."
+            },
+            {
+              "name": "Примітка",
+              "value": "*Якщо ворог Frozen, Charged Scissors завжди викликає Shatter — Ellen добре грає з іншими крижаними агентами.*"
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/80/Agent_Mechanics_Intro_Ellen_Joe_1.png/revision/latest/scale-to-width-down/800?cb=20240921024645"
+        },
+        {
+          "name": "Flash Freeze і Arctic Ambush",
+          "description": "Flash Freeze — стан, який діє, поки в Ellen є заряди; Arctic Ambush — основний спосіб їх отримати.",
+          "fields": [
+            {
+              "name": "Запас",
+              "value": "Максимум **6** Flash Freeze Charge."
+            },
+            {
+              "name": "Як накопичується",
+              "value": "- Swift Scissors (натиснути Basic Attack у Roaming): +1;\n- Charged Scissors (затиснути Basic Attack у Roaming): +3;\n- EX Special Attack: Tail Swipe і Sharknami: +1 за влучання;\n- з M1 — +3 і +6 відповідно за Swift і Charged Scissors;\n- з M4 — +6, коли загін заморожує (Freeze) або станить ворога."
+            },
+            {
+              "name": "На що витрачається",
+              "value": "- Basic Attack: Flash Freeze Trimming — 1 заряд за кожен з 3 ударів;\n- Dash Attack: Cold Snap (Basic Attack під час ухилення) — 1 заряд;\n- Basic Attack: Glacial Blade Wave (Potential Vision) — 2 заряди."
+            },
+            {
+              "name": "Charged Scissors",
+              "value": "Під час заряджання підвищений Anti-Interrupt і на 40% менше отримуваної шкоди, сам удар — з невразливістю. По Frozen ворогу завжди викликає Shatter.\n**Lv.12:** обертальний удар 125%, Charged Scissors 316.6%."
+            },
+            {
+              "name": "Core Passive",
+              "value": "Charged Scissors і удари Flash Freeze Trimming за заряди мають +100% CRIT DMG на Core Skill F — тому заряди варто витрачати саме так."
+            }
+          ]
+        },
+        {
+          "name": "Potential Vision",
+          "description": "Potential Vision — система, що відкриває агенту нові вміння. Кожен рівень (до 6) потребує 1 Potential Silhouette: Ellen; Potential Silhouette купують у Logistics Shop за 1 000 Daily Performance.",
+          "fields": [
+            {
+              "name": "Shark's Rage I",
+              "value": "- **Basic Attack: Glacial Blade Wave** — після 3-го удару Flash Freeze Trimming, Charged Scissors, Dodge Counter чи Quick Assist Basic Attack витрачає 2 заряди на двоударну атаку (Lv.12: 461.2% + 294.2%), невразливість.\n- **Basic Attack: Icy Blade** — після 3-го удару Flash Freeze Trimming, Sharknami, Dodge Counter і Assist Follow-Up автоматично б'є по великій області (Lv.12: 362.7% по малих, 441.3% по середніх, 519.9% по великих ворогах) і дає Quick Charge.\n- **Arctic Ambush:** шкода під час заряджання скасовується, а заряд одразу завершується.\n- **Core Passive:** бонус CRIT DMG діє ще й на Chain Attack, Ultimate, Icy Blade і Glacial Blade Wave.\n- **Additional Ability:** умова розширена — підходить і Stun-агент."
+            },
+            {
+              "name": "Shark's Rage II–VI: Permafrost Zone",
+              "value": "Кожен стак Additional Ability: Rising Storm додатково дає CRIT DMG, а на 10 стаках атаки ігнорують частину Ice RES цілі.\nII: 1.6% / 3.3% · III: 2.4% / 5% · IV: 3.2% / 6.7%\nV: 4% / 8.3% · VI: 4.8% / 10%"
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a2/Potential_Vision_Ellen_Joe.png/revision/latest/scale-to-width-down/1280?cb=20260105162634"
+        }
+      ]
+    },
+    {
+      "key": "EllenSkills",
+      "label": "Навички",
+      "summary": "Набір навичок",
+      "pages": [
+        {
+          "name": "Basic Attack",
+          "description": "Звичайна серія та посилена серія за заряди Flash Freeze.",
+          "fields": [
+            {
+              "name": "Basic Attack: Saw Teeth Trimming",
+              "value": "До 3 ударів, Physical DMG. Повторні натискання або утримання на 3-му ударі подовжують атаку.\n**Lv.12:** 98.3% / 222.2% / 595.4%."
+            },
+            {
+              "name": "Basic Attack: Flash Freeze Trimming",
+              "value": "Поки активний Flash Freeze: до 3 ударів по ворогах попереду, Ice DMG, кожен удар витрачає 1 заряд. Утримання на 3-му ударі подовжує атаку.\n**Lv.12:** 199.7% / 368.8% / 993.4%."
+            },
+            {
+              "name": "Flash Freeze",
+              "value": "Діє, поки в Ellen є Flash Freeze Charge (до 6): Basic Attack і Dash Attack витрачають заряди на велику Ice DMG.\n*Докладніше — у «Бойових механіках».*"
+            }
+          ]
+        },
+        {
+          "name": "Dodge",
+          "description": "Ухилення, ривок Roaming і атаки з них.",
+          "fields": [
+            {
+              "name": "Dodge: Vortex",
+              "value": "Швидкий ривок-ухилення з невразливістю. Perfect Dodge дає Quick Charge (до 5 с або до одного Arctic Ambush)."
+            },
+            {
+              "name": "Dash: Roaming Hunt",
+              "value": "Затиснути або двічі натиснути Dodge: стан Roaming — швидкий рух, яким керує стік. Коротка невразливість на старті."
+            },
+            {
+              "name": "Dash Attack: Arctic Ambush",
+              "value": "Basic Attack у Roaming. Натискання — обертальний удар і Swift Scissors (+1 заряд); утримання — Charged Scissors (+3 заряди, по Frozen ворогу завжди Shatter). Ice DMG, невразливість.\n**Lv.12:** обертальний 125%, Swift 255.2%, Charged 316.6%."
+            },
+            {
+              "name": "Dash Attack: Monstrous Wave / Cold Snap",
+              "value": "Basic Attack під час ухилення: ривок з ударом. Без Flash Freeze — Monstrous Wave (Physical DMG), з ним — Cold Snap (Ice DMG, 1 заряд).\n**Lv.12:** 154% / 292%."
+            },
+            {
+              "name": "Dodge Counter: Reef Rock",
+              "value": "Basic Attack після Perfect Dodge: прорив крізь ворогів з ріжучим ударом, Ice DMG, невразливість.\n**Lv.12:** 305.5%."
+            }
+          ]
+        },
+        {
+          "name": "Assist",
+          "description": "Ellen має Defensive Assist: парирування замість ухилення.",
+          "fields": [
+            {
+              "name": "Quick Assist: Shark Sentinel",
+              "value": "Assist, коли активного персонажа підкинуто: прорив з ріжучим ударом, Ice DMG, невразливість. Зі стіком — одразу входить у Roaming. Дає Quick Charge (до 5 с або до одного Arctic Ambush).\n**Lv.12:** 243.2%."
+            },
+            {
+              "name": "Defensive Assist: Wavefront Impact",
+              "value": "Assist перед ударом ворога по активному персонажу: парирує атаку й завдає великого Daze, невразливість.\n**Lv.12 Daze:** Light — 407.7%, Heavy — 514.4%, Chain — 250.4%."
+            },
+            {
+              "name": "Assist Follow-Up: Shark Cruiser",
+              "value": "Basic Attack після Defensive Assist: ривок з ударами, Ice DMG, невразливість. Повторні натискання або утримання подовжують атаку.\n**Lv.12:** 876.8%."
+            }
+          ]
+        },
+        {
+          "name": "Special Attack",
+          "description": "Обидва EX Special Attack дають 1 Flash Freeze Charge за влучання, після них можна одразу зробити 3-й удар Basic Attack.",
+          "fields": [
+            {
+              "name": "Special Attack: Drift",
+              "value": "Швидкий удар хвостом попереду, Ice DMG, підвищений Anti-Interrupt.\n**Lv.12:** 101.1%."
+            },
+            {
+              "name": "EX Special Attack: Tail Swipe",
+              "value": "Потужний удар хвостом, велика Ice DMG, невразливість.\n**Lv.12:** 754.5%."
+            },
+            {
+              "name": "EX Special Attack: Sharknami",
+              "value": "Після Tail Swipe, якщо вистачає Energy: серія потужних ударів попереду, велика Ice DMG, невразливість.\n**Lv.12:** 1106.6%."
+            }
+          ]
+        },
+        {
+          "name": "Chain Attack / Ultimate",
+          "description": "Найсильніші атаки Ellen.",
+          "fields": [
+            {
+              "name": "Chain Attack: Avalanche",
+              "value": "Удар згори з крижаною бурею, велика Ice DMG, невразливість.\n**Lv.12:** 1589.9%."
+            },
+            {
+              "name": "Ultimate: Endless Winter",
+              "value": "За максимального Decibel Rating: удар згори, крижана буря й потужний удар ножицями, велика Ice DMG, невразливість.\n**Lv.12:** 3781.7%."
+            }
+          ]
+        },
+        {
+          "name": "Core Skill",
+          "fields": [
+            {
+              "name": "Core Passive: Sharp-Toothed",
+              "value": "Charged Scissors в Arctic Ambush і удари Flash Freeze Trimming за заряди отримують бонус CRIT DMG: від 50% до 100% на Core Skill F."
+            },
+            {
+              "name": "Additional Ability: Rising Storm",
+              "value": "**Умова:** у загоні є ще один агент з тим самим атрибутом (Ice) або з тієї ж фракції (Victoria Housekeeping Co.).\nКожна Ice DMG Ellen підвищує її наступну Ice DMG на 3% на 10 с, до 10 стаків (до +30%); повторні спрацювання оновлюють тривалість."
+            },
+            {
+              "name": "Бонуси Core Skill F",
+              "value": "+75 Base ATK і +14,4% CRIT Rate (тричі по +25 ATK і +4,8% CRIT Rate)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "EllenMindscapeCinema",
+      "label": "Mindscape Cinema",
+      "summary": "Рівні Mindscape",
+      "pages": [
+        {
+          "name": "M1–M2",
+          "description": "Кожен рівень Mindscape потребує 1 Agent Focus: Ellen.",
+          "fields": [
+            {
+              "name": "M1 — Glacial Omen",
+              "value": "Swift Scissors в Arctic Ambush дає 3 Flash Freeze Charge замість 1, Charged Scissors — 6 замість 3. Кожен витрачений заряд на 15 с підвищує CRIT Rate Ellen на 2% (до 6 стаків, кожен зі своєю тривалістю).\n**Практичний вплив:** один Charged Scissors одразу заповнює весь запас зарядів, а їх витрата дає до +12% CRIT Rate."
+            },
+            {
+              "name": "M2 — Arctic Ocean Predator",
+              "value": "Після 3-го удару Basic Attack: Flash Freeze Trimming можна одразу використати EX Special Attack: Sharknami. Під час EX Special Attack кожен Flash Freeze Charge дає цій атаці +20% CRIT DMG (до 60%).\n**Практичний вплив:** швидший перехід до Sharknami і сильніші EX Special Attack, якщо приберегти заряди."
+            }
+          ]
+        },
+        {
+          "name": "M3–M4",
+          "fields": [
+            {
+              "name": "M3 — Overtime-Intolerant",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M4 — Endless Hoarfrost",
+              "value": "Коли будь-хто із загону заморожує (Freeze) або станить ворога, Ellen отримує 6 Flash Freeze Charge і Quick Charge та відновлює 4 Energy (Energy — не частіше ніж раз на 10 с).\n**Практичний вплив:** повний запас зарядів саме тоді, коли час завдавати шкоду: після Freeze або Stun ворога."
+            }
+          ]
+        },
+        {
+          "name": "M5–M6",
+          "fields": [
+            {
+              "name": "M5 — Adequate Sleep",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M6 — The Feast Begins",
+              "value": "EX Special Attack, Chain Attack або отримання Quick Charge на 6 с підвищують PEN Ratio Ellen на 20% і дають 1 стак The Feast Begins (до 3). На 3 стаках Charged Scissors в Arctic Ambush витрачає їх і завдає на 250% більше шкоди.\n**Практичний вплив:** регулярний дуже сильний Charged Scissors і краще пробиття захисту."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "EllenProgression",
+      "label": "Прокачування",
+      "summary": "Матеріали й розвиток",
+      "pages": [
+        {
+          "name": "Рівень агента",
+          "description": "Рівні 1 → 60 потребують **900 000 EXP**. Між рівнями 10, 20, 30, 40 і 50 потрібна Promotion (наступна сторінка).",
+          "fields": [
+            {
+              "name": "Матеріали",
+              "value": "Senior Investigator Log ×300 (по 3 000 EXP)"
+            }
+          ]
+        },
+        {
+          "name": "Promotion",
+          "description": "Матеріали для підвищення рівневого ліміту (Attack Certification Seals з Combat Simulation — Attack Drill).",
+          "fields": [
+            {
+              "name": "Lv.10",
+              "value": "Basic Attack Certification Seal ×4\nDenny ×24 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.20",
+              "value": "Advanced Attack Certification Seal ×12\nDenny ×56 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.30",
+              "value": "Advanced Attack Certification Seal ×20\nDenny ×120 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.40",
+              "value": "Pioneer's Certification Seal ×10\nDenny ×200 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.50",
+              "value": "Pioneer's Certification Seal ×20\nDenny ×400 000",
+              "inline": true
+            },
+            {
+              "name": "Разом",
+              "value": "Basic Attack Certification Seal ×4\nAdvanced Attack Certification Seal ×32\nPioneer's Certification Seal ×30\nDenny ×800 000",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Навички та Core Skill",
+          "description": "П'ять основних навичок: Basic Attack, Dodge, Assist, Special Attack, Chain Attack.",
+          "fields": [
+            {
+              "name": "Одна навичка 1 → 12",
+              "value": "Basic Freeze Chip ×5\nAdvanced Freeze Chip ×15\nSpecialized Freeze Chip ×50\nHamster Cage Pass ×1\nDenny ×500 000",
+              "inline": true
+            },
+            {
+              "name": "Усі 5 навичок",
+              "value": "Basic Freeze Chip ×25\nAdvanced Freeze Chip ×75\nSpecialized Freeze Chip ×250\nHamster Cage Pass ×5\nDenny ×2 500 000",
+              "inline": true
+            },
+            {
+              "name": "Core Skill до F",
+              "value": "Higher Dimensional Data: Murderous Obituary ×60 (Expert Challenge: Notorious - Dullahan)\nFerocious Grip ×9 (Notorious Hunt: Newborn Dead End Butcher)\nDenny ×405 000"
+            },
+            {
+              "name": "Core Skill за рівнями",
+              "value": "A (Lv.15): Denny ×5 000\nB (Lv.25): Murderous Obituary ×2 · Denny ×12 000\nC (Lv.35): Murderous Obituary ×4 · Denny ×28 000\nD (Lv.45): Murderous Obituary ×9 · Ferocious Grip ×2 · Denny ×60 000\nE (Lv.55): Murderous Obituary ×15 · Ferocious Grip ×3 · Denny ×100 000\nF (Lv.60): Murderous Obituary ×30 · Ferocious Grip ×4 · Denny ×200 000"
+            }
+          ]
+        },
+        {
+          "name": "Загальна вартість",
+          "description": "Усе для рівня 60, усіх навичок 12 і Core Skill F (без W-Engine, Drive Discs і Potential Vision).",
+          "fields": [
+            {
+              "name": "EXP",
+              "value": "Senior Investigator Log ×300",
+              "inline": true
+            },
+            {
+              "name": "Promotion",
+              "value": "Basic Attack Certification Seal ×4\nAdvanced Attack Certification Seal ×32\nPioneer's Certification Seal ×30",
+              "inline": true
+            },
+            {
+              "name": "Навички",
+              "value": "Basic Freeze Chip ×25\nAdvanced Freeze Chip ×75\nSpecialized Freeze Chip ×250\nHamster Cage Pass ×5",
+              "inline": true
+            },
+            {
+              "name": "Core Skill",
+              "value": "Higher Dimensional Data: Murderous Obituary ×60\nFerocious Grip ×9",
+              "inline": true
+            },
+            {
+              "name": "Denny",
+              "value": "×3 705 000 (Promotion 800 000 + навички 2 500 000 + Core Skill 405 000)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "EllenProfile",
+      "label": "Профіль",
+      "summary": "Історія та дані",
+      "pages": [
+        {
+          "name": "Біографія",
+          "description": "Ellen Joe — Thiren-акула і наймолодша за стажем покоївка Victoria Housekeeping Co., де працює разом з Von Lycaon, Alexandrina Sebastiane (Rina) та Corin Wickes. У компанії вона відповідає за безпеку та догляд за садом.\n\nВодночас Ellen навчається в школі New Eridu і вважається там доволі популярною. Вільний час проводить зі шкільними подругами Ruby, Monna та Lynn — у караоке, Godfinger та інших місцях.\n\nВона лінива, вічно сонна й не любить усього, що потребує зусиль, а звільнитися через клопітну роботу погрожує постійно. Та колег з Victoria Housekeeping щиро цінує, і з їхньою підтримкою стає грізною в бою. Такий стиль бою забирає багато сил, тож у роті в неї майже завжди льодяник. Ellen — єдина, хто спокійно їсть «оригінальні» страви Rina.",
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/c5/Mindscape_Ellen_Joe_Full.png/revision/latest/scale-to-width-down/1280?cb=20240711034944"
+        },
+        {
+          "name": "Особисті дані",
+          "fields": [
+            {
+              "name": "Повне ім'я",
+              "value": "Ellen Joe",
+              "inline": true
+            },
+            {
+              "name": "Стать",
+              "value": "Жіноча",
+              "inline": true
+            },
+            {
+              "name": "Вид",
+              "value": "Thiren (акула)",
+              "inline": true
+            },
+            {
+              "name": "Зріст",
+              "value": "161 см",
+              "inline": true
+            },
+            {
+              "name": "День народження",
+              "value": "4 січня",
+              "inline": true
+            },
+            {
+              "name": "Фракція",
+              "value": "Victoria Housekeeping Co.",
+              "inline": true
+            },
+            {
+              "name": "Професія",
+              "value": "Покоївка",
+              "inline": true
+            },
+            {
+              "name": "Навчання",
+              "value": "Школа в New Eridu",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація",
+              "value": "Безпека, догляд за садом",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e3/Agent_Ellen_Joe_Portrait.png/revision/latest/scale-to-width-down/800?cb=20241007222138"
+        },
+        {
+          "name": "Озвучення та костюми",
+          "fields": [
+            {
+              "name": "Китайська",
+              "value": "Xiao Qingyuan (萧清源)",
+              "inline": true
+            },
+            {
+              "name": "Англійська",
+              "value": "Giselle Fernandez",
+              "inline": true
+            },
+            {
+              "name": "Японська",
+              "value": "Shion Wakayama (若山詩音)",
+              "inline": true
+            },
+            {
+              "name": "Корейська",
+              "value": "Lee Ji-na (이지나)",
+              "inline": true
+            },
+            {
+              "name": "Костюми",
+              "value": "**Ellen Scissorhands** — стандартний.\n**On Campus** — платний S-костюм з Today's Outfit (шкільна форма)."
+            }
+          ]
+        },
+        {
+          "name": "Медіа",
+          "description": "Офіційні відео й матеріали про Ellen — кнопки під повідомленням.",
+          "fields": [
+            {
+              "name": "Відео Zenless Zone Zero",
+              "value": "**Character Teaser** «Oh Ellen, Please!» — сюжетний ролик.\n**Character Demo** «Uniform, Shark Tail, Scissors» — демонстрація бою.\n**EP** «Shark's Gotta Bite» — офіційний EP агента.\n**For Display Only** — короткий ролик з Ellen."
+            },
+            {
+              "name": "HoYoLAB",
+              "value": "Офіційний пост Agent Record з представленням Ellen."
+            }
+          ],
+          "links": [
+            {
+              "label": "Character Teaser",
+              "url": "https://www.youtube.com/watch?v=eURuH5-boxo"
+            },
+            {
+              "label": "Character Demo",
+              "url": "https://www.youtube.com/watch?v=iOW8XhUce38"
+            },
+            {
+              "label": "EP",
+              "url": "https://www.youtube.com/watch?v=cK1ABiGuiG0"
+            },
+            {
+              "label": "For Display Only",
+              "url": "https://www.youtube.com/watch?v=Z989fRiG-6Q"
+            },
+            {
+              "label": "HoYoLAB",
+              "url": "https://www.hoyolab.com/article/23041359"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,20 +12,8 @@ embeds/
 │   └── help.py
 └── wiki/
     └── characters/
-        ├── menu.py           # root tree registry of /characters
-        ├── routes.py         # stable keys, aliases, and breadcrumbs
-        ├── sections.py       # Section: a select tab with its pages
-        └── agents/
-            ├── __init__.py   # exports every agent's embed class
-            └── alice/        # one package per agent (aria/, banyue/, ...)
-                ├── __init__.py    # AliceEmbed: sections -> navigation contract
-                ├── common.py      # color, icons, author, footer
-                ├── basic_info.py  # one module per section
-                ├── combat.py
-                ├── skills.py
-                ├── mindscape.py
-                ├── progression.py
-                └── profile.py
+        ├── menu.py           # main page of /characters + tree from wiki data
+        └── routes.py         # AgentRoute, aliases, search (routes from wiki data)
 ```
 
 ## Placement rules
@@ -36,17 +24,13 @@ embeds/
   future `w_engines`.
 - `menu.py` — the root registry of one command's navigation tree.
 - `routes.py` — stable keys, aliases, and breadcrumbs for a direct jump.
-- `agents/<name>/` — the pages of one agent, one module per section. Each
-  module defines a `Section` (tab label, short summary, pages); the tab
-  description gets the real page count automatically. Structure and content
-  rules: [docs/agent-template.md](../docs/agent-template.md).
+- Agent and attribute content is not here: it is data in `wiki/content/`
+  (see [docs/agent-template.md](../docs/agent-template.md)); `wiki/builder.py`
+  turns it into embeds.
 - `views/` — generic behavior of select menus, `Back`, and pagination.
 
-A new agent gets its own package next to `alice/`. Its class is exported from
-`agents/__init__.py`, gets an `AgentRoute` in `routes.py` (listed in
-`AGENT_ROUTES`), an entry in `AGENT_EMBEDS` and in its attribute's list page in
-`characters/menu.py`. The loop at the end of `menu.py` attaches the agent's main
-page and sections to the tree and fails on a duplicate key.
+A new agent is a data file `wiki/content/agents/<key>.json`; no code here
+changes.
 
 ## Future split with Pydantic
 

@@ -1,0 +1,569 @@
+{
+  "key": "Roxy",
+  "name": "Роксі Іфріта Прайс",
+  "attribute": "wind",
+  "aliases": [
+    "Роксі",
+    "Роксі Прайс",
+    "Roxy",
+    "Roxy Pryce",
+    "Roxy Ifrita Pryce"
+  ],
+  "author_name": "Роксі Іфріта Прайс",
+  "author_icon_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/3f/Message_Roxy_Ifrita_Pryce_Icon.png/revision/latest?cb=20260930225749",
+  "thumbnail_url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/db/Agent_Roxy_Ifrita_Pryce_Icon.png/revision/latest?cb=20260911000009",
+  "wiki_url": "https://zenless-zone-zero.fandom.com/wiki/Roxy_Ifrita_Pryce",
+  "list_label": "Роксі Іфріта Прайс",
+  "list_summary": "Wind Stun агент Flint Workshop: смерч, Eyes of the Storm і бафф CRIT DMG загону.",
+  "placeholder": "Оберіть розділ про Роксі...",
+  "sections": [
+    {
+      "key": "RoxyBasicInfo",
+      "label": "Основна інформація",
+      "summary": "Огляд персонажа",
+      "pages": [
+        {
+          "name": "Огляд",
+          "description": "Roxy Ifrita Pryce — керуюча Flint Workshop, близька подруга та права рука Claret Flint, голови родини Flint. Вона асистентка, домоправителька й майстриня-ковалиня в одній особі, яка працює так багато, що про неї складають нічні легенди Vyrium.\n\nУ бою Roxy — Wind Stun агент з величезною труною-молотом. Вона витрачає Energy на керований смерч Whirlwind, перетворює її на Wind Energy і Eyes of the Storm, а їх детонація створює вітрові бурі з великим Daze. Крім того, вона підсилює CRIT DMG загону через Windswept і Contamination.",
+          "fields": [
+            {
+              "name": "Ранг:",
+              "value": "<:Icon_AgentRank_S:1530870923085742111>",
+              "inline": true
+            },
+            {
+              "name": "Атрибут:",
+              "value": "Вітер (Wind)",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація:",
+              "value": "Stun",
+              "inline": true
+            },
+            {
+              "name": "Фракція:",
+              "value": "Flint Workshop",
+              "inline": true
+            },
+            {
+              "name": "Тип атаки:",
+              "value": "Strike",
+              "inline": true
+            },
+            {
+              "name": "Бойова роль:",
+              "value": "Stun, бафер CRIT DMG",
+              "inline": true
+            },
+            {
+              "name": "Реліз:",
+              "value": "<t:1790769600:D> (версія 3.2)",
+              "inline": true
+            },
+            {
+              "name": "Отримання:",
+              "value": "Лімітований агент, Exclusive Channel «Cindernight Respite»",
+              "inline": true
+            },
+            {
+              "name": "Ексклюзивний W-Engine:",
+              "value": "[Crimson Moon Casket](https://zenless-zone-zero.fandom.com/wiki/Crimson_Moon_Casket)",
+              "inline": true
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/c8/Mindscape_Roxy_Ifrita_Pryce_Full.png/revision/latest/scale-to-width-down/1280?cb=20260930225521"
+        },
+        {
+          "name": "Характеристики",
+          "description": "*Рівень 60, Core Skill F, без W-Engine і Drive Discs.*",
+          "fields": [
+            {
+              "name": "⠀",
+              "value": "- HP: 8 418\n- ATK: 741\n- DEF: 641\n- CRIT Rate: 19.4%\n- CRIT DMG: 50%",
+              "inline": true
+            },
+            {
+              "name": "⠀",
+              "value": "- Anomaly Mastery: 110\n- Anomaly Proficiency: 63\n- PEN Ratio: 0%\n- Energy Regen: 1.2",
+              "inline": true
+            },
+            {
+              "name": "Технічна примітка",
+              "value": "Core Skill F сумарно дає **+75 Base ATK** і **+14.4% CRIT Rate** (тричі по +25 ATK і +4.8% CRIT Rate). Без нього на 60 рівні: ATK 666 і CRIT Rate 5%.\n*Тому одні бази показують 666 ATK, а інші — 741: перша рахує чистий рівень, друга враховує Core Skill.*"
+            },
+            {
+              "name": "Energy Regen → ATK та Impact",
+              "value": "Core Passive перетворює початковий Energy Regen понад 1.2 на ATK та Impact: кожні 0.01 дають +5 ATK (до +960) і +0.4 Impact (до +76.8). Тому реальні ATK та Impact Roxy залежать від спорядження з Energy Regen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RoxyCombatMechanics",
+      "label": "Бойові механіки",
+      "summary": "Особливості бою",
+      "pages": [
+        {
+          "name": "Стиль гри",
+          "description": "Roxy — Wind Stun агент: вона оглушує ворогів смерчем і вітровими бурями, а потім підсилює загін, поки ворог під Stun.",
+          "fields": [
+            {
+              "name": "Головний ресурс",
+              "value": "**Energy** → **Wind Energy** (до 3): кожні 25 витраченої Energy дають 1 Wind Energy. Wind Energy перетворюється на **Eyes of the Storm** — вітрові «міни», детонація яких створює бурі."
+            },
+            {
+              "name": "Джерела Daze і шкоди",
+              "value": "- смерч у стані Whirlwind (EX Special Attack);\n- Miniature та Giant Windstorm після детонації Eyes of the Storm;\n- Assist Follow-Up, Chain Attack і Ultimate."
+            },
+            {
+              "name": "Простий бойовий цикл",
+              "value": "1. Накопичити Energy; на початку бою Additional Ability дає +40 Energy.\n2. EX Special Attack: Don't Catch a Chill — затиснути EX, увійти в Whirlwind і вести смерч по ворогах.\n3. Після Whirlwind автоматично спрацьовує Kindly Rest in Peace: уся Wind Energy стає Eyes of the Storm.\n4. Коли Eyes of the Storm і Wind Energy разом ≥ 3, Roxy сама кидає молот (Forgive Me for Not Seeing You Off) і детонує їх: 3 одночасно — Giant Windstorm.\n5. Ultimate за повного Decibel Rating дає ще 1 Wind Energy.\n6. Після Stun — Chain Attack і перемикання на основного DPS."
+            },
+            {
+              "name": "Примітка",
+              "value": "*Energy Regen для Roxy — головний стат: він живить цикл і через Core Passive додає ATK та Impact.*"
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a3/Agent_Mechanics_Intro_Roxy_1.png/revision/latest/scale-to-width-down/800?cb=20260927041745"
+        },
+        {
+          "name": "Wind Energy та Eye of the Storm",
+          "description": "Як Energy перетворюється на вітрові бурі.",
+          "fields": [
+            {
+              "name": "Wind Energy",
+              "value": "Максимум **3**. +1 за кожні 25 витраченої Energy (зокрема в стані Whirlwind, який витрачає 30 Energy за секунду) і +1 після Ultimate: Requiem for the Night-Burial."
+            },
+            {
+              "name": "Eye of the Storm",
+              "value": "EX Special Attack: Kindly Rest in Peace витрачає всю Wind Energy: за кожну одиницю — додатковий вибух (52.5% на Lv.12) і 1 Eye of the Storm на місці Roxy.\n- одночасно до **9**; зайвий детонує найстаріший;\n- сам детонує через 30 с;\n- будь-яка детонація — вибух по області (104.9% на Lv.12)."
+            },
+            {
+              "name": "Детонація молотом",
+              "value": "Special Attack: Forgive Me for Not Seeing You Off спрацьовує сам, коли Eyes of the Storm на полі та Wind Energy разом ≥ 3. Молот детонує до 3 Eyes of the Storm одночасно:\n- менше 3 — Miniature Windstorm з кожного (104.9% DMG і 27.6% Daze за секунду, Lv.12);\n- рівно 3 — один Giant Windstorm (417.4% DMG і 106.9% Daze за секунду, Lv.12)."
+            },
+            {
+              "name": "Практичний вплив",
+              "value": "Найкраще збирати 3 Eyes of the Storm і детонувати їх разом: один Giant Windstorm сильніший за три Miniature (417.4% проти 3 × 104.9% DMG і 106.9% проти 3 × 27.6% Daze за секунду)."
+            }
+          ],
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/f0/Agent_Mechanics_Intro_Roxy_2.png/revision/latest/scale-to-width-down/800?cb=20260927041743"
+        },
+        {
+          "name": "Windswept, Contamination і баффи загону",
+          "description": "Wind Anomaly та підсилення, які Roxy дає загону.",
+          "fields": [
+            {
+              "name": "Windswept і Contamination",
+              "value": "Накопичення Wind Anomaly накладає **Windswept**: перериває дії ворога, завдає великої Wind DMG і підсилює пряму Wind DMG по ньому. Перша шкода іншого атрибута під Windswept викликає **Contamination** цього атрибута — тоді підсилюється і він. Додаткова Anomaly на ворогові з Windswept замість Disorder викликає **Vortex**."
+            },
+            {
+              "name": "Cleanse і бафф CRIT DMG",
+              "value": "Влучання Forgive Me for Not Seeing You Off по ворогу з Windswept викликає **Cleanse** — Contamination повертається до початкового стану. Коли хтось у загоні викликає Contamination або Cleanse, увесь загін на 50 с отримує бафф для Wind DMG і DMG атрибута Contamination:\n- не-Armorer: +0.4% CRIT DMG за кожен 1% CRIT Rate Roxy (до +40% на Core Skill F);\n- Armorer: +0.2% Laceration DMG за 1% CRIT Rate (до +20%)."
+            },
+            {
+              "name": "Additional Ability: Porcelloy Heart",
+              "value": "**Умова:** у загоні є ще Attack, Rupture або Armorer агент.\n- Stun DMG Multiplier ворога +30%, Stun триває на 2 с довше;\n- під Windswept пряма Wind DMG і DMG атрибута Contamination +8%;\n- Windswept від загону триває на 20 с довше."
+            },
+            {
+              "name": "Практичний вплив",
+              "value": "Roxy найкраще працює з DPS, що б'є не лише Wind: Contamination їхнього атрибута одразу вмикає бафф CRIT DMG. Для нього їй потрібен високий CRIT Rate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RoxySkills",
+      "label": "Навички",
+      "summary": "Набір навичок",
+      "pages": [
+        {
+          "name": "Basic Attack",
+          "description": "Удари труною-молотом; усі атаки Roxy завдають Wind DMG.",
+          "fields": [
+            {
+              "name": "Basic Attack: Do Stay a While",
+              "value": "До 4 ударів уперед, Wind DMG.\n**Lv.12 DMG:** 105.2% / 216.8% / 345.1% / 385%.\n**Lv.12 Daze:** 89% / 153.8% / 216.9% / 258.8%."
+            }
+          ]
+        },
+        {
+          "name": "Dodge",
+          "description": "Ухилення та атаки після нього.",
+          "fields": [
+            {
+              "name": "Dodge: Excuse Me",
+              "value": "Швидке ухилення вбік."
+            },
+            {
+              "name": "Dash Attack: Forgive My Rudeness",
+              "value": "Basic Attack під час ухилення: удар уперед, Wind DMG.\n**Lv.12:** 71.9% DMG, 45.5% Daze."
+            },
+            {
+              "name": "Dodge Counter: Returned Courtesy",
+              "value": "Basic Attack після Perfect Dodge: удар по ворогах попереду, Wind DMG, невразливість.\n**Lv.12:** 784.7% DMG, 421.3% Daze."
+            }
+          ]
+        },
+        {
+          "name": "Assist",
+          "description": "Roxy має Defensive Assist і може лишитися на полі після нього.",
+          "fields": [
+            {
+              "name": "Quick Assist: At Your Service",
+              "value": "Assist, коли активного персонажа підкинуто: удар по ворогах попереду, Wind DMG, невразливість.\n**Lv.12:** 202% DMG, 128.2% Daze."
+            },
+            {
+              "name": "Defensive Assist: Allow Me to Assist",
+              "value": "Assist перед ударом ворога: парирує атаку й завдає великого Daze; під щільними атаками витрачає менше Assist Points. Невразливість.\n**Lv.12 Daze:** Light — 407.7%, Heavy — 514.4%, Chain — 250.4%."
+            },
+            {
+              "name": "Assist: More Overtime?",
+              "value": "Ще раз Assist після Defensive Assist: Roxy лишається на полі й б'є ворогів попереду, Wind DMG; рахується як Basic Attack. Невразливість.\n**Lv.12:** 78.6% DMG, 99% Daze."
+            },
+            {
+              "name": "Assist Follow-Up: Midnight Code",
+              "value": "Basic Attack після Defensive Assist: удар по ворогах попереду, Wind DMG, невразливість.\n**Lv.12:** 1223.2% DMG, 688.6% Daze."
+            }
+          ]
+        },
+        {
+          "name": "Special Attack",
+          "description": "Звичайний Special Attack, EX-атака зі смерчем і автоматичні атаки за Wind Energy.",
+          "fields": [
+            {
+              "name": "Special Attack: Much Obliged",
+              "value": "Удар уперед, Wind DMG.\n**Lv.12:** 102.6% DMG, 97.6% Daze."
+            },
+            {
+              "name": "EX Special Attack: Don't Catch a Chill",
+              "value": "Ковзання вперед, Wind DMG. Затисніть EX під час ковзання — стан **Whirlwind**: смерч, яким керують стіком, б'є ворогів на шляху й постійно витрачає Energy. Кінчається, коли Energy вичерпано або EX відпущено без руху стіка; далі автоматично Kindly Rest in Peace. Невразливість.\n**Energy:** 25; у Whirlwind — 30 за секунду.\n**Lv.12:** ковзання 28% DMG; Whirlwind 2608.6% DMG, 695.1% Daze."
+            },
+            {
+              "name": "EX Special Attack: Kindly Rest in Peace",
+              "value": "Після Don't Catch a Chill: витрачає всю Wind Energy на постріл вітровою гарматою, Wind DMG. За кожну Wind Energy — додатковий вибух і 1 Eye of the Storm. Невразливість.\n**Lv.12:** 63.8% DMG, 41.3% Daze; вибух — 52.5%."
+            },
+            {
+              "name": "Special Attack: Forgive Me for Not Seeing You Off",
+              "value": "Після Kindly Rest in Peace спрацьовує сам, коли Eyes of the Storm і Wind Energy разом ≥ 3: кидок молота, Wind DMG, детонує до 3 Eyes of the Storm (Miniature або Giant Windstorm). Невразливість.\n**Lv.12:** 500.8% DMG, 106.9% Daze.\n*Докладніше — у «Бойових механіках».*"
+            }
+          ]
+        },
+        {
+          "name": "Chain Attack / Ultimate",
+          "description": "Найсильніші атаки Roxy.",
+          "fields": [
+            {
+              "name": "Chain Attack: Gale-Burial Great Hammer",
+              "value": "Потужний удар по ворогах попереду, велика Wind DMG, невразливість.\n**Lv.12:** 1805.3% DMG, 487.3% Daze."
+            },
+            {
+              "name": "Ultimate: Requiem for the Night-Burial",
+              "value": "За максимального Decibel Rating: потужний удар по великій області попереду, велика Wind DMG, невразливість.\n**Особливість:** після завершення дає 1 Wind Energy.\n**Lv.12:** 4263.3% DMG, 1582.3% Daze."
+            }
+          ]
+        },
+        {
+          "name": "Core Skill",
+          "fields": [
+            {
+              "name": "Core Passive: Warm Night's Embrace",
+              "value": "- +1 Wind Energy за кожні 25 витраченої Energy (максимум 3);\n- початковий Energy Regen понад 1.2: кожні 0.01 дають +5 ATK (до +960) і +0.4 Impact (до +76.8);\n- Forgive Me for Not Seeing You Off по ворогу з Windswept викликає Cleanse;\n- Contamination або Cleanse від будь-кого в загоні: на 50 с загін отримує +0.4% CRIT DMG за кожен 1% CRIT Rate Roxy (до +40%), Armorer — +0.2% Laceration DMG (до +20%), для Wind DMG і DMG відповідного атрибута;\n- повторний Windswept на ворогові теж дає цей бафф.\n*Максимуми вказано для Core Skill F.*"
+            },
+            {
+              "name": "Additional Ability: Porcelloy Heart",
+              "value": "**Умова:** у загоні є ще Attack, Rupture або Armorer агент.\n- DMG Roxy +8% і ще +1.2% за кожен рівень персонажа (до +80%);\n- влучання загону: Stun DMG Multiplier ворога +30%, Stun на 2 с довше;\n- під Windswept пряма Wind DMG і DMG атрибута Contamination +8%;\n- +40 Energy на вході в бій (в Investigation Zone — раз на 180 с);\n- Windswept загону триває на 20 с довше;\n- EX Special Attack: Anomaly Buildup Rate Roxy +30% на 50 с."
+            },
+            {
+              "name": "Бонуси Core Skill F",
+              "value": "+75 Base ATK і +14.4% CRIT Rate (тричі по +25 ATK і +4.8% CRIT Rate)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RoxyMindscapeCinema",
+      "label": "Mindscape Cinema",
+      "summary": "Рівні Mindscape",
+      "pages": [
+        {
+          "name": "M1–M2",
+          "description": "Кожен рівень Mindscape потребує 1 Agent Focus: Roxy.",
+          "fields": [
+            {
+              "name": "M1 — Versatile Attendant",
+              "value": "Влучання EX Special Attack: Kindly Rest in Peace знижує All-Attribute RES ворога на 15% на 50 с (повтор оновлює тривалість). CRIT DMG Roxy +40%.\n**Практичний вплив:** постійне зниження RES для всього загону, хоч би якого атрибута був DPS."
+            },
+            {
+              "name": "M2 — Clocking Out Myth",
+              "value": "EX Special Attack: Don't Catch a Chill завдає на 5% більше Daze. Кожна детонація Eye of the Storm дає 1 стак Windflow (до 3). Якщо Roxy перемикається з поля в стані Whirlwind, вона витрачає всі стаки: кожен утримує Whirlwind ще 0.2 с без витрати Energy (до 0.6 с). Влучання Don't Catch a Chill підвищує Stun DMG Multiplier ворога на 30% до кінця його Stun.\n**Практичний вплив:** більше шкоди по оглушеному ворогу для всього загону."
+            }
+          ]
+        },
+        {
+          "name": "M3–M4",
+          "fields": [
+            {
+              "name": "M3 — Tales of Insomnia",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M4 — R.I.P.",
+              "value": "Успішне парирування Defensive Assist дає 1 Energy, влучання Dodge Counter: Returned Courtesy — 2 Energy (кожне раз за навичку). Ultimate: Requiem for the Night-Burial завдає на 20% більше DMG і на 10% більше Daze.\n**Практичний вплив:** трохи швидший цикл Energy і сильніший Ultimate."
+            }
+          ]
+        },
+        {
+          "name": "M5–M6",
+          "fields": [
+            {
+              "name": "M5 — Second Heartbeat",
+              "value": "Підвищує рівень Basic Attack, Dodge, Assist, Special Attack та Chain Attack на 2."
+            },
+            {
+              "name": "M6 — Eternity and the Clockwork Doll",
+              "value": "Атаки Roxy ігнорують 15% Wind RES. Коли Special Attack: Forgive Me for Not Seeing You Off створює Giant Windstorm, основна ціль отримує **Afterecho**: кожні 3 с на ній виникає ще один Giant Windstorm, разом 2 додаткові (повтор додає ще й оновлює тривалість). Шкода Giant Windstorm зростає до 250% від початкової, Daze — на 20%.\n**Практичний вплив:** кожна детонація трьох Eyes of the Storm дає три посилені Giant Windstorm замість одного."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RoxyProgression",
+      "label": "Прокачування",
+      "summary": "Матеріали й розвиток",
+      "pages": [
+        {
+          "name": "Рівень агента",
+          "description": "Рівні 1 → 60 потребують **900 000 EXP**. Між рівнями 10, 20, 30, 40 і 50 потрібна Promotion (наступна сторінка).",
+          "fields": [
+            {
+              "name": "Матеріали",
+              "value": "Senior Investigator Log ×300 (по 3 000 EXP)"
+            },
+            {
+              "name": "За діапазонами",
+              "value": "1 → 10: ×2\n10 → 20: ×8\n20 → 30: ×20\n30 → 40: ×45\n40 → 50: ×75\n50 → 60: ×150"
+            }
+          ]
+        },
+        {
+          "name": "Promotion",
+          "description": "Матеріали для підвищення рівневого ліміту (Stun Certification Seals).",
+          "fields": [
+            {
+              "name": "Lv.10",
+              "value": "Basic Stun Certification Seal ×4\nDenny ×24 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.20",
+              "value": "Advanced Stun Certification Seal ×12\nDenny ×56 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.30",
+              "value": "Advanced Stun Certification Seal ×20\nDenny ×120 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.40",
+              "value": "Buster Certification Seal ×10\nDenny ×200 000",
+              "inline": true
+            },
+            {
+              "name": "Lv.50",
+              "value": "Buster Certification Seal ×20\nDenny ×400 000",
+              "inline": true
+            },
+            {
+              "name": "Разом",
+              "value": "Basic Stun Certification Seal ×4\nAdvanced Stun Certification Seal ×32\nBuster Certification Seal ×30\nDenny ×800 000",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Навички та Core Skill",
+          "description": "П'ять основних навичок: Basic Attack, Dodge, Assist, Special Attack, Chain Attack.",
+          "fields": [
+            {
+              "name": "Одна навичка 1 → 12",
+              "value": "Basic Windbite Chip ×5\nAdvanced Windbite Chip ×15\nSpecialized Windbite Chip ×50\nHamster Cage Pass ×1\nDenny ×500 000",
+              "inline": true
+            },
+            {
+              "name": "Усі 5 навичок",
+              "value": "Basic Windbite Chip ×25\nAdvanced Windbite Chip ×75\nSpecialized Windbite Chip ×250\nHamster Cage Pass ×5\nDenny ×2 500 000",
+              "inline": true
+            },
+            {
+              "name": "Core Skill до F",
+              "value": "Higher Dimensional Data: Imitation Core ×60\nCounterfeit Nucleus ×9\nDenny ×405 000"
+            },
+            {
+              "name": "Core Skill за рівнями",
+              "value": "A (Lv.15): Denny ×5 000\nB (Lv.25): Imitation Core ×2 · Denny ×12 000\nC (Lv.35): Imitation Core ×4 · Denny ×28 000\nD (Lv.45): Imitation Core ×9 · Counterfeit Nucleus ×2 · Denny ×60 000\nE (Lv.55): Imitation Core ×15 · Counterfeit Nucleus ×3 · Denny ×100 000\nF (Lv.60): Imitation Core ×30 · Counterfeit Nucleus ×4 · Denny ×200 000"
+            }
+          ]
+        },
+        {
+          "name": "Загальна вартість",
+          "description": "Усе для рівня 60, усіх навичок 12 і Core Skill F (без W-Engine і Drive Discs).",
+          "fields": [
+            {
+              "name": "EXP",
+              "value": "Senior Investigator Log ×300",
+              "inline": true
+            },
+            {
+              "name": "Promotion",
+              "value": "Basic Stun Certification Seal ×4\nAdvanced Stun Certification Seal ×32\nBuster Certification Seal ×30",
+              "inline": true
+            },
+            {
+              "name": "Навички",
+              "value": "Basic Windbite Chip ×25\nAdvanced Windbite Chip ×75\nSpecialized Windbite Chip ×250\nHamster Cage Pass ×5",
+              "inline": true
+            },
+            {
+              "name": "Core Skill",
+              "value": "Higher Dimensional Data: Imitation Core ×60\nCounterfeit Nucleus ×9",
+              "inline": true
+            },
+            {
+              "name": "Denny",
+              "value": "×3 705 000 (Promotion 800 000 + навички 2 500 000 + Core Skill 405 000)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RoxyProfile",
+      "label": "Профіль",
+      "summary": "Історія та дані",
+      "pages": [
+        {
+          "name": "Біографія",
+          "description": "Roxy Ifrita Pryce — керуюча Flint Workshop на острові Vyrium і друга людина в майстерні після Claret Flint, голови родини Flint. Вона походить з бічної гілки родини: старші ще змалку відправили її до Claret, щоб здобути прихильність майбутньої голови. Та Roxy давно перестала бути чиїмсь інструментом — Claret єдина ніколи не бачила в ній «інструмент».\n\nRoxy — асистентка, домоправителька й та, хто розгрібає наслідки сміливих задумів Claret. Вона працює так довго, що її блідість і червоні очі породили міську легенду про нічну постать на вулицях Vyrium. Сама себе вважає просто працьовитою людиною поруч зі справжніми геніями, хоча як майстриня Porcelloy має власну славу.\n\nКолись Roxy пережила важку аварію, і тепер її серце — протез із Porcelloy. Вона завжди спокійна й ефективна: за її словами, «міледі створює достатньо проблем», щоб навчитися не панікувати.",
+          "image": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e8/Agent_Roxy_Ifrita_Pryce_Portrait.png/revision/latest/scale-to-width-down/800?cb=20260910144945"
+        },
+        {
+          "name": "Особисті дані",
+          "fields": [
+            {
+              "name": "Повне ім'я",
+              "value": "Roxy Ifrita Pryce",
+              "inline": true
+            },
+            {
+              "name": "Стать",
+              "value": "Жіноча",
+              "inline": true
+            },
+            {
+              "name": "Зріст",
+              "value": "144 см",
+              "inline": true
+            },
+            {
+              "name": "День народження",
+              "value": "29 грудня",
+              "inline": true
+            },
+            {
+              "name": "Фракція",
+              "value": "Flint Workshop (Roscaelifer)",
+              "inline": true
+            },
+            {
+              "name": "Посада",
+              "value": "Керуюча Flint Workshop, асистентка Claret Flint",
+              "inline": true
+            },
+            {
+              "name": "Родина",
+              "value": "Бічна гілка родини Flint",
+              "inline": true
+            },
+            {
+              "name": "Спеціалізація",
+              "value": "Ковальство, Porcelloy",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "name": "Озвучення та костюми",
+          "fields": [
+            {
+              "name": "Китайська",
+              "value": "Liu Yilei (刘一蕾)",
+              "inline": true
+            },
+            {
+              "name": "Англійська",
+              "value": "Bryn Apprill",
+              "inline": true
+            },
+            {
+              "name": "Японська",
+              "value": "Chinatsu Akasaki (赤﨑千夏)",
+              "inline": true
+            },
+            {
+              "name": "Корейська",
+              "value": "Lee Bo-yong (이보용)",
+              "inline": true
+            },
+            {
+              "name": "Костюми",
+              "value": "**Midnight Craft** — стандартний."
+            }
+          ]
+        },
+        {
+          "name": "Медіа",
+          "description": "Офіційні відео й матеріали про Roxy — кнопки під повідомленням.",
+          "fields": [
+            {
+              "name": "Відео Zenless Zone Zero",
+              "value": "**Agent Record** — коротке представлення агента.\n**Character Teaser** «Clockwork Knight» — сюжетний ролик.\n**Character Demo** «A Mysterious Coffin Bearer» — демонстрація бою.\n**For Display Only** — короткий ролик з Roxy."
+            },
+            {
+              "name": "HoYoLAB",
+              "value": "Офіційний пост Agent Record з представленням Roxy."
+            }
+          ],
+          "links": [
+            {
+              "label": "Agent Record",
+              "url": "https://www.youtube.com/watch?v=md_60gES_EE"
+            },
+            {
+              "label": "Character Teaser",
+              "url": "https://www.youtube.com/watch?v=s-y-Vc1dVkU"
+            },
+            {
+              "label": "Character Demo",
+              "url": "https://www.youtube.com/watch?v=w088eYNQW4w"
+            },
+            {
+              "label": "For Display Only",
+              "url": "https://www.youtube.com/watch?v=cLZKnu-zjhc"
+            },
+            {
+              "label": "HoYoLAB",
+              "url": "https://www.hoyolab.com/article/46175449"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

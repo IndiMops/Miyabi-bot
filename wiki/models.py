@@ -154,6 +154,8 @@ class Agent(_Model):
     list_label: Annotated[str, PydanticField(min_length=1, max_length=SELECT_OPTION_LABEL_LIMIT)]
     list_summary: Annotated[str, PydanticField(min_length=1, max_length=FIELD_VALUE_LIMIT)]
     list_emoji: str | None = None
+    # Field name on the attribute page when it differs from `list_label`.
+    list_title: Annotated[str, PydanticField(min_length=1, max_length=FIELD_NAME_LIMIT - 64)] | None = None
     placeholder: Annotated[str, PydanticField(min_length=1, max_length=150)]
 
     sections: Annotated[list[Section], PydanticField(min_length=1, max_length=24)]
@@ -167,4 +169,29 @@ class Agent(_Model):
             raise ValueError(f"Agent {self.key}: duplicate section keys {duplicates}")
         if self.key in keys:
             raise ValueError(f"Agent {self.key}: a section key equals the agent key")
+        return self
+
+
+class Attribute(_Model):
+    """An attribute branch of /characters: a list page of its agents."""
+
+    key: Key  # e.g. "ether"; agents refer to it, config.json holds its color
+    label: Annotated[str, PydanticField(min_length=1, max_length=SELECT_OPTION_LABEL_LIMIT)]
+    emoji: str | None = None
+    description: Annotated[str, PydanticField(min_length=1, max_length=EMBED_DESCRIPTION_LIMIT)]
+    list_heading: Annotated[str, PydanticField(min_length=1, max_length=FIELD_NAME_LIMIT)]
+    placeholder: Annotated[str, PydanticField(min_length=1, max_length=150)]
+    shortcut_label: Annotated[str, PydanticField(min_length=1, max_length=BUTTON_LABEL_LIMIT)]
+    thumbnail_url: HttpsUrl | None = None
+    image_url: HttpsUrl | None = None
+
+    @property
+    def node_key(self) -> str:
+        """Navigation key of the attribute page, e.g. "EtherCharacters"."""
+        return f"{self.key[0].upper()}{self.key[1:]}Characters"
+
+    @model_validator(mode="after")
+    def _check(self) -> "Attribute":
+        _check_image(self.thumbnail_url)
+        _check_image(self.image_url)
         return self
