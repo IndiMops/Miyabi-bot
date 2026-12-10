@@ -76,8 +76,32 @@ services:
     # ports:
     #   - "127.0.0.1:8787:8787"
 
+  # The wiki admin panel (plan block D). Opt-in: it needs the Discord OAuth2
+  # and session secrets in .env, see docs/admin.md. Start it with
+  # `docker compose --profile admin up -d admin`.
+  admin:
+    <<: *app
+    profiles: ["admin"]
+    command: ["python", "-m", "admin", "serve", "--host", "0.0.0.0", "--port", "8080"]
+    environment:
+      # The admin panel always uses the database on the shared wiki-data volume.
+      WIKI_DATABASE: /app/data/wiki/wiki.sqlite3
+    volumes:
+      - admin-logs:/app/logs
+      - wiki-data:/app/data/wiki
+    # Only the host can reach it; Cloudflare Tunnel publishes it (docs/admin.md).
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
 volumes:
   bot-logs:
   wiki-data:
   status-logs:
   status-data:
+  admin-logs:

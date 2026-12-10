@@ -10,6 +10,7 @@
 !utils/
 !views/
 !wiki/
+!admin/
 !status_service/
 
 # Never ship bytecode caches from a local checkout.
