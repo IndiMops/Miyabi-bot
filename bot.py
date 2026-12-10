@@ -1,3 +1,4 @@
+import datetime
 import os
 from pathlib import Path
 
@@ -7,7 +8,7 @@ from discord.ext import commands, tasks
 from utils.commands import set_commands
 from utils.config import Config
 from utils.logger import logger
-from utils.misc import get_version
+from utils.misc import get_release_version
 
 
 def is_disabled_extension(module: str, disabled_folders: list[str]) -> bool:
@@ -17,7 +18,11 @@ def is_disabled_extension(module: str, disabled_folders: list[str]) -> bool:
 
 
 class MiyabiBot(commands.Bot):
+    # Set in setup_hook; /info shows the uptime from it.
+    started_at: datetime.datetime | None = None
+
     async def setup_hook(self) -> None:
+        self.started_at = discord.utils.utcnow()
         await load_extensions(self)
         await register_commands(self)
 
@@ -51,7 +56,7 @@ async def on_ready() -> None:
 @tasks.loop(seconds=30)
 async def change_status():
     statuses = (
-        discord.Game(name=f"/help | {get_version(Config.PUBLIC.bot.version)}"),
+        discord.Game(name=f"/help | v{get_release_version(Config.PUBLIC.bot.version)}"),
         discord.Activity(
             type=discord.ActivityType.watching,
             name=f"{len(bot.guilds)} servers",

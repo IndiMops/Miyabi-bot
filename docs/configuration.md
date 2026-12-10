@@ -17,7 +17,7 @@ any change.
 | `DISCORD_BOT_TOKEN` | yes | none | Secret Discord Bot token. Without it `Config.require_token()` aborts startup with an error. |
 | `DEBUG` | no | `False` | Console log level and control over loading disabled cog folders. |
 | `SYNC_COMMANDS` | no | `True` | Sync slash commands with Discord on startup. With `False` the bot only fetches the existing registrations to learn command IDs; new or changed commands do not appear until a start with `True`. |
-| `BOT_VERSION` | no | empty | Version shown in the presence status. Set by the Docker image build; locally the Git revision (`dev-<hash>`) or `bot.version` is used. See [Docker → Version](docker.md#version). |
+| `BOT_VERSION` | no | empty | Build version `<version>+<commit>`, set by the Docker image build. The presence status shows only the part before `+`; without it, `bot.version`. See [Docker → Version](docker.md#version). |
 | `STATUS_HEARTBEAT_URL`, `STATUS_HEARTBEAT_SECRET`, and other `STATUS_*` | no | disabled | Heartbeat to the status service. See [Status monitoring](status-monitoring.md). |
 
 A template without secrets is [`.env.example`](../.env.example).
@@ -42,7 +42,7 @@ With `DEBUG=True` this list is ignored, so dev modules are loaded too.
 |---|---|---|
 | `name` | string | Name in `/info`. |
 | `prefix` | string | Passed to `commands.Bot`. There are no prefix commands right now, so the field is effectively unused. |
-| `version` | string | Fallback version for the presence status if the Git hash cannot be obtained; also shown in `/info`. |
+| `version` | string | Canonical release version; shown in `/info` and in the presence status when `BOT_VERSION` is not set. |
 | `last_update` | Unix timestamp in seconds | Relative update time in `/info`. |
 | `nav_menu_timeout` | number, seconds | Timeout of select menus and pagination (`TimeoutView`), counted from the last click. After it the components are disabled. Keep it below 900 (15 minutes): that is how long Discord keeps the interaction token used to disable them. |
 | `color.default` | `#RRGGBB` | Main embed color. |
@@ -55,7 +55,9 @@ With `DEBUG=True` this list is ignored, so dev modules are loaded too.
 | `assets.fallback_avatar` | local path | Reserved, but the current code does not apply a fallback. |
 | `assets.fallback_banner` | local path | Reserved, but the current code does not apply a fallback. |
 | `urls.support_server` | URL | Support server link in `/info`. |
-| `urls.github` | URL | Repository link in `/info`. |
+| `urls.github` | URL | Repository: the `/info` link, release links, and the source of `/changelog`. |
+| `urls.website`, `urls.docs`, `urls.status_page`, `urls.topgg`, `urls.developer_website` | URL | Targets of the `/info` buttons for the bot's services (placeholders until they exist). |
+| `info_links` | list | `/info` buttons: `label`, `url_key` (a key of `urls`), `emoji`, `available`. With `available: false` the button is disabled and marked «скоро»; set it to `true` once the service is live. At most 25 buttons. |
 | `disabled_cogs_folder` | list of strings | Names of folders inside `cogs/` that are skipped with `DEBUG=False`. |
 
 ### `dev`

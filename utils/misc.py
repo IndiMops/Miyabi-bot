@@ -92,3 +92,17 @@ def get_version(default_version: str) -> str:
     if revision:
         return f"dev-{revision}"
     return default_version
+
+
+def get_release_version(default_version: str) -> str:
+    """
+    Return the plain release version for public places such as the bot status.
+
+    A Docker build reports `BOT_VERSION` as `<version>+<commit>` (see ci.yml);
+    the build part after `+` is dropped. Without a build version this is
+    `default_version` (`config.json → bot.version`), never a Git hash.
+    """
+    build_version = os.getenv("BOT_VERSION", "").strip()
+    if build_version:
+        return build_version.split("+", 1)[0]
+    return default_version

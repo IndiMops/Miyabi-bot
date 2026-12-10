@@ -1,5 +1,5 @@
 import math
-from typing import Any, Dict, List, Optional, Type
+from typing import Any
 
 import discord
 from discord.ui import Select, View
@@ -18,9 +18,9 @@ NAV_BUTTON_ROW = 3
 
 
 def _get_visible_children(
-    history: List[str],
-    embed_cls: Type[Any],
-) -> tuple[List[Any], bool, str]:
+    history: list[str],
+    embed_cls: type[Any],
+) -> tuple[list[Any], bool, str]:
     """Keep a parent's tabs visible while browsing their paginated sections."""
     current = history[-1]
     children = embed_cls.get_children(current)
@@ -40,7 +40,7 @@ def _get_visible_children(
 
 
 def _get_level_placeholder(
-    embed_cls: Type[Any],
+    embed_cls: type[Any],
     key: str,
     fallback: str,
 ) -> str:
@@ -51,7 +51,7 @@ def _get_level_placeholder(
     return get_placeholder(key, fallback)
 
 
-def _get_shortcuts(embed_cls: Type[Any], history: List[str]) -> List[Dict[str, Any]]:
+def _get_shortcuts(embed_cls: type[Any], history: list[str]) -> list[dict[str, Any]]:
     """Optional extra jumps of a level, shown as options after `Back`:
     `get_shortcuts(history)` returns dicts with `label`, `history` (the target
     path) and an optional `emoji`."""
@@ -61,21 +61,21 @@ def _get_shortcuts(embed_cls: Type[Any], history: List[str]) -> List[Dict[str, A
     return list(get_shortcuts(history))
 
 
-def _controls_as_buttons(embed_cls: Type[Any]) -> bool:
+def _controls_as_buttons(embed_cls: type[Any]) -> bool:
     """By default Back and shortcuts are select options. A menu class can set
     `NAV_CONTROLS_AS_BUTTONS = True` to show them as buttons instead (only
     levels built through `build_navigation_level`)."""
     return bool(getattr(embed_cls, "NAV_CONTROLS_AS_BUTTONS", False))
 
 
-def _back_history(history: List[str], shows_sibling_tabs: bool) -> List[str]:
+def _back_history(history: list[str], shows_sibling_tabs: bool) -> list[str]:
     """Where Back leads. A sibling tab is a peer of its parent's own page (an
     agent's sections all belong to the agent), so Back leaves the parent too
     instead of returning to its first tab."""
     return history[:-2] if shows_sibling_tabs else history[:-1]
 
 
-def _options_page_size(history: List[str], embed_cls: Type[Any]) -> int:
+def _options_page_size(history: list[str], embed_cls: type[Any]) -> int:
     """Child options per select page after reserving Back and shortcuts."""
     if _controls_as_buttons(embed_cls):
         return MAX_SELECT_OPTIONS
@@ -86,19 +86,18 @@ def _options_page_size(history: List[str], embed_cls: Type[Any]) -> int:
 class NavSelect(Select):
     def __init__(
         self,
-        history: List[str],
-        embed_cls: Type[Any],
+        history: list[str],
+        embed_cls: type[Any],
         placeholder: str = "Select an option...",
         *,
         option_page: int = 0,
-        page_state: Optional[Dict[str, int]] = None,
+        page_state: dict[str, int] | None = None,
     ):
         self.history = history.copy()
         self.embed_cls = embed_cls
         self._placeholder = placeholder
         self.page_state = page_state if page_state is not None else {}
 
-        current = self.history[-1]
         children, self._shows_sibling_tabs, menu_key = _get_visible_children(
             self.history,
             embed_cls,
@@ -132,7 +131,7 @@ class NavSelect(Select):
             else:
                 options.append(discord.SelectOption(label=child, value=child))
 
-        self._shortcuts: Dict[str, List[str]] = {}
+        self._shortcuts: dict[str, list[str]] = {}
         controls_in_select = not _controls_as_buttons(embed_cls)
         if controls_in_select and len(self.history) > 1:
             options.append(discord.SelectOption(
@@ -191,12 +190,12 @@ class NavJumpButton(discord.ui.Button):
     def __init__(
         self,
         label: str,
-        target_history: List[str],
-        embed_cls: Type[Any],
+        target_history: list[str],
+        embed_cls: type[Any],
         placeholder: str,
-        page_state: Dict[str, int],
+        page_state: dict[str, int],
         *,
-        emoji: Optional[str] = None,
+        emoji: str | None = None,
     ):
         super().__init__(
             label=label,
@@ -224,10 +223,10 @@ class NavJumpButton(discord.ui.Button):
 
 def _add_nav_buttons(
     view: View,
-    history: List[str],
-    embed_cls: Type[Any],
+    history: list[str],
+    embed_cls: type[Any],
     placeholder: str,
-    page_state: Dict[str, int],
+    page_state: dict[str, int],
 ) -> None:
     if not _controls_as_buttons(embed_cls) or len(history) <= 1:
         return
@@ -253,12 +252,12 @@ def _add_nav_buttons(
 class NavView(TimeoutView):
     def __init__(
         self,
-        history: List[str],
-        embed_cls: Type[Any],
+        history: list[str],
+        embed_cls: type[Any],
         placeholder: str = "Select an option...",
-        timeout: Optional[float] = None,
+        timeout: float | None = None,
         *,
-        page_state: Optional[Dict[str, int]] = None,
+        page_state: dict[str, int] | None = None,
     ):
         super().__init__(timeout=timeout)
         self.page_state = page_state if page_state is not None else {}
@@ -273,10 +272,10 @@ class NavView(TimeoutView):
         ))
 
 def build_navigation_level(
-    history: List[str],
-    embed_cls: Type[Any],
+    history: list[str],
+    embed_cls: type[Any],
     placeholder: str,
-    page_state: Dict[str, int],
+    page_state: dict[str, int],
 ) -> tuple[discord.Embed, View]:
     current = history[-1]
     children, _, _ = _get_visible_children(history, embed_cls)

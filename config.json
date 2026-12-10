@@ -28,8 +28,22 @@
         },
         "urls": {
             "support_server": "https://discord.gg/E4Q4dvEuZN",
-            "github": "https://github.com/IndiMops/Miyabi-bot"
+            "github": "https://github.com/IndiMops/Miyabi-bot",
+            "website": "https://miyabi-bot.app",
+            "docs": "https://miyabi-bot.app/docs",
+            "status_page": "https://status.miyabi-bot.app",
+            "topgg": "https://top.gg/bot/1397204614499012738",
+            "developer_website": "https://indi-mops.tech"
         },
+        "info_links": [
+            {"label": "Сервер підтримки", "url_key": "support_server", "emoji": "💬", "available": true},
+            {"label": "GitHub", "url_key": "github", "emoji": "🐙", "available": true},
+            {"label": "Сайт бота", "url_key": "website", "emoji": "🌐", "available": true},
+            {"label": "Документація", "url_key": "docs", "emoji": "📖", "available": true},
+            {"label": "Статус", "url_key": "status_page", "emoji": "🟢", "available": true},
+            {"label": "Top.gg", "url_key": "topgg", "emoji": "⭐", "available": true},
+            {"label": "Сайт розробника", "url_key": "developer_website", "emoji": "🧑‍💻", "available": true}
+        ],
         "disabled_cogs_folder": [
             "dev"
         ]

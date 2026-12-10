@@ -1,5 +1,5 @@
-from typing import List
 import datetime
+from typing import ClassVar
 
 import discord
 
@@ -51,9 +51,7 @@ ATTRIBUTE_SHORTCUT_LABELS = {
 
 def _footer(embed: discord.Embed) -> discord.Embed:
     return embed.set_footer(
-        text="Mops Storage © 2020-{curent_year} Всі права захищено • {dev_site_url}".format(
-            curent_year=datetime.datetime.now().year, dev_site_url=Config.PUBLIC.dev.website
-        ),
+        text=f"Mops Storage © 2020-{datetime.datetime.now().year} Всі права захищено • {Config.PUBLIC.dev.website}",
         icon_url=Config.PUBLIC.bot.assets.avatar,
     )
 
@@ -91,7 +89,7 @@ class CharactersMainEmbeds:
     )
     _footer(Main)
 
-    Main_children = [
+    Main_children: ClassVar[list[dict[str, str]]] = [
         {"label": "Фізичні агенти", "value": "PhysicalCharacters",
             "emoji": "<:Icon_Physical:1422213096117764116>"},
         {"label": "Вогняні агенти", "value": "FireCharacters",
@@ -124,7 +122,7 @@ class CharactersMainEmbeds:
         inline=False
     )
     _footer(PhysicalCharacters)
-    PhysicalCharacters_children = [
+    PhysicalCharacters_children: ClassVar[list[dict[str, str]]] = [
         {
             "label": "Аліса",
             "value": ALICE_ROUTE.key,
@@ -139,10 +137,10 @@ class CharactersMainEmbeds:
         "що викликає Burn: ворог певний час отримує безперервну Fire DMG, а "
         "Burn на ворогах, вразливих до вогню, може переривати їхні дії.",
         "Агенти вогняного атрибуту",
-        [("Баньюе", "Rupture DPS: Sheer DMG, Wrathful Fires і серії EX Special "
-                    "Attack у Visage of Wrath.")],
+        [("Баньюе", ("Rupture DPS: Sheer DMG, Wrathful Fires і серії EX Special "
+                    "Attack у Visage of Wrath."))],
     )
-    FireCharacters_children = [{"label": "Баньюе", "value": BANYUE_ROUTE.key}]
+    FireCharacters_children: ClassVar[list[dict[str, str]]] = [{"label": "Баньюе", "value": BANYUE_ROUTE.key}]
     FireCharacters_placeholder = "Оберіть вогняного агента..."
 
     IceCharacters = _attribute_page(
@@ -151,10 +149,10 @@ class CharactersMainEmbeds:
         "Вона викликає Freeze, що знерухомлює ворога й завершується ударом "
         "Shatter, та Frostbite, що підвищує CRIT DMG, який отримує ціль.",
         "Агенти крижаного атрибуту",
-        [("Еллен Джо", "Ice DPS з Victoria Housekeeping Co.: накопичує заряди "
-                       "Flash Freeze і витрачає їх на потужні крижані удари ножицями.")],
+        [("Еллен Джо", ("Ice DPS з Victoria Housekeeping Co.: накопичує заряди "
+                       "Flash Freeze і витрачає їх на потужні крижані удари ножицями."))],
     )
-    IceCharacters_children = [{"label": "Еллен Джо", "value": ELLEN_ROUTE.key}]
+    IceCharacters_children: ClassVar[list[dict[str, str]]] = [{"label": "Еллен Джо", "value": ELLEN_ROUTE.key}]
     IceCharacters_placeholder = "Оберіть крижаного агента..."
 
     ElectricCharacters = _attribute_page(
@@ -164,7 +162,7 @@ class CharactersMainEmbeds:
         [("Александріна Себастьян (Rina)",
           "Support: PEN Ratio для загону, Shock і Electric DMG.")],
     )
-    ElectricCharacters_children = [
+    ElectricCharacters_children: ClassVar[list[dict[str, str]]] = [
         {"label": "Александріна Себастьян", "value": ALEXANDRINA_ROUTE.key}
     ]
     ElectricCharacters_placeholder = "Оберіть електричного агента..."
@@ -174,10 +172,10 @@ class CharactersMainEmbeds:
         "Ефірні агенти завдають Ether DMG і накопичують Ether Anomaly, що "
         "викликає Corruption.",
         "Агенти ефірного атрибуту",
-        [("Арія", "Ether Anomaly DPS з Angels of Delusion: Fandom Power, "
-                  "Abloom і Moment of Delusion.")],
+        [("Арія", ("Ether Anomaly DPS з Angels of Delusion: Fandom Power, "
+                  "Abloom і Moment of Delusion."))],
     )
-    EtherCharacters_children = [{"label": "Арія", "value": ARIA_ROUTE.key}]
+    EtherCharacters_children: ClassVar[list[dict[str, str]]] = [{"label": "Арія", "value": ARIA_ROUTE.key}]
     EtherCharacters_placeholder = "Оберіть ефірного агента..."
 
     WindCharacters = _attribute_page(
@@ -186,10 +184,10 @@ class CharactersMainEmbeds:
         "підсилює Wind DMG по ньому. Перша шкода іншого атрибута під Windswept "
         "викликає Contamination — тоді посилюється й шкода цього атрибута.",
         "Агенти вітряного атрибуту",
-        [("Роксі Іфріта Прайс", "Wind Stun агент Flint Workshop: смерч, Eyes "
-                                "of the Storm і бафф CRIT DMG загону.")],
+        [("Роксі Іфріта Прайс", ("Wind Stun агент Flint Workshop: смерч, Eyes "
+                                "of the Storm і бафф CRIT DMG загону."))],
     )
-    WindCharacters_children = [{"label": "Роксі Іфріта Прайс", "value": ROXY_ROUTE.key}]
+    WindCharacters_children: ClassVar[list[dict[str, str]]] = [{"label": "Роксі Іфріта Прайс", "value": ROXY_ROUTE.key}]
     WindCharacters_placeholder = "Оберіть вітряного агента..."
 
     LumifluxCharacters = _attribute_page(
@@ -199,10 +197,10 @@ class CharactersMainEmbeds:
         "Anomaly Buildup, зате накладають Lumiflux Buildup, і Anomaly союзників "
         "на такому ворогові стає Refringed — сильнішою.",
         "Агенти атрибута Lumiflux",
-        [("Ремієль Дан", "Anomaly-агентка, що посилює Anomaly союзників через "
-                         "Refringe і б'ється поза полем у Phase Flow.")],
+        [("Ремієль Дан", ("Anomaly-агентка, що посилює Anomaly союзників через "
+                         "Refringe і б'ється поза полем у Phase Flow."))],
     )
-    LumifluxCharacters_children = [{"label": "Ремієль Дан", "value": REMIELLE_ROUTE.key}]
+    LumifluxCharacters_children: ClassVar[list[dict[str, str]]] = [{"label": "Ремієль Дан", "value": REMIELLE_ROUTE.key}]
     LumifluxCharacters_placeholder = "Оберіть агента Lumiflux..."
 
     @classmethod
@@ -210,7 +208,7 @@ class CharactersMainEmbeds:
         return getattr(cls, key)
 
     @classmethod
-    def get_children(cls, key: str) -> List[str]:
+    def get_children(cls, key: str) -> list[str]:
         return getattr(cls, f"{key}_children", [])
 
     @classmethod
@@ -222,7 +220,7 @@ class CharactersMainEmbeds:
         return getattr(cls, f"{key}_placeholder", fallback)
 
     @classmethod
-    def get_shortcuts(cls, history: List[str]) -> List[dict]:
+    def get_shortcuts(cls, history: list[str]) -> list[dict]:
         """Extra buttons on an agent's pages: back to its attribute list and
         to the attribute menu (views/nav.py). Other levels get none."""
         if len(history) < 3 or history[2] not in AGENT_EMBEDS:
