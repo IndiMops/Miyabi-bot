@@ -1,3 +1,4 @@
+import datetime
 import os
 from pathlib import Path
 
@@ -17,7 +18,11 @@ def is_disabled_extension(module: str, disabled_folders: list[str]) -> bool:
 
 
 class MiyabiBot(commands.Bot):
+    # Set in setup_hook; /info shows the uptime from it.
+    started_at: datetime.datetime | None = None
+
     async def setup_hook(self) -> None:
+        self.started_at = discord.utils.utcnow()
         await load_extensions(self)
         await register_commands(self)
 
